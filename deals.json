@@ -84,6 +84,34 @@
     "updatedAt": "2026-11-29"
   },
   {
+    "id": "coupang-142412365",
+    "title": "피죤 레귤러 섬유유연제 핑크로즈, 20L, 1개",
+    "category": "주방·생활",
+    "badge": "34% 할인",
+    "price": 25160,
+    "originalPrice": 38200,
+    "note": "로켓배송 무료 · 100ml당 126원 · 상품평 327,769개 · 한 달 5,000명 이상 구매",
+    "url": "https://link.coupang.com/a/i4oK8mryh2",
+    "productUrl": "https://www.coupang.com/vp/products/142412365?itemId=471921969&vendorItemId=84338622773",
+    "image": "./images/pijon_regular_pinkrose_20L.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "coupang-6856161460",
+    "title": "더자리 마이블랭킷 극세사 담요, 소형(75×100cm), 어반그레이",
+    "category": "주방·생활",
+    "badge": "47% 할인",
+    "price": 5200,
+    "originalPrice": 9900,
+    "note": "로켓배송 새벽도착 · 와우쿠폰 적용 시 4,510원 · 상품평 50,358개 · 한 달 5,000명 이상 구매",
+    "url": "https://link.coupang.com/a/i4oZ30xdJs",
+    "productUrl": "https://www.coupang.com/vp/products/6856161460?itemId=110695143&vendorItemId=3213207146",
+    "image": "./images/thejari_myblanket_fleece.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
     "id": "coupang-9072299134",
     "title": "한경희생활과학 EMF 전자파 차단 워셔블 온도조절 탄소매트, 슈퍼싱글(SS)",
     "category": "가전·디지털",
