@@ -68,5 +68,33 @@
     "image": "./images/shinil_humidifier_S240GE.jpg",
     "soldOut": false,
     "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "coupang-9032104227",
+    "title": "해피데이 포켓형 핫팩 100g, 30개",
+    "category": "생필품",
+    "badge": "46% 할인",
+    "price": 11250,
+    "originalPrice": 21000,
+    "note": "로켓배송 새벽도착 · 1개당 375원 · 상품평 87,097개 · 한 달 1만 명 이상 구매",
+    "url": "https://link.coupang.com/a/i4kwOFuvW8",
+    "productUrl": "https://www.coupang.com/vp/products/9032104227?itemId=12905862799",
+    "image": "./images/happyday_hotpack_100g_30ea.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "coupang-9072299134",
+    "title": "한경희생활과학 EMF 전자파 차단 워셔블 온도조절 탄소매트, 슈퍼싱글(SS)",
+    "category": "가전·디지털",
+    "badge": "50% 할인",
+    "price": 59000,
+    "originalPrice": 119000,
+    "note": "무료배송 내일 도착 · 전자파 차단(EMF) 인증 · 세탁 가능 · 상품평 583개 · 한 달 500명 이상 구매",
+    "url": "https://link.coupang.com/a/i4krMx8nBY",
+    "productUrl": "https://www.coupang.com/vp/products/9072299134?itemId=26677145016&vendorItemId=93649372536",
+    "image": "./images/hankyunghee_carbon_mat_ss.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
   }
 ]
