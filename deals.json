@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sample-1",
+    "title": "[예시] 2단 스테인리스 식기건조대 (반품-최상)",
+    "category": "주방·생활",
+    "badge": "새상품 대비 34%↓",
+    "price": 19800,
+    "originalPrice": 29900,
+    "note": "단순 개봉·박스 훼손만 있는 최상급 상태",
+    "url": "https://www.coupang.com",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "sample-2",
+    "title": "[예시] 무선 핸디 청소기 초경량 모델",
+    "category": "가전·디지털",
+    "badge": "오늘 특가",
+    "price": 34900,
+    "originalPrice": 52000,
+    "note": "차량용·자취방 서브 청소기로 인기",
+    "url": "https://www.coupang.com",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "sample-3",
+    "title": "[예시] 무라벨 생수 2L × 24병",
+    "category": "생필품",
+    "badge": "최저가 픽",
+    "price": 11900,
+    "originalPrice": 15800,
+    "note": "로켓배송 무료 · 병당 495원 꼴",
+    "url": "https://www.coupang.com",
+    "soldOut": true,
+    "updatedAt": "2026-11-29"
+  }
+]
