@@ -1,5 +1,33 @@
 [
   {
+    "id": "coupang-261192458",
+    "title": "코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 2개",
+    "category": "생필품",
+    "badge": "44% 할인",
+    "price": 21990,
+    "originalPrice": 39900,
+    "note": "로켓배송 무료 · 60롤 · 10m당 122원 · 상품평 96만 개",
+    "url": "https://link.coupang.com/a/i4c31BrC20",
+    "productUrl": "https://www.coupang.com/vp/products/261192458?itemId=7633145557&vendorItemId=74924265429",
+    "image": "./images/comet_toilet_paper_30m_30roll_2pack.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "coupang-305732568",
+    "title": "탐사 파워워시 액체 세탁세제, 14L, 1개",
+    "category": "주방·생활",
+    "badge": "58% 할인",
+    "price": 12990,
+    "originalPrice": 31300,
+    "note": "로켓배송 무료 · 100ml당 93원 · 상품평 27만 개",
+    "url": "https://link.coupang.com/a/i4c6vMbEfA",
+    "productUrl": "https://www.coupang.com/vp/products/305732568?itemId=25417056754&vendorItemId=92410328919",
+    "image": "./images/tempsa_powerwash_detergent_14L.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
     "id": "coupang-7689270513",
     "title": "탐사 샘물, 2L, 12개",
     "category": "생필품",
