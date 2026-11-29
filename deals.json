@@ -152,5 +152,33 @@
     "image": "./images/kitchenart_diamond_pan_28cm.jpg",
     "soldOut": false,
     "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "coupang-6683028094",
+    "title": "프렌치카페 로스터리 카페오레, 200ml, 40개",
+    "category": "식품",
+    "badge": "63% 할인",
+    "price": 28110,
+    "originalPrice": 75600,
+    "note": "로켓배송 무료 · 200ml 40캔 · 100ml당 351원 · 상품평 32,125개 · 한 달 2,000명 이상 구매",
+    "url": "https://link.coupang.com/a/i4yNsdpjJQ",
+    "productUrl": "https://www.coupang.com/vp/products/6683028094?itemId=18037454118",
+    "image": "./images/frenchcafe_cafeore_200ml_40.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "coupang-7780930280",
+    "title": "하리보 골드베어 사우어 젤리 55개입, 870g, 1개",
+    "category": "식품",
+    "badge": "42% 할인",
+    "price": 10710,
+    "originalPrice": 18480,
+    "note": "로켓배송 새벽도착 · 쿠폰할인 1,190원 적용가 · 10g당 123원 · 상품평 2,595개 · 한 달 2,000명 이상 구매",
+    "url": "https://link.coupang.com/a/i4yMfzkbdI",
+    "productUrl": "https://www.coupang.com/vp/products/7780930280?itemId=22731283377",
+    "image": "./images/haribo_goldbear_sour_870g.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-29"
   }
 ]
