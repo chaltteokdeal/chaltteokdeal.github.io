@@ -162,6 +162,21 @@
       box-shadow: none;
     }
 
+    .deal-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #f8f4ef;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .deal-card.is-soldout .deal-img {
+      filter: grayscale(0.55);
+    }
+
     .deal-top {
       display: flex;
       justify-content: space-between;
@@ -345,6 +360,7 @@
 
           return `
             <article class="deal-card ${soldOutClass}">
+              ${item.image ? `<img class="deal-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />` : ''}
               <div class="deal-top">
                 <span class="deal-cat">${escapeHtml(item.category)}</span>
                 <span class="deal-badge">${badgeText}</span>
