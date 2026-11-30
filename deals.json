@@ -74,9 +74,9 @@
     "title": "해피데이 포켓형 핫팩 100g, 30개",
     "category": "생필품",
     "badge": "46% 할인",
-    "price": 11210,
+    "price": 11260,
     "originalPrice": 21000,
-    "note": "로켓배송 오늘 오후 8시 전 도착 · 1개당 374원 · 상품평 87,167개 · 한 달 1만 명 이상 구매",
+    "note": "로켓배송 오늘 오후 8시 전 도착 · 1개당 375원 · 상품평 87,167개 · 한 달 1만 명 이상 구매",
     "url": "https://link.coupang.com/a/i4kwOFuvW8",
     "productUrl": "https://www.coupang.com/vp/products/9032104227?itemId=12905862799",
     "image": "./images/happyday_hotpack_100g_30ea.jpg",
@@ -248,6 +248,20 @@
     "url": "https://link.coupang.com/a/i5lkRRw7ga",
     "productUrl": "https://www.coupang.com/vp/products/9310222939?itemId=15606441743&vendorItemId=70822558367",
     "image": "./images/age20s_essence_cover_pact_shining_drop.jpg",
+    "soldOut": false,
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "coupang-8114968257",
+    "title": "코카콜라 오리지널, 900ml, 6개",
+    "category": "식품",
+    "badge": "62% 할인",
+    "price": 7590,
+    "originalPrice": 20250,
+    "note": "로켓배송 내일 도착 · 1병당 1,265원 · 100ml당 141원 · 상품평 114,280개 · 한 달 5,000명 이상 구매 · 소비기한 2027-08-30 이후 · 와우회원 할인가",
+    "url": "https://link.coupang.com/a/i5AvC1M7a0",
+    "productUrl": "https://www.coupang.com/vp/products/8114968257?itemId=26429156280&vendorItemId=95726522557",
+    "image": "./images/cocacola_900ml_6.jpg",
     "soldOut": false,
     "updatedAt": "2026-11-30"
   }
