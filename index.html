@@ -219,23 +219,21 @@
       word-break: keep-all;
     }
 
-    .deal-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 12px;
+    .deal-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      margin-bottom: 10px;
+      word-break: keep-all;
     }
 
-    .deal-price {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .deal-orig {
-      font-size: 13px;
+    .deal-card.is-soldout .deal-hint {
+      background: #f2efeb;
       color: var(--soldout);
-      text-decoration: line-through;
     }
 
     .deal-btn {
@@ -257,6 +255,22 @@
       color: var(--muted);
       border-color: var(--border);
       pointer-events: none;
+    }
+
+    /* 가격 숨김 안내 */
+    .price-tip {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .price-tip b {
+      color: var(--accent);
     }
 
     .empty {
@@ -329,6 +343,8 @@
       <button class="filter-btn" data-cat="뷰티·미용">뷰티·미용</button>
     </div>
 
+    <p class="price-tip">👀 카드 버튼을 누르면 쿠팡에서 <b>지금 가격</b>을 바로 확인할 수 있어요</p>
+
     <section id="dealList" class="deal-list" aria-live="polite"></section>
 
     <footer class="footer">
@@ -345,8 +361,18 @@
     const searchInputEl = document.getElementById('searchInput');
     const filterButtons = document.querySelectorAll('.filter-btn');
 
-    function formatWon(num) {
-      return Number(num).toLocaleString('ko-KR') + '원';
+    // 사이트에는 금액(원)을 표시하지 않는다 — 가격은 쿠팡에서 직접 확인하도록 유도.
+    // deals.json 은 그대로 두고, 화면에 그릴 때만 금액이 든 부분을 덜어낸다.
+    const WON_RE = /\d[\d,]*\s*원/;
+
+    function hideWon(text) {
+      return String(text || '')
+        .replace(/\s*\([^()]*\d[\d,]*\s*원[^()]*\)/g, '')
+        .split(' · ')
+        .map((part) => part.trim())
+        .filter((part) => part && !WON_RE.test(part))
+        .join(' · ')
+        .trim();
     }
 
     function escapeHtml(str) {
@@ -377,25 +403,21 @@
       dealListEl.innerHTML = filtered
         .map((item) => {
           const soldOutClass = item.soldOut ? 'is-soldout' : '';
-          const badgeText = item.soldOut ? '품절' : escapeHtml(item.badge || '특가');
-          const btnText = item.soldOut ? '품절된 상품이에요' : '쿠팡에서 가격 확인하기';
-          const origHtml = item.originalPrice
-            ? `<span class="deal-orig">${formatWon(item.originalPrice)}</span>`
-            : '';
+          const badgeText = item.soldOut ? '품절' : escapeHtml(hideWon(item.badge) || '특가');
+          const btnText = item.soldOut ? '품절된 상품이에요' : '쿠팡에서 가격 확인하기 →';
+          const title = hideWon(item.title) || item.title;
+          const note = hideWon(item.note);
 
           return `
             <article class="deal-card ${soldOutClass}">
-              ${item.image ? `<img class="deal-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />` : ''}
+              ${item.image ? `<img class="deal-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}" loading="lazy" />` : ''}
               <div class="deal-top">
                 <span class="deal-cat">${escapeHtml(item.category)}</span>
                 <span class="deal-badge">${badgeText}</span>
               </div>
-              <h2 class="deal-title">${escapeHtml(item.title)}</h2>
-              ${item.note ? `<p class="deal-note">${escapeHtml(item.note)}</p>` : ''}
-              <div class="deal-price-row">
-                <span class="deal-price">${formatWon(item.price)}</span>
-                ${origHtml}
-              </div>
+              <h2 class="deal-title">${escapeHtml(title)}</h2>
+              ${note ? `<p class="deal-note">${escapeHtml(note)}</p>` : ''}
+              <p class="deal-hint">${item.soldOut ? '지금은 품절이에요' : '👇 누르면 쿠팡에서 오늘 가격이 보여요'}</p>
               <a class="deal-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                 ${btnText}
               </a>
