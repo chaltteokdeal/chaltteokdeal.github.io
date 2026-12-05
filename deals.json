@@ -718,5 +718,20 @@
   "soldOut": false,
   "updatedAt": "2026-12-05",
   "dealNo": 48
+ },
+ {
+  "id": "coupang-8118004727",
+  "title": "로이체 산리오 캐릭터즈 레트로 컴퓨터 디지털 탁상시계, 포차코",
+  "category": "가전·디지털",
+  "badge": "28% 할인",
+  "price": 35520,
+  "originalPrice": 49900,
+  "note": "로켓배송 무료배송 · 내일(일) 12/6 도착 · 레트로 컴퓨터·키보드·마우스 모양 디지털 탁상시계 · 포차코 피규어 올라앉은 디자인 · (12/5 14:0x 파트너스 상품검색 카드·링크생성 데이터로 35,520원·28%·정가 49,900원·'로켓 내일' 배지 확인 — 상품 상세는 IP 차단(사용권한 없음)으로 재고 표기 확인 못함 / 같은 상품 비로켓 판매자 33,160원·16% 표기도 함께 검색됨)",
+  "url": "https://link.coupang.com/a/jd764s9Ibc",
+  "productUrl": "https://www.coupang.com/vp/products/8118004727?itemId=24297584875&vendorItemId=91313599238",
+  "image": "./images/royche_sanrio_retro_clock_pochacco.jpg",
+  "soldOut": false,
+  "updatedAt": "2026-12-05",
+  "dealNo": 49
  }
 ]
