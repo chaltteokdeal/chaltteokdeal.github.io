@@ -301,25 +301,70 @@
       color: var(--muted);
     }
 
-    .kakao-cta {
+    /* 카톡 오픈채팅방 유입 배너 (파스텔 핑크·크림) */
+    .kakao-banner {
       display: block;
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: #fee500;
-      color: #191600;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 3px 3px 0 var(--ink);
-      font-size: 14px;
-      font-weight: 800;
+      margin: 0 0 18px;
+      padding: 15px 16px 13px;
+      background: linear-gradient(135deg, #fff1f5 0%, #fffaf1 100%);
+      border: 2px dashed #f2bccb;
+      border-radius: 18px;
       text-align: center;
       text-decoration: none;
+      color: var(--ink);
+      word-break: keep-all;
     }
 
-    .kakao-cta:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
+    .kakao-banner .kb-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+    }
+
+    .kakao-banner .kb-sub {
+      display: block;
+      font-size: 12.5px;
+      color: #a97a86;
+      margin-bottom: 9px;
+    }
+
+    .kakao-banner .kb-pill {
+      display: inline-block;
+      padding: 7px 15px;
+      background: #ffffff;
+      border: 1.5px solid #f3c3d0;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #d95f84;
+      box-shadow: 0 2px 0 #f8dbe3;
+    }
+
+    .kakao-banner:active .kb-pill {
+      transform: translate(1px, 2px);
+      box-shadow: none;
+    }
+
+    /* 목록 아래 한 번 더 — 얇은 카톡 바로가기 */
+    .kakao-bar {
+      display: block;
+      margin-top: 18px;
+      padding: 11px 12px;
+      background: #fff4f6;
+      border: 1.5px solid #f7cdd7;
+      border-radius: 14px;
+      text-align: center;
+      text-decoration: none;
+      color: #b3566f;
+      font-size: 13px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .kakao-bar:active {
+      background: #ffe9ee;
     }
   </style>
 </head>
@@ -333,9 +378,6 @@
       <span class="hero-badge">🍡 찰떡딜</span>
       <h1>내 생활에 찰떡같이 맞는 특가</h1>
       <p>동일 모델 가격 비교부터 품절 체크까지, 진짜 이득인 것만 모았어요.</p>
-      <a class="kakao-cta" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer">
-        💬 실시간 핫딜 카톡방 들어가기
-      </a>
     </section>
 
     <div class="search-box">
@@ -347,6 +389,12 @@
         aria-label="상품 번호·키워드 검색"
       />
     </div>
+
+    <a class="kakao-banner" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer">
+      <span class="kb-title">🔔 품절 전에 실시간 특가 알림 받기</span>
+      <span class="kb-sub">조용한 찰떡딜 카톡방 · 무료, 하루 몇 번만 알려드려요</span>
+      <span class="kb-pill">💬 카톡방 들어가기 👉</span>
+    </a>
 
     <div id="filters" class="filters" role="tablist" aria-label="카테고리 필터">
       <button class="filter-btn active" data-cat="전체">전체</button>
@@ -361,6 +409,10 @@
     <p class="price-tip">🔎 <b>번호</b>를 검색하면 바로 나와요 (예: <b>12</b>, <b>12번</b>) · 카드 버튼을 누르면 쿠팡에서 <b>지금 가격</b>이 보여요</p>
 
     <section id="dealList" class="deal-list" aria-live="polite"></section>
+
+    <a class="kakao-bar" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer">
+      💬 좋은 특가 놓치기 아까우면 · 찰떡딜 카톡방 들어가기 👉
+    </a>
 
     <footer class="footer">
       <p>© 찰떡딜 (chaltteokdeal) · 가격 및 재고는 실시간으로 변동될 수 있어요.</p>

@@ -214,25 +214,69 @@
       text-underline-offset: 3px;
     }
 
-    .kakao-cta {
+    .kakao-banner {
       display: block;
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: #fee500;
-      color: #191600;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 3px 3px 0 var(--ink);
-      font-size: 14px;
-      font-weight: 800;
+      margin-top: 16px;
+      padding: 15px 16px 13px;
+      background: linear-gradient(135deg, #fff1f5 0%, #fffaf1 100%);
+      border: 2px dashed #f2bccb;
+      border-radius: 18px;
       text-align: center;
       text-decoration: none;
+      color: var(--ink);
+      word-break: keep-all;
     }
 
-    .kakao-cta:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
+    .kakao-banner .kb-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+    }
+
+    .kakao-banner .kb-sub {
+      display: block;
+      font-size: 12.5px;
+      color: #a97a86;
+      margin-bottom: 9px;
+    }
+
+    .kakao-banner .kb-pill {
+      display: inline-block;
+      padding: 7px 15px;
+      background: #ffffff;
+      border: 1.5px solid #f3c3d0;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #d95f84;
+      box-shadow: 0 2px 0 #f8dbe3;
+    }
+
+    .kakao-banner:active .kb-pill {
+      transform: translate(1px, 2px);
+      box-shadow: none;
+    }
+
+    /* 상품 카드 위 — 얇은 카톡 바로가기 */
+    .kakao-bar {
+      display: block;
+      margin-bottom: 14px;
+      padding: 11px 12px;
+      background: #fff4f6;
+      border: 1.5px solid #f7cdd7;
+      border-radius: 14px;
+      text-align: center;
+      text-decoration: none;
+      color: #b3566f;
+      font-size: 13px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .kakao-bar:active {
+      background: #ffe9ee;
     }
 
     .footer {
@@ -254,6 +298,10 @@
       <a href="https://chaltteokdeal.github.io/">🍡 찰떡딜</a>
     </header>
 
+    <a class="kakao-bar" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer">
+      🔔 이런 특가, 놓치기 전에 카톡으로 먼저 받기 👉
+    </a>
+
     <article class="deal-card">
       <img class="deal-img" src="../images/klina_onetouch_tumbler_black_500ml.jpg" alt="클리나 원터치 텀블러, 블랙, 500ml, 1개" />
       <div class="deal-top">
@@ -271,8 +319,10 @@
       </a>
     </article>
 
-    <a class="kakao-cta" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer">
-      💬 실시간 핫딜 카톡방 들어가기
+    <a class="kakao-banner" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer">
+      <span class="kb-title">🔔 품절 전에 실시간 특가 알림 받기</span>
+      <span class="kb-sub">조용한 찰떡딜 카톡방 · 무료, 하루 몇 번만 알려드려요</span>
+      <span class="kb-pill">💬 카톡방 들어가기 👉</span>
     </a>
 
     <a class="back" href="https://chaltteokdeal.github.io/">← 찰떡딜 전체 특가 모아보기</a>
