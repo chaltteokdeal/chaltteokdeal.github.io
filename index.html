@@ -109,6 +109,20 @@
       border-color: var(--ink);
     }
 
+    /* 번호 배지 */
+    .deal-no {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
     /* 카테고리 필터 */
     .filters {
       display: flex;
@@ -329,8 +343,8 @@
         id="searchInput"
         class="search-input"
         type="search"
-        placeholder="찾는 상품이나 키워드를 입력해 보세요"
-        aria-label="상품 검색"
+        placeholder="찾는 번호를 검색하면 바로 나와요 (예: 12번)"
+        aria-label="상품 번호·키워드 검색"
       />
     </div>
 
@@ -344,7 +358,7 @@
       <button class="filter-btn" data-cat="뷰티·미용">뷰티·미용</button>
     </div>
 
-    <p class="price-tip">👀 카드 버튼을 누르면 쿠팡에서 <b>지금 가격</b>을 바로 확인할 수 있어요</p>
+    <p class="price-tip">🔎 <b>번호</b>를 검색하면 바로 나와요 (예: <b>12</b>, <b>12번</b>) · 카드 버튼을 누르면 쿠팡에서 <b>지금 가격</b>이 보여요</p>
 
     <section id="dealList" class="deal-list" aria-live="polite"></section>
 
@@ -384,11 +398,23 @@
         .replace(/"/g, '&quot;');
     }
 
+    // '12' / '12번' 처럼 숫자만 입력하면 상품 번호(dealNo)로 바로 찾는다.
+    function parseDealNo(query) {
+      const q = String(query || '').trim().replace(/\s+/g, '').replace(/번$/, '').replace(/^\[|\]$/g, '');
+      return /^\d+$/.test(q) ? parseInt(q, 10) : null;
+    }
+
     function renderDeals() {
-      const filtered = allDeals.filter((item) => {
+      const q = currentQuery.trim().toLowerCase();
+      const wantedNo = parseDealNo(currentQuery);
+      const byNo = wantedNo !== null && allDeals.some((item) => Number(item.dealNo) === wantedNo)
+        ? allDeals.filter((item) => Number(item.dealNo) === wantedNo)
+        : null;
+
+      const filtered = (byNo || allDeals).filter((item) => {
         const matchCat = currentCategory === '전체' || item.category === currentCategory;
-        const q = currentQuery.trim().toLowerCase();
         const matchQuery =
+          byNo ||
           !q ||
           item.title.toLowerCase().includes(q) ||
           (item.note && item.note.toLowerCase().includes(q)) ||
@@ -396,12 +422,15 @@
         return matchCat && matchQuery;
       });
 
-      if (filtered.length === 0) {
+      // 번호로 찾았으면 카테고리 필터와 상관없이 그 상품을 보여준다.
+      const list = byNo ? byNo : filtered;
+
+      if (list.length === 0) {
         dealListEl.innerHTML = '<div class="empty">조건에 맞는 상품이 아직 없어요.</div>';
         return;
       }
 
-      dealListEl.innerHTML = filtered
+      dealListEl.innerHTML = list
         .map((item) => {
           const soldOutClass = item.soldOut ? 'is-soldout' : '';
           const badgeText = item.soldOut ? '품절' : escapeHtml(hideWon(item.badge) || '특가');
@@ -409,11 +438,13 @@
           const title = hideWon(item.title) || item.title;
           const note = hideWon(item.note);
 
+          const noLabel = item.dealNo ? `${item.dealNo}번` : '';
+
           return `
-            <article class="deal-card ${soldOutClass}">
+            <article class="deal-card ${soldOutClass}" data-deal-no="${item.dealNo || ''}">
               ${item.image ? `<img class="deal-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}" loading="lazy" />` : ''}
               <div class="deal-top">
-                <span class="deal-cat">${escapeHtml(item.category)}</span>
+                <span class="deal-cat">${noLabel ? `<span class="deal-no">${escapeHtml(noLabel)}</span>` : ''}${escapeHtml(item.category)}</span>
                 <span class="deal-badge">${badgeText}</span>
               </div>
               <h2 class="deal-title">${escapeHtml(title)}</h2>
@@ -446,6 +477,7 @@
       .then((res) => res.json())
       .then((data) => {
         allDeals = Array.isArray(data) ? data : [];
+        allDeals.sort((a, b) => (Number(a.dealNo) || 999) - (Number(b.dealNo) || 999));
         renderDeals();
       })
       .catch(() => {
