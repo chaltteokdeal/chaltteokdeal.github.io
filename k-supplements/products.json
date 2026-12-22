@@ -3,13 +3,84 @@
   "title": "국내 영양제 종류별 비교 가이드",
   "note": "국내 제조·국내 브랜드 영양제의 공개 제품 정보를 종류별로 정리했습니다. 제품 리뉴얼에 따라 함량·구성이 달라질 수 있으니 구매 전 포장 표시를 확인해 주세요. 구매 링크는 buyUrl에 URL을 넣으면 카드와 비교표에서 바로 활성화됩니다.",
   "categories": [
-    { "id": "multivitamin", "label": "멀티비타민·종합영양", "chip": "멀티비타민", "emoji": "💊" },
-    { "id": "vitamin-c", "label": "비타민C", "chip": "비타민C", "emoji": "🍊" },
-    { "id": "vitamin-d", "label": "비타민D", "chip": "비타민D", "emoji": "☀️" },
-    { "id": "omega-3", "label": "오메가3", "chip": "오메가3", "emoji": "🐟" },
-    { "id": "eye-health", "label": "눈 건강", "chip": "눈건강", "emoji": "👀" },
-    { "id": "magnesium-sleep", "label": "마그네슘·수면/휴식", "chip": "마그네슘·휴식", "emoji": "🌙" },
-    { "id": "probiotics", "label": "유산균", "chip": "유산균", "emoji": "🌿" }
+    {
+      "id": "multivitamin",
+      "label": "멀티비타민·종합영양",
+      "chip": "멀티비타민",
+      "emoji": "💊"
+    },
+    {
+      "id": "vitamin-c",
+      "label": "비타민C",
+      "chip": "비타민C",
+      "emoji": "🍊"
+    },
+    {
+      "id": "vitamin-d",
+      "label": "비타민D",
+      "chip": "비타민D",
+      "emoji": "☀️"
+    },
+    {
+      "id": "omega-3",
+      "label": "오메가3",
+      "chip": "오메가3",
+      "emoji": "🐟"
+    },
+    {
+      "id": "eye-health",
+      "label": "눈 건강",
+      "chip": "눈건강",
+      "emoji": "👀"
+    },
+    {
+      "id": "magnesium-sleep",
+      "label": "마그네슘·수면/휴식",
+      "chip": "마그네슘·휴식",
+      "emoji": "🌙"
+    },
+    {
+      "id": "probiotics",
+      "label": "유산균",
+      "chip": "유산균",
+      "emoji": "🌿"
+    },
+    {
+      "id": "joint",
+      "label": "관절·뼈 건강",
+      "chip": "관절·뼈",
+      "emoji": "🦴"
+    },
+    {
+      "id": "liver",
+      "label": "간 건강",
+      "chip": "간 건강",
+      "emoji": "🌼"
+    },
+    {
+      "id": "skin",
+      "label": "피부·미용",
+      "chip": "피부·미용",
+      "emoji": "✨"
+    },
+    {
+      "id": "vital",
+      "label": "활력·여성/남성",
+      "chip": "활력",
+      "emoji": "⚡"
+    },
+    {
+      "id": "metabolism",
+      "label": "대사·체지방·혈당",
+      "chip": "대사·혈당",
+      "emoji": "🔥"
+    },
+    {
+      "id": "immunity",
+      "label": "면역·기초",
+      "chip": "면역·기초",
+      "emoji": "🛡️"
+    }
   ],
   "products": [
     {
@@ -31,7 +102,11 @@
       ],
       "form": "정제(제피정, 1,560mg)",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["1일 1정 올인원", "23종 비타민·미네랄", "국내 제조"],
+      "highlights": [
+        "1일 1정 올인원",
+        "23종 비타민·미네랄",
+        "국내 제조"
+      ],
       "buyUrl": "",
       "note": "비타민·미네랄 23종을 1정에 담은 대표 종합비타민. 칼슘·마그네슘도 일부 들어 있어 다른 제품과 겹치는 성분을 확인해 보세요.",
       "source": "식약처 품목제조신고 2016000600587",
@@ -56,7 +131,11 @@
       ],
       "form": "정제(1,500mg)",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["비타민 13종+미네랄 10종", "1일 1정", "30정 1개월분"],
+      "highlights": [
+        "비타민 13종+미네랄 10종",
+        "1일 1정",
+        "30정 1개월분"
+      ],
       "buyUrl": "",
       "note": "23종 영양성분을 1정에 담은 데일리 종합비타민. 30정 한 박스가 1개월분이에요.",
       "source": "종근당건강 공식몰·현대Hmall 상품고시",
@@ -80,7 +159,11 @@
       ],
       "form": "정제",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["비타민D 20μg", "엽산 1,020μg DFE", "22종 영양성분"],
+      "highlights": [
+        "비타민D 20μg",
+        "엽산 1,020μg DFE",
+        "22종 영양성분"
+      ],
       "buyUrl": "",
       "note": "비타민D와 엽산을 특히 넉넉히 담은 1일 1정 종합비타민. 60정 2개월분 구성이 확인돼요.",
       "source": "동국제약 상품정보(다나와·에누리)",
@@ -92,10 +175,16 @@
       "brand": "고려은단",
       "name": "비타민C1000",
       "manufacturer": "고려은단(주)",
-      "keyIngredients": ["비타민C 1,000mg"],
+      "keyIngredients": [
+        "비타민C 1,000mg"
+      ],
       "form": "정제(1,080mg)",
       "dailyDose": "1일 1회, 1정 (식사 후)",
-      "highlights": ["비타민C 1,000mg", "1일 1정", "국내 대표 제품"],
+      "highlights": [
+        "비타민C 1,000mg",
+        "1일 1정",
+        "국내 대표 제품"
+      ],
       "buyUrl": "",
       "note": "국내 비타민C 대표 제품. 공복에 먹으면 위장장애가 생길 수 있어 식후에 물과 함께 먹는 것이 좋아요.",
       "source": "식약처 품목제조신고 202100108172",
@@ -107,10 +196,17 @@
       "brand": "동국제약",
       "name": "엘리나C",
       "manufacturer": "이앤에스(주)(제조) / 동국제약(유통)",
-      "keyIngredients": ["비타민C 2,000mg", "비타민D 400IU"],
+      "keyIngredients": [
+        "비타민C 2,000mg",
+        "비타민D 400IU"
+      ],
       "form": "미세과립 스틱(1포)",
       "dailyDose": "1일 1회, 1포 (입에서 녹여 섭취)",
-      "highlights": ["고함량 2,000mg", "비타민D 400IU 배합", "물 없이 섭취"],
+      "highlights": [
+        "고함량 2,000mg",
+        "비타민D 400IU 배합",
+        "물 없이 섭취"
+      ],
       "buyUrl": "",
       "note": "비타민C 2,000mg에 비타민D 400IU를 더한 고함량 제품. 상큼한 과립형이라 물 없이 먹을 수 있어요. 공복보다 식후 섭취를 권해요.",
       "source": "동국제약 보도자료·식약처 품목 20120017002163",
@@ -122,10 +218,18 @@
       "brand": "종근당건강",
       "name": "아임비타 면역비타민C 1000",
       "manufacturer": "(주)에스엘에스(제조) / 종근당건강(유통)",
-      "keyIngredients": ["비타민C 1,000mg", "아연 8.5mg", "(1일 2포 기준)"],
+      "keyIngredients": [
+        "비타민C 1,000mg",
+        "아연 8.5mg",
+        "(1일 2포 기준)"
+      ],
       "form": "분말 스틱(2.5g/포)",
       "dailyDose": "1일 2회, 1회 1포씩 (하루 2포)",
-      "highlights": ["아연 8.5mg 배합", "레몬맛 분말", "입에서 녹여 섭취"],
+      "highlights": [
+        "아연 8.5mg 배합",
+        "레몬맛 분말",
+        "입에서 녹여 섭취"
+      ],
       "buyUrl": "",
       "note": "비타민C와 아연을 함께 담은 레몬맛 분말 스틱. 물 없이 입에서 녹여 먹는 제형이에요.",
       "source": "종근당건강 공식몰·신라면세점 상품고시",
@@ -137,10 +241,17 @@
       "brand": "종근당건강",
       "name": "비타민D 2000IU",
       "manufacturer": "콜마비앤에이치(주) 푸디팜사업부문(제조) / 종근당건강(유통)",
-      "keyIngredients": ["비타민D 50μg(2,000IU)", "아연 10mg"],
+      "keyIngredients": [
+        "비타민D 50μg(2,000IU)",
+        "아연 10mg"
+      ],
       "form": "연질캡슐(500mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["비타민D 2,000IU", "아연 10mg 동시 배합", "1일 1캡슐"],
+      "highlights": [
+        "비타민D 2,000IU",
+        "아연 10mg 동시 배합",
+        "1일 1캡슐"
+      ],
       "buyUrl": "",
       "note": "비타민D 2,000IU와 아연 10mg을 한 캡슐에 담은 제품. 식전·식후 관계없이 물과 함께 섭취해요.",
       "source": "동원몰 상품고시·식약처 신고 20040020016541",
@@ -152,10 +263,16 @@
       "brand": "GNM 자연의품격",
       "name": "프리미엄 비타민D 4000IU 츄어블",
       "manufacturer": "GNM자연의품격",
-      "keyIngredients": ["비타민D 100μg(4,000IU)"],
+      "keyIngredients": [
+        "비타민D 100μg(4,000IU)"
+      ],
       "form": "츄어블정(1,000mg)",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["고함량 4,000IU", "씹어 먹는 츄어블", "90정 3개월분"],
+      "highlights": [
+        "고함량 4,000IU",
+        "씹어 먹는 츄어블",
+        "90정 3개월분"
+      ],
       "buyUrl": "",
       "note": "1정이 성인 비타민D 상한섭취량(100μg)과 같은 고함량 제품. 다른 영양제와 합산해 과량이 되지 않게 확인해 주세요.",
       "source": "GNM자연의품격 상품정보(에누리)",
@@ -167,10 +284,16 @@
       "brand": "대웅생명과학",
       "name": "비타민D3 2000IU",
       "manufacturer": "코스맥스엔비티(주)(제조) / 대웅생명과학(주)(유통)",
-      "keyIngredients": ["비타민D 50μg(2,000IU)"],
+      "keyIngredients": [
+        "비타민D 50μg(2,000IU)"
+      ],
       "form": "연질캡슐(300mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["비타민D 단독 2,000IU", "연질캡슐", "90캡슐 3개월분"],
+      "highlights": [
+        "비타민D 단독 2,000IU",
+        "연질캡슐",
+        "90캡슐 3개월분"
+      ],
       "buyUrl": "",
       "note": "비타민D만 단독으로 담아 다른 영양제와 양 조절이 쉬운 제품. 캡슐기제에 대두·쇠고기 유래 성분이 있어요.",
       "source": "신세계쇼핑 상품고시",
@@ -182,10 +305,18 @@
       "brand": "종근당건강",
       "name": "프로메가 알티지 오메가3 비타민D",
       "manufacturer": "종근당건강(주)",
-      "keyIngredients": ["EPA+DHA 합 1,000mg", "비타민D 20μg", "비타민E 22mg α-TE"],
+      "keyIngredients": [
+        "EPA+DHA 합 1,000mg",
+        "비타민D 20μg",
+        "비타민E 22mg α-TE"
+      ],
       "form": "장용성 연질캡슐(430mg)",
       "dailyDose": "1일 1회, 2캡슐",
-      "highlights": ["rTG형", "EPA+DHA 1,000mg", "장용성 캡슐"],
+      "highlights": [
+        "rTG형",
+        "EPA+DHA 1,000mg",
+        "장용성 캡슐"
+      ],
       "buyUrl": "",
       "note": "EPA+DHA 1,000mg에 비타민D·E를 더한 rTG형 오메가3. 위가 아닌 장에서 녹는 장용성 캡슐이에요.",
       "source": "식약처 품목제조신고 20040020016671",
@@ -197,10 +328,17 @@
       "brand": "뉴트리코어",
       "name": "NCS 초임계 식물성 알티지 오메가3",
       "manufacturer": "(주)노바렉스 2공장(제조) / 에스엘바이오텍(유통)",
-      "keyIngredients": ["EPA+DHA 합 900mg", "미세조류 DHA 추출오일"],
+      "keyIngredients": [
+        "EPA+DHA 합 900mg",
+        "미세조류 DHA 추출오일"
+      ],
       "form": "식물성 연질캡슐(1,126mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["미세조류 식물성 오일", "rTG형", "1일 1캡슐"],
+      "highlights": [
+        "미세조류 식물성 오일",
+        "rTG형",
+        "1일 1캡슐"
+      ],
       "buyUrl": "",
       "note": "생선 대신 미세조류에서 뽑은 식물성 오일. 1캡슐에 EPA+DHA 900mg이 들어 있어요. 대두 알레르기는 원료 표시를 확인하세요.",
       "source": "유통 표시사항(에스엘바이오텍)",
@@ -212,10 +350,18 @@
       "brand": "닥터린",
       "name": "초임계 알티지(rTG) 오메가3",
       "manufacturer": "(주)노바렉스 2공장(제조) / 닥터린(유통)",
-      "keyIngredients": ["EPA+DHA 합 600mg", "비타민D 10μg", "비타민E 11mg α-TE"],
+      "keyIngredients": [
+        "EPA+DHA 합 600mg",
+        "비타민D 10μg",
+        "비타민E 11mg α-TE"
+      ],
       "form": "연질캡슐(1,025mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["rTG형", "1일 1캡슐", "비타민D·E 배합"],
+      "highlights": [
+        "rTG형",
+        "1일 1캡슐",
+        "비타민D·E 배합"
+      ],
       "buyUrl": "",
       "note": "1일 1캡슐로 EPA+DHA 600mg과 비타민D·E를 함께 챙기는 구성. 30캡슐 1개월분이 기본이에요.",
       "source": "신세계쇼핑 상품고시·식약처 신고",
@@ -227,10 +373,17 @@
       "brand": "안국건강",
       "name": "아이원 루테인지아잔틴 미니",
       "manufacturer": "(주)노바렉스 2공장(제조) / 안국건강(주)(판매)",
-      "keyIngredients": ["루테인 16.503mg", "총 지아잔틴 3.497mg"],
+      "keyIngredients": [
+        "루테인 16.503mg",
+        "총 지아잔틴 3.497mg"
+      ],
       "form": "미니 캡슐(151.41mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["개별인정형 루테인지아잔틴추출복합물", "미니 캡슐", "1일 1캡슐"],
+      "highlights": [
+        "개별인정형 루테인지아잔틴추출복합물",
+        "미니 캡슐",
+        "1일 1캡슐"
+      ],
       "buyUrl": "",
       "note": "개별인정형 루테인지아잔틴복합물을 담은 미니 캡슐. 1캡슐에 루테인 16.5mg·지아잔틴 3.5mg이 들어 있어요.",
       "source": "안국건강 공식몰 상품고시",
@@ -253,7 +406,11 @@
       ],
       "form": "연질캡슐(0.5g)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["루테인 18.2mg", "비타민·미네랄 7종 배합", "1일 1캡슐"],
+      "highlights": [
+        "루테인 18.2mg",
+        "비타민·미네랄 7종 배합",
+        "1일 1캡슐"
+      ],
       "buyUrl": "",
       "note": "루테인·지아잔틴에 비타민A·D·E·B군·아연까지 함께 담은 눈 영양 캡슐.",
       "source": "식약처 품목제조신고 20040020016666",
@@ -274,7 +431,11 @@
       ],
       "form": "연질캡슐(500mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["루테인 16.7mg", "지아잔틴 3.3mg", "1일 1캡슐"],
+      "highlights": [
+        "루테인 16.7mg",
+        "지아잔틴 3.3mg",
+        "1일 1캡슐"
+      ],
       "buyUrl": "",
       "note": "루테인 16.7mg과 지아잔틴 3.3mg을 담은 연질캡슐. 비타민C·아연·셀레늄을 소량 함께 배합했어요.",
       "source": "식약처 신고 200400150832504",
@@ -295,7 +456,11 @@
       ],
       "form": "정제(900mg)",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["마그네슘 315mg", "비타민B군·D 배합", "90정 3개월분"],
+      "highlights": [
+        "마그네슘 315mg",
+        "비타민B군·D 배합",
+        "90정 3개월분"
+      ],
       "buyUrl": "",
       "note": "마그네슘 315mg에 비타민B군과 D를 더한 1일 1정 제품. 위장 부담을 줄이려면 식후에 챙기면 좋아요.",
       "source": "종근당건강 공식몰 상품고시",
@@ -315,7 +480,11 @@
       ],
       "form": "정제(1,000mg)",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["마그네슘 315mg", "비타민B군 3종", "90정 3개월분"],
+      "highlights": [
+        "마그네슘 315mg",
+        "비타민B군 3종",
+        "90정 3개월분"
+      ],
       "buyUrl": "",
       "note": "산화마그네슘 315mg에 비타민B1·B2·B6를 합친 4중 복합 제품. 우유 성분이 들어 있어요.",
       "source": "동원몰 상품고시",
@@ -334,7 +503,11 @@
       ],
       "form": "정제(600mg, 30정)",
       "dailyDose": "1일 1회, 1정 (취침 30분~1시간 전)",
-      "highlights": ["식물성 멜라토닌", "이노시톨 배합", "과·채가공품"],
+      "highlights": [
+        "식물성 멜라토닌",
+        "이노시톨 배합",
+        "과·채가공품"
+      ],
       "buyUrl": "",
       "note": "과·채가공품(일반식품)으로, 식약처 수면 기능성을 인정받은 제품은 아니에요. 제품 안내 기준 취침 30분~1시간 전에 1정을 섭취해요.",
       "source": "제품 표시사항(30정·18g)",
@@ -346,10 +519,16 @@
       "brand": "동국제약",
       "name": "마이핏V 식물성 멜라토닌 함유 멜라민즈",
       "manufacturer": "콜마비앤에이치(주) 세종3공장(제조) / 동국제약(유통)",
-      "keyIngredients": ["식물성 멜라토닌 2.1mg (1일 1정 기준)"],
+      "keyIngredients": [
+        "식물성 멜라토닌 2.1mg (1일 1정 기준)"
+      ],
       "form": "정제(30정)",
       "dailyDose": "1일 1회, 1정",
-      "highlights": ["멜라토닌 2.1mg", "1일 1정", "과·채가공품"],
+      "highlights": [
+        "멜라토닌 2.1mg",
+        "1일 1정",
+        "과·채가공품"
+      ],
       "buyUrl": "",
       "note": "식물성 멜라토닌을 담은 일반식품(과·채가공품)으로, 1일 1정 기준 멜라토닌 2.1mg입니다. 수면 문제가 이어지면 전문가와 상담하세요.",
       "source": "한국소비자원 조사표·신세계쇼핑 상품고시",
@@ -361,10 +540,18 @@
       "brand": "종근당건강",
       "name": "락토핏 골드",
       "manufacturer": "종근당건강(주) 당진공장",
-      "keyIngredients": ["프로바이오틱스 40억 CFU", "아연 2.55mg", "(1포 2g 기준)"],
+      "keyIngredients": [
+        "프로바이오틱스 40억 CFU",
+        "아연 2.55mg",
+        "(1포 2g 기준)"
+      ],
       "form": "분말 스틱(2g/포)",
       "dailyDose": "1일 1회, 1포 (물 없이)",
-      "highlights": ["40억 CFU", "아연 배합", "1일 1포"],
+      "highlights": [
+        "40억 CFU",
+        "아연 배합",
+        "1일 1포"
+      ],
       "buyUrl": "",
       "note": "국내 대표 생유산균 스틱. 1포(2g)에 프로바이오틱스 40억 CFU와 아연이 들어 있어요.",
       "source": "식약처 품목제조신고 20040020016643",
@@ -376,10 +563,17 @@
       "brand": "듀오락",
       "name": "듀오락 골드 캡슐",
       "manufacturer": "(주)쎌바이오텍",
-      "keyIngredients": ["프로바이오틱스 100억 CFU", "6종 균주"],
+      "keyIngredients": [
+        "프로바이오틱스 100억 CFU",
+        "6종 균주"
+      ],
       "form": "경질캡슐(500mg)",
       "dailyDose": "1일 1회, 1캡슐",
-      "highlights": ["100억 CFU", "캡슐형", "1일 1캡슐"],
+      "highlights": [
+        "100억 CFU",
+        "캡슐형",
+        "1일 1캡슐"
+      ],
       "buyUrl": "",
       "note": "캡슐형 유산균으로 1캡슐에 프로바이오틱스 100억 CFU. 우유·대두 성분이 들어 있어요.",
       "source": "식약처 품목제조신고 200400170171036·듀오락 공식몰",
@@ -391,13 +585,733 @@
       "brand": "종근당건강",
       "name": "락토핏 생유산균 코어",
       "manufacturer": "종근당건강(주)",
-      "keyIngredients": ["프로바이오틱스 10억 CFU", "(1포 2g 기준)"],
+      "keyIngredients": [
+        "프로바이오틱스 10억 CFU",
+        "(1포 2g 기준)"
+      ],
       "form": "분말 스틱(2g/포)",
       "dailyDose": "1일 1회, 1포 (물 없이)",
-      "highlights": ["10억 CFU", "스틱 포", "1일 1포"],
+      "highlights": [
+        "10억 CFU",
+        "스틱 포",
+        "1일 1포"
+      ],
       "buyUrl": "",
       "note": "락토핏 라인 중 프로바이오틱스 10억 CFU를 담은 구성. 물 없이 1포를 바로 먹어요.",
       "source": "식약처 품목제조신고 20040020016603",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "eye-ckd-iclear-astaxanthin",
+      "category": "eye-health",
+      "brand": "종근당건강",
+      "name": "아이클리어 루테인지아잔틴 아스타잔틴",
+      "manufacturer": "종근당건강(주)",
+      "keyIngredients": [
+        "루테인 18.182mg",
+        "총지아잔틴 1.818mg",
+        "아스타잔틴(헤마토코쿠스추출물)",
+        "비타민A 700μg RAE",
+        "비타민C 30mg",
+        "비타민E 11mg α-TE",
+        "아연 8.5mg"
+      ],
+      "form": "연질캡슐(0.5g×30캡슐)",
+      "dailyDose": "1일 1회, 1캡슐",
+      "highlights": [
+        "루테인지아잔틴+아스타잔틴",
+        "눈 노화·눈 피로 이중 케어",
+        "비타민·미네랄 배합"
+      ],
+      "buyUrl": "",
+      "note": "루테인지아잔틴복합추출물에 눈 피로도 개선 기능성 원료인 아스타잔틴(헤마토코쿠스추출물)을 더한 제품. 아스타잔틴 함량은 식약처 신고 자료에 따라 4~6mg으로 표시가 갈려 공식 상세를 확인해 주세요.",
+      "source": "식약처 품목제조신고 20040020016678·종근당건강 공식몰",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "eye-nutrione-164-astaxanthin",
+      "category": "eye-health",
+      "brand": "뉴트리원",
+      "name": "루테인지아잔틴164 아스타잔틴",
+      "manufacturer": "(주)노바렉스 2공장(제조) / 뉴트리원(판매)",
+      "keyIngredients": [
+        "루테인 16mg",
+        "총지아잔틴 4mg",
+        "아스타잔틴 8mg",
+        "비타민A 210μg RAE",
+        "비타민E 3.3mg α-TE",
+        "셀렌 16.5μg"
+      ],
+      "form": "연질캡슐(250mg×60캡슐, 2개월분)",
+      "dailyDose": "1일 1회, 1캡슐",
+      "highlights": [
+        "아스타잔틴 8mg",
+        "루테인 16mg·지아잔틴 4mg",
+        "1일 1캡슐"
+      ],
+      "buyUrl": "",
+      "note": "아스타잔틴을 8mg 담은 고함량 눈 피로 케어 제품. 대두·쇠고기 성분이 들어 있어 알레르기는 원료 표시를 확인하세요.",
+      "source": "뉴트리원 공식몰 상품정보 제공고시",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "joint-ckd-msm",
+      "category": "joint",
+      "brand": "종근당건강",
+      "name": "관절연골엔 MSM",
+      "manufacturer": "종근당건강(주)",
+      "keyIngredients": [
+        "MSM 1,500mg",
+        "비타민D 5μg",
+        "아연 8.5mg"
+      ],
+      "form": "정제(900mg×60정, 1개월분)",
+      "dailyDose": "1일 2회, 1회 1정",
+      "highlights": [
+        "MSM 1,500mg",
+        "비타민D·아연 배합",
+        "1일 2정"
+      ],
+      "buyUrl": "",
+      "note": "관절·연골 건강 기능성 원료인 MSM을 식약처 일일섭취량 범위(1,500~2,000mg)에 담은 제품. 비타민D·아연이 함께 들어 있어 다른 영양제와 겹치지 않는지 확인하세요.",
+      "source": "다나와 상품정보·한국소비자원 MSM 비교공감(2024)",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "joint-juyeong-chondroitin1200",
+      "category": "joint",
+      "brand": "주영엔에스",
+      "name": "관절엔 콘드로이친 1200",
+      "manufacturer": "콜마비앤에이치(주) 세종3공장(제조) / 주영엔에스(주)(판매)",
+      "keyIngredients": [
+        "콘드로이친황산염 1,200mg(1일 2정 기준)",
+        "소 연골 유래 콘드로이친"
+      ],
+      "form": "정제(900mg×60정)",
+      "dailyDose": "1일 1회, 1회 2정",
+      "highlights": [
+        "콘드로이친 1,200mg",
+        "소 연골 유래",
+        "식약처 일일섭취량 100%"
+      ],
+      "buyUrl": "",
+      "note": "소 연골에서 뽑은 콘드로이친황산염을 1일 2정에 1,200mg 담은 관절·연골 건강 제품. 쇠고기 성분이 들어 있어요.",
+      "source": "주영엔에스 공식몰·콜마비앤에이치 제품 정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "joint-koreaeundan-cal-mag-d",
+      "category": "joint",
+      "brand": "고려은단",
+      "name": "뼈건강 칼마디 칼슘·마그네슘·비타민D 이지",
+      "manufacturer": "고려은단 헬스케어(주)",
+      "keyIngredients": [
+        "칼슘 700mg",
+        "마그네슘 350mg",
+        "비타민D 20μg"
+      ],
+      "form": "제피정(1,660mg×2정 1회분)",
+      "dailyDose": "1일 1회, 1회 2정",
+      "highlights": [
+        "칼슘 700mg",
+        "마그네슘 350mg",
+        "비타민D 20μg"
+      ],
+      "buyUrl": "",
+      "note": "칼슘·마그네슘·비타민D를 한 번에 담은 뼈 건강 제품. 마그네슘이 성인 1일 상한섭취량(350mg)에 맞춰져 있어 다른 마그네슘 제품과 겹치지 않게 확인하세요.",
+      "source": "식약처 품목제조신고 20160006005101",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "joint-gnm-boswellia",
+      "category": "joint",
+      "brand": "GNM 자연의품격",
+      "name": "프리미엄 보스웰리아",
+      "manufacturer": "(주)한미양행(제조) / GNM자연의품격(판매)",
+      "keyIngredients": [
+        "보스웰리아추출분말(AKBA+KBA 100mg/1정)",
+        "비타민D 5μg",
+        "망간 1.5mg",
+        "셀렌 27.5μg"
+      ],
+      "form": "정제(1,000mg×30정)",
+      "dailyDose": "1일 1회, 1회 1정 (포장 표시 1일 1~2회)",
+      "highlights": [
+        "AKBA+KBA 100mg",
+        "보스웰리아 추출분말",
+        "당류가공품"
+      ],
+      "buyUrl": "",
+      "note": "보스웰리아추출분말을 담은 당류가공품(일반식품)으로, 식약처 관절 기능성을 인정받은 건강기능식품은 아니에요. 우유·조개류(홍합) 성분이 들어 있어요.",
+      "source": "GNM자연의품격 상품정보·신세계쇼핑 상품고시",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "liver-ckd-healthycan-royal",
+      "category": "liver",
+      "brand": "종근당건강",
+      "name": "헬씨칸 밀크씨슬 로얄",
+      "manufacturer": "종근당건강(주)",
+      "keyIngredients": [
+        "밀크씨슬추출물(실리마린) 130mg",
+        "비타민B1 12mg",
+        "비타민B2 14mg",
+        "비타민B6 15mg",
+        "비타민D 10μg",
+        "비타민E 11mg α-TE"
+      ],
+      "form": "캡슐(800mg×30캡슐)",
+      "dailyDose": "1일 1회, 1캡슐",
+      "highlights": [
+        "실리마린 130mg",
+        "비타민B군 1,000%",
+        "6중 복합 기능성"
+      ],
+      "buyUrl": "",
+      "note": "밀크씨슬추출물(실리마린)에 비타민B1·B2·B6·D·E를 더한 간 건강 제품. 비타민B군 함량이 높아 다른 고함량 비타민B 제품과 겹치지 않게 챙기세요.",
+      "source": "종근당건강 공식몰·다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "liver-koreaeundan-pure-milks",
+      "category": "liver",
+      "brand": "고려은단",
+      "name": "퓨어 밀크씨슬",
+      "manufacturer": "고려은단 헬스케어(주)",
+      "keyIngredients": [
+        "밀크씨슬추출물(실리마린) 130mg"
+      ],
+      "form": "정제(350mg)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "실리마린 130mg",
+        "1일 1정",
+        "리뉴얼 180정 6개월분"
+      ],
+      "buyUrl": "",
+      "note": "식약처가 간 건강 기능성을 인정한 밀크씨슬 추출물 단일 제품. 목 넘김이 편하도록 크기를 줄인 정제로 리뉴얼됐고, 180정 6개월분 구성이에요.",
+      "source": "식약처 품목제조신고 2016000600573·고려은단 리뉴얼 보도자료",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "liver-gnm-milks",
+      "category": "liver",
+      "brand": "GNM 자연의품격",
+      "name": "건강한 간 밀크씨슬",
+      "manufacturer": "(주)극동에치팜(제조) / GNM자연의품격(판매)",
+      "keyIngredients": [
+        "밀크씨슬추출물(실리마린) 130mg",
+        "비타민B1 1.1mg",
+        "비타민B2 1.2mg",
+        "나이아신 13.5mg",
+        "판토텐산 4.6mg",
+        "비타민B6 1.4mg"
+      ],
+      "form": "정제(900mg×30정)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "실리마린 130mg",
+        "비타민B군 5종 배합",
+        "1일 1정"
+      ],
+      "buyUrl": "",
+      "note": "실리마린 130mg에 비타민B군 5종을 더한 간 건강 제품. 홍삼농축액분말·헛개나무열매추출물분말·버섯 추출물 등이 부원료로 함께 들어 있어요.",
+      "source": "다나와 상품정보·제품 표시사항",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "liver-ahnkook-hovenia",
+      "category": "liver",
+      "brand": "안국건강",
+      "name": "간&피로 솔루션 헛개",
+      "manufacturer": "코스맥스바이오(주)(제조) / 안국건강(판매)",
+      "keyIngredients": [
+        "헛개나무과병추출분말(제2008-55호) 2,460mg",
+        "밀크씨슬추출물·민들레추출물분말·비타민C 등 부원료"
+      ],
+      "form": "정제(3,000mg×1포)",
+      "dailyDose": "1일 1회, 1회 1포",
+      "highlights": [
+        "헛개나무과병추출분말 2,460mg",
+        "알콜성 손상으로부터 간 보호 기능성",
+        "1일 1포"
+      ],
+      "buyUrl": "",
+      "note": "식약처 개별인정 원료인 헛개나무과병추출분말을 1일 섭취량(2,460mg)에 맞춰 담은 간 건강 제품. 임산부·수유부는 섭취를 피하고 간 질환이 있으면 전문가와 상담하세요.",
+      "source": "식약처 품목제조신고 200400200023523",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "skin-evercollagen-time-biotin",
+      "category": "skin",
+      "brand": "에버콜라겐",
+      "name": "타임 비오틴",
+      "manufacturer": "(주)노바렉스(제조) / 뉴트리(판매)",
+      "keyIngredients": [
+        "저분자콜라겐펩타이드(제2023-14호)",
+        "Gly-Pro-Hyp 30mg",
+        "비오틴 1,000μg"
+      ],
+      "form": "분말 스틱(3,000mg×1포)",
+      "dailyDose": "1일 1회, 1회 1포",
+      "highlights": [
+        "저분자콜라겐펩타이드",
+        "비오틴 1,000μg",
+        "석류·크랜베리 향"
+      ],
+      "buyUrl": "",
+      "note": "피부 보습·자외선 손상으로부터 피부 건강 유지 기능성을 인정받은 저분자콜라겐펩타이드와 비오틴을 함께 담은 스틱형 제품. 물 없이 바로 섭취해요.",
+      "source": "식약처 품목제조신고 200400200082793",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "skin-bblab-collagen5000",
+      "category": "skin",
+      "brand": "비비랩",
+      "name": "저분자 콜라겐 5000",
+      "manufacturer": "(주)코스팜(생산) / 뉴트리원(판매)",
+      "keyIngredients": [
+        "저분자피쉬콜라겐 5,000mg(1포)",
+        "L-글루타치온 효모추출물·히알루론산·엘라스틴",
+        "비타민C"
+      ],
+      "form": "분말 스틱(6.5g×15포)",
+      "dailyDose": "1일 1회, 1회 1포",
+      "highlights": [
+        "저분자 콜라겐 5,000mg",
+        "글루타치온·히알루론산 배합",
+        "기타가공품"
+      ],
+      "buyUrl": "",
+      "note": "한 포에 저분자 피쉬콜라겐 5,000mg을 담은 고함량 제품이지만 건강기능식품이 아닌 기타가공품(일반식품)이에요. 우유·대두·토마토 성분이 들어 있어요.",
+      "source": "뉴트리원 공식몰 상품정보 제공고시·출시 보도자료",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "skin-dk-mayfitv-biotin-pantothenic",
+      "category": "skin",
+      "brand": "동국제약",
+      "name": "마이핏V 비오틴 판토텐산 플러스",
+      "manufacturer": "동국제약",
+      "keyIngredients": [
+        "비오틴 5,000μg",
+        "판토텐산 50mg",
+        "콜라겐 30mg"
+      ],
+      "form": "정제(600mg×30정)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "비오틴 5,000μg",
+        "판토텐산 50mg",
+        "1일 1정"
+      ],
+      "buyUrl": "",
+      "note": "비오틴 5,000μg과 판토텐산 50mg을 1정에 담은 피부 건강 제품. 비오틴은 혈액검사 결과에 영향을 줄 수 있다고 알려져 있어 검사 전에는 복용 사실을 알려 주세요.",
+      "source": "동국제약 보도자료·다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "skin-ckd-hyaluronic",
+      "category": "skin",
+      "brand": "종근당",
+      "name": "피부보습엔 먹는 히알루론산",
+      "manufacturer": "(주)알피바이오(제조) / (주)종근당 천안공장(유통)",
+      "keyIngredients": [
+        "히알루론산 120mg",
+        "비타민A 700μg RAE",
+        "비타민C 30mg",
+        "비타민D 25μg",
+        "비타민E 11mg α-TE"
+      ],
+      "form": "연질캡슐(950mg×30캡슐)",
+      "dailyDose": "1일 1회, 1회 1캡슐",
+      "highlights": [
+        "히알루론산 120mg",
+        "비타민A·C·D·E 배합",
+        "1일 1캡슐"
+      ],
+      "buyUrl": "",
+      "note": "피부 보습 기능성을 인정받은 히알루론산 120mg에 비타민A·C·D·E를 더한 제품. 비타민D가 25μg(250%)로 넉넉해 다른 비타민D 제품과 합산해 확인하세요.",
+      "source": "동원몰 상품정보 제공고시",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "skin-ckd-allme-collagen3270",
+      "category": "skin",
+      "brand": "종근당건강",
+      "name": "올앳미 콜라겐3270",
+      "manufacturer": "(주)서흥(제조) / 종근당건강(판매)",
+      "keyIngredients": [
+        "피쉬콜라겐펩타이드(제2019-12호) 3,270mg(1일 2포)",
+        "비타민C 150mg"
+      ],
+      "form": "분말 스틱(3g×1포)",
+      "dailyDose": "1일 2회, 1회 1포 (또는 1일 1회 2포)",
+      "highlights": [
+        "피쉬콜라겐펩타이드 3,270mg",
+        "비타민C 150mg",
+        "파인애플맛"
+      ],
+      "buyUrl": "",
+      "note": "식약처 개별인정 피쉬콜라겐펩타이드를 1일 섭취량(3,270mg)에 맞춰 담은 피부 보습·자외선 피부 건강 제품. 우유 성분이 들어 있어요.",
+      "source": "식약처 품목제조신고 200400200061617·종근당건강 공식몰",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "vital-jkj-everytime",
+      "category": "vital",
+      "brand": "정관장",
+      "name": "홍삼정 에브리타임",
+      "manufacturer": "(주)한국인삼공사",
+      "keyIngredients": [
+        "홍삼농축액(6년근) 30%",
+        "진세노사이드 Rg1+Rb1+Rg3 11.6mg(1포)"
+      ],
+      "form": "액상 스틱(10mL×30포)",
+      "dailyDose": "1일 1회, 1회 1포 (식후 또는 식간)",
+      "highlights": [
+        "6년근 홍삼농축액",
+        "진세노사이드 11.6mg",
+        "물 없이 1포"
+      ],
+      "buyUrl": "",
+      "note": "면역력 증진·피로 개선 등 5중 기능성을 인정받은 6년근 홍삼 스틱. 당뇨치료제·혈액항응고제를 복용 중이면 섭취 전 전문가와 상담하세요.",
+      "source": "정관장 공식몰·신세계쇼핑 상품고시",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "vital-drlin-folate800",
+      "category": "vital",
+      "brand": "닥터린",
+      "name": "액티브 활성엽산 800",
+      "manufacturer": "콜마비앤에이치(주) 음성공장(제조) / 닥터린(판매)",
+      "keyIngredients": [
+        "엽산 800μg",
+        "비타민B2 2.8mg",
+        "비타민B6 3mg",
+        "비타민B12 2.4μg",
+        "아연 2.55mg"
+      ],
+      "form": "정제(250mg×60정, 2개월분)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "엽산 800μg",
+        "비타민B군·아연 배합",
+        "1일 1정"
+      ],
+      "buyUrl": "",
+      "note": "1정에 엽산 800μg(1일 영양성분 기준치의 200%)을 담은 여성·임산부용 엽산 제품. 비타민B2·B6·B12와 아연을 함께 배합했어요.",
+      "source": "다나와·현대Hmall 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "vital-jw-inositol4000",
+      "category": "vital",
+      "brand": "JW중외제약",
+      "name": "콜린 미오 이노시톨 4000",
+      "manufacturer": "(주)비오팜(제조) / 제이더블유생활건강(주)(유통)",
+      "keyIngredients": [
+        "이노시톨 4,000mg",
+        "콜린 10mg",
+        "엽산 400μg DFE",
+        "비타민B2 1.4mg·B6 1.5mg·B12 2.4μg",
+        "비타민C 100mg·D 10μg·마그네슘 47.25mg·아연 2.55mg·크롬 30μg"
+      ],
+      "form": "분말 스틱(5g×30포)",
+      "dailyDose": "1일 1회, 1회 1포",
+      "highlights": [
+        "미오 이노시톨 4,000mg",
+        "엽산·비타민B군 배합",
+        "기타가공품"
+      ],
+      "buyUrl": "",
+      "note": "한 포에 이노시톨 4,000mg과 엽산·비타민·미네랄을 담은 레몬맛 스틱. 건강기능식품이 아닌 기타가공품(일반식품)이며, 우유·대두 성분이 들어 있어요.",
+      "source": "JW생활건강 공식몰·다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "vital-ckd-hemoron-iron",
+      "category": "vital",
+      "brand": "종근당건강",
+      "name": "헤모론철분",
+      "manufacturer": "종근당건강(주)",
+      "keyIngredients": [
+        "철 5.22mg(1캡슐당)",
+        "엽산·비타민B1·B2·B6·C·니코틴산아미드·아연 배합"
+      ],
+      "form": "연질캡슐(500mg×60캡슐, 1개월분)",
+      "dailyDose": "1일 2회, 1회 1캡슐",
+      "highlights": [
+        "철 5.22mg(1캡슐)",
+        "엽산·비타민B군 배합",
+        "1일 2캡슐"
+      ],
+      "buyUrl": "",
+      "note": "철에 엽산·비타민B군·아연을 함께 담은 철분 제품. 1일 2캡슐 기준 철 약 10.4mg을 섭취하며, 6세 이하는 과량 섭취하지 않도록 주의해요.",
+      "source": "식약처 품목제조신고 20040020016362·에누리 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "vital-gnm-sawpalmetto115",
+      "category": "vital",
+      "brand": "GNM 자연의품격",
+      "name": "초임계 쏘팔메토115 옥타코사놀",
+      "manufacturer": "GNM자연의품격",
+      "keyIngredients": [
+        "쏘팔메토추출물 115mg",
+        "로르산 90mg",
+        "옥타코사놀 7mg",
+        "비타민B1 1.2mg·B2 1.4mg·B6 1.5mg",
+        "셀렌 55μg·아연 2.55mg"
+      ],
+      "form": "캡슐(500mg×90캡슐, 3개월분)",
+      "dailyDose": "1일 1회, 1회 1캡슐",
+      "highlights": [
+        "쏘팔메토추출물 115mg",
+        "로르산 90mg",
+        "남성 전립선 건강"
+      ],
+      "buyUrl": "",
+      "note": "전립선 건강 유지에 도움을 줄 수 있는 쏘팔메토추출물에 옥타코사놀·비타민B군·셀렌·아연을 배합한 남성용 제품.",
+      "source": "다나와·에누리 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "vital-gnm-arginine6200",
+      "category": "vital",
+      "brand": "GNM 자연의품격",
+      "name": "아르기닌 6200",
+      "manufacturer": "(주)지엔엠라이프",
+      "keyIngredients": [
+        "L-아르지닌 6,200mg(1포)",
+        "L-카르니틴 100mg",
+        "타우린 100mg",
+        "오르니틴·시트룰린·아스파트산 배합"
+      ],
+      "form": "젤리 스틱(25g×15포)",
+      "dailyDose": "1일 1회, 1회 1포 (씹어서 섭취)",
+      "highlights": [
+        "L-아르지닌 6,200mg",
+        "파인애플향 젤리",
+        "당류 ZERO"
+      ],
+      "buyUrl": "",
+      "note": "한 포에 L-아르지닌 6,200mg을 담은 파인애플향 젤리형 스틱. 건강기능식품이 아닌 일반식품(젤리형)이라 하루 1포만 섭취하세요.",
+      "source": "지엔엠라이프 제품 정보·에누리 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "metab-ckd-banaba",
+      "category": "metabolism",
+      "brand": "종근당",
+      "name": "혈당건강엔 바나바",
+      "manufacturer": "콜마비앤에이치(주) 음성공장(제조) / 종근당(유통)",
+      "keyIngredients": [
+        "바나바잎추출물(코로솔산) 1.3mg",
+        "비타민B1 1.2mg",
+        "아연 8.5mg",
+        "셀렌 55μg",
+        "크롬 30μg"
+      ],
+      "form": "정제(500mg×90정, 3개월분)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "코로솔산 1.3mg",
+        "식후 혈당상승 억제",
+        "1일 1정"
+      ],
+      "buyUrl": "",
+      "note": "바나바잎추출물(코로솔산 1.3mg)로 식후 혈당상승 억제에 도움을 줄 수 있는 제품. 당뇨병이 있으면 섭취 전 전문가와 상담하고, 어린이·임산부·수유부는 피하세요.",
+      "source": "신세계쇼핑 상품고시·다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "metab-daewoong-garcinia-plus",
+      "category": "metabolism",
+      "brand": "대웅생명과학",
+      "name": "가르시니아 플러스",
+      "manufacturer": "(주)비오팜(제조) / (주)대웅생명과학(판매)",
+      "keyIngredients": [
+        "가르시니아캄보지아추출물(총 HCA 760mg/1일 2정)",
+        "L-카르니틴·녹차농축분말·흰강낭콩추출물분말 등 부원료"
+      ],
+      "form": "정제(900mg×112정)",
+      "dailyDose": "1일 2회, 1회 1정",
+      "highlights": [
+        "총(-)-HCA 760mg",
+        "체지방 감소 기능성",
+        "1일 2정"
+      ],
+      "buyUrl": "",
+      "note": "가르시니아캄보지아추출물로 체지방 감소에 도움을 줄 수 있는 제품. 1일 2정에 총 HCA 760mg이 들어 있고, 임산부·수유부는 섭취를 피하세요.",
+      "source": "동원몰 상품정보·한국소비자원 비교공감(2025)",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "metab-dk-psyllium",
+      "category": "metabolism",
+      "brand": "동국제약",
+      "name": "마이핏B 더비움 쾌변행 차전자피",
+      "manufacturer": "(주)한풍네이처팜(제조) / 동국제약(판매)",
+      "keyIngredients": [
+        "차전자피식이섬유 6,000mg(1일 2포)",
+        "프룬·알로에베라·유산균 등 배합"
+      ],
+      "form": "환 스틱(5g×28포)",
+      "dailyDose": "1일 2회, 1회 1포 (물 최소 550mL와 함께)",
+      "highlights": [
+        "차전자피식이섬유 6,000mg",
+        "배변활동·콜레스테롤 개선",
+        "3.5mm 작은 환"
+      ],
+      "buyUrl": "",
+      "note": "차전자피식이섬유 6,000mg으로 배변활동 원활과 혈중 콜레스테롤 개선에 도움을 줄 수 있는 제품. 물을 충분히 마셔야 하고, 물에 녹여 두지 말고 환을 그대로 삼켜요.",
+      "source": "동국제약 보도자료·다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "metab-ckd-coq10-premium",
+      "category": "metabolism",
+      "brand": "종근당건강",
+      "name": "코큐텐 프리미엄",
+      "manufacturer": "종근당건강(주)",
+      "keyIngredients": [
+        "코엔자임Q10 100mg",
+        "비타민E 3.3mg α-TE"
+      ],
+      "form": "캡슐(60캡슐, 2개월분)",
+      "dailyDose": "1일 1회, 1회 1캡슐",
+      "highlights": [
+        "코엔자임Q10 100mg",
+        "항산화·에너지 생성",
+        "1일 1캡슐"
+      ],
+      "buyUrl": "",
+      "note": "코엔자임Q10을 100mg 담은 항산화·에너지 생성 제품. 지용성이라 식후에 물과 함께 섭취하면 좋아요.",
+      "source": "다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "metab-koreaeundan-megadose-b",
+      "category": "metabolism",
+      "brand": "고려은단",
+      "name": "메가도스B 비타민B군",
+      "manufacturer": "고려은단 헬스케어(주)",
+      "keyIngredients": [
+        "비타민B1 100mg",
+        "비타민B2 100mg",
+        "나이아신 50mg NE",
+        "판토텐산 100mg",
+        "비타민B6 50mg",
+        "비타민B12 100μg",
+        "엽산 400μg DFE",
+        "비오틴 900μg"
+      ],
+      "form": "코팅정제(850mg×30정)",
+      "dailyDose": "1일 1회, 1회 1정 (식후)",
+      "highlights": [
+        "비타민B군 8종",
+        "고함량 메가도스B",
+        "1일 1정"
+      ],
+      "buyUrl": "",
+      "note": "비타민B군 8종을 1정에 담은 고함량 제품. 공복에 먹으면 위장장애나 설사가 생길 수 있어 식사와 함께 또는 식후에 섭취하세요.",
+      "source": "식약처 품목제조신고 2016000600563·고려은단 제품 안내",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "imm-ckd-zinc-plus",
+      "category": "immunity",
+      "brand": "종근당",
+      "name": "아연 플러스",
+      "manufacturer": "콜마비앤에이치(주) 음성공장(제조) / 종근당(유통)",
+      "keyIngredients": [
+        "아연 30mg",
+        "구리 2mg"
+      ],
+      "form": "정제(700mg×90정, 3개월분)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "아연 30mg",
+        "구리 2mg 배합",
+        "1일 1정"
+      ],
+      "buyUrl": "",
+      "note": "아연 30mg에 구리를 함께 담은 면역 기능 제품. 아연이 1일 상한섭취량(35mg)에 가까워 다른 종합비타민과 합산해 과량이 되지 않게 확인하세요.",
+      "source": "동원몰 상품정보·다나와 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "imm-gnm-propolis05",
+      "category": "immunity",
+      "brand": "GNM 자연의품격",
+      "name": "프로폴리스05",
+      "manufacturer": "GNM자연의품격",
+      "keyIngredients": [
+        "프로폴리스(플라보노이드) 17mg",
+        "아연 8.5mg",
+        "판토텐산 7.5mg",
+        "비타민B2 1.4mg",
+        "비타민D 10μg"
+      ],
+      "form": "캡슐(600mg×30캡슐)",
+      "dailyDose": "1일 1회, 1회 1캡슐",
+      "highlights": [
+        "플라보노이드 17mg",
+        "5중 복합 기능성",
+        "항산화·구강 항균"
+      ],
+      "buyUrl": "",
+      "note": "프로폴리스 추출물에 아연·판토텐산·비타민B2·D를 더한 5중 복합 제품. 아연 8.5mg이 들어 있어 다른 아연 제품과 겹치지 않는지 확인하세요.",
+      "source": "다나와 상품정보·GNM자연의품격 안내",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "imm-nutricore-selenium",
+      "category": "immunity",
+      "brand": "뉴트리코어",
+      "name": "셀레늄",
+      "manufacturer": "뉴트리코어(판매) / 제조원 공식 상세 참조",
+      "keyIngredients": [
+        "셀레늄 200μg(1정)"
+      ],
+      "form": "정제(60정)",
+      "dailyDose": "1일 1회, 1회 1정",
+      "highlights": [
+        "셀레늄 200μg",
+        "항산화 기능성",
+        "무부형제 공법"
+      ],
+      "buyUrl": "",
+      "note": "항산화에 필요한 셀레늄을 200μg 담은 단일 제품. 1일 영양성분 기준치(55μg)의 약 364%로 상한섭취량(400μg) 이내이지만 다른 영양제의 셀레늄과 합산해 확인하세요.",
+      "source": "뉴트리코어 출시 자료·에누리 상품정보",
+      "isKoreanBrand": true
+    },
+    {
+      "id": "imm-ildong-himune-protein",
+      "category": "immunity",
+      "brand": "일동후디스",
+      "name": "하이뮨 프로틴 밸런스",
+      "manufacturer": "일동후디스(주)",
+      "keyIngredients": [
+        "단백질 20g(농축유청단백·분리대두단백·농축우유단백·분리유청단백)",
+        "칼슘 300mg",
+        "마그네슘 150mg",
+        "비타민D 10μg",
+        "아연 9mg",
+        "셀렌 27.5μg",
+        "비타민B6 3mg·비오틴 30μg·판토텐산 5mg"
+      ],
+      "form": "분말(38g, 1회 3스푼 또는 스틱 2포)",
+      "dailyDose": "1일 1회, 1회 38g (물 또는 우유 150~200mL)",
+      "highlights": [
+        "단백질 20g",
+        "칼슘·마그네슘·비타민D",
+        "아연·셀렌 배합"
+      ],
+      "buyUrl": "",
+      "note": "1회 38g에 단백질 20g과 칼슘·마그네슘·비타민D·아연 등을 담은 단백질 보충제. 우유·대두 성분이 들어 있고, 섭취 시 가스·복부팽만이 생길 수 있어요.",
+      "source": "식약처 품목제조신고 2004002001509022·신세계쇼핑 상품고시",
       "isKoreanBrand": true
     }
   ]

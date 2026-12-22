@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fffaf3" />
   <title>찰떡딜 | 국내 영양제 종류별 비교 가이드</title>
-  <meta name="description" content="멀티비타민·비타민C·비타민D·오메가3·눈 건강·마그네슘·수면·유산균까지, 국내 제조·국내 브랜드 영양제를 한곳에서 비교해 보세요." />
+  <meta name="description" content="멀티비타민·비타민C·비타민D·오메가3·눈 건강·마그네슘·수면·유산균·관절·뼈·간 건강·피부·미용·활력·대사·면역까지, 국내 제조·국내 브랜드 영양제를 한곳에서 비교해 보세요." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <!--
@@ -161,10 +161,16 @@
       padding: 10px 2px 6px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: 2px;
     }
     .chips::-webkit-scrollbar { display: none; }
+    @media (min-width: 620px) {
+      .chips { flex-wrap: wrap; overflow-x: visible; }
+    }
     .chip {
       flex: none;
+      scroll-snap-align: start;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -767,14 +773,14 @@
     <header class="hero">
       <span class="hero-badge">🌿 국내 제조·국내 브랜드 영양제</span>
       <h1>영양제, 종류별로 <span class="hl">나란히 비교</span>해 보세요</h1>
-      <p>멀티비타민부터 유산균까지, 국내에서 만든 대표 영양제를 한곳에 모았어요. 최대 3개를 비교함에 담아 성분·제형·섭취량을 한눈에 비교해 보세요.</p>
+      <p>멀티비타민·오메가3부터 관절·간 건강·피부·활력·면역까지, 국내에서 만든 대표 영양제를 한곳에 모았어요. 최대 3개를 비교함에 담아 성분·제형·섭취량을 한눈에 비교해 보세요.</p>
       <div class="hero-stats" id="heroStats" aria-live="polite">불러오는 중…</div>
     </header>
 
     <section class="controls" aria-label="검색 및 카테고리 필터">
       <div class="search-box">
         <span class="search-ico" aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="제품명·브랜드·성분 검색 (예: 루테인, 마그네슘)" autocomplete="off" aria-label="영양제 검색" />
+        <input id="searchInput" type="search" placeholder="제품명·브랜드·성분 검색 (예: 루테인, 밀크씨슬, 콜라겐)" autocomplete="off" aria-label="영양제 검색" />
         <button type="button" id="searchClear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
       <div class="chips" id="categoryChips" role="group" aria-label="카테고리 필터"></div>
@@ -866,7 +872,13 @@
         'omega-3':         { bg: '#e1efff', fg: '#2a67a5' },
         'eye-health':      { bg: '#e9e6ff', fg: '#5648b0' },
         'magnesium-sleep': { bg: '#f0e4ff', fg: '#6840aa' },
-        'probiotics':      { bg: '#e1f5ea', fg: '#1f7759' }
+        'probiotics':      { bg: '#e1f5ea', fg: '#1f7759' },
+        'joint':           { bg: '#e6f0d9', fg: '#587a1f' },
+        'liver':           { bg: '#fbe7cf', fg: '#9b5c17' },
+        'skin':            { bg: '#ffe4ee', fg: '#b34577' },
+        'vital':           { bg: '#fde9f7', fg: '#9c3d84' },
+        'metabolism':      { bg: '#ffece2', fg: '#b3542a' },
+        'immunity':        { bg: '#e2f3f1', fg: '#1f7a72' }
       };
 
       var state = {
