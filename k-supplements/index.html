@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fffaf3" />
   <title>찰떡딜 | 국내 영양제 종류별 비교 가이드</title>
-  <meta name="description" content="멀티비타민·비타민C·비타민D·오메가3·눈 건강·마그네슘·수면·유산균·관절·뼈·간 건강·피부·미용·활력·대사·면역까지, 국내 제조·국내 브랜드 영양제를 한곳에서 비교해 보세요." />
+  <meta name="description" content="멀티비타민·비타민C·비타민D·오메가3·눈 건강·마그네슘·수면·유산균·관절·뼈·간 건강·피부·미용·활력·대사·면역부터 소화효소·두뇌·혈행·여성 갱년기·다이어트·모발·항산화까지, 국내 제조·국내 브랜드 영양제를 한곳에서 비교해 보세요." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <!--
@@ -472,6 +472,79 @@
     }
     .footer a { color: var(--pink-deep); font-weight: 700; text-decoration: none; }
 
+    /* ── 쿠팡 파트너스 대가성 표기 ─────────────── */
+    .disclosure {
+      margin: 0 0 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #7a6a61;
+      text-align: center;
+    }
+    .disclosure strong { color: var(--ink); font-weight: 800; }
+    .footer .disclosure-line {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #8a7b72;
+    }
+
+    /* ── 카톡 오픈채팅방 배너 ──────────────────── */
+    .kakao-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px;
+      padding: 13px 15px;
+      background: linear-gradient(135deg, #fff6d9 0%, #ffe9f1 100%);
+      border: 1.5px solid #f3d7a8;
+      border-radius: 18px;
+      box-shadow: 0 3px 0 #fbe9c8;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .kakao-banner:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #fbe9c8; }
+    .kakao-banner:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+    .kakao-banner .kb-ico {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #fde047;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .kakao-banner .kb-text { flex: 1; min-width: 0; }
+    .kakao-banner .kb-title { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+    .kakao-banner .kb-sub { display: block; font-size: 11.5px; font-weight: 600; color: #7a6a61; margin-top: 2px; }
+    .kakao-banner .kb-go {
+      flex: none;
+      background: var(--pink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 카테고리 칩 안내 */
+    .chips-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9a8a80;
+      padding: 0 4px 2px;
+    }
+    @media (min-width: 620px) {
+      .chips-hint { display: none; }
+    }
+
     /* ── 하단 고정 비교 바 ───────────────────────── */
     .compare-bar {
       position: fixed;
@@ -773,17 +846,29 @@
     <header class="hero">
       <span class="hero-badge">🌿 국내 제조·국내 브랜드 영양제</span>
       <h1>영양제, 종류별로 <span class="hl">나란히 비교</span>해 보세요</h1>
-      <p>멀티비타민·오메가3부터 관절·간 건강·피부·활력·면역까지, 국내에서 만든 대표 영양제를 한곳에 모았어요. 최대 3개를 비교함에 담아 성분·제형·섭취량을 한눈에 비교해 보세요.</p>
+      <p>멀티비타민·오메가3부터 관절·간 건강·피부·활력·면역, 소화효소·두뇌·혈행·여성 갱년기·다이어트·모발·항산화까지 국내에서 만든 대표 영양제를 한곳에 모았어요. 최대 3개를 비교함에 담아 성분·제형·섭취량을 한눈에 비교해 보세요.</p>
       <div class="hero-stats" id="heroStats" aria-live="polite">불러오는 중…</div>
     </header>
+
+    <p class="disclosure" id="disclosureTop">이 페이지는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <a class="kakao-banner" id="kakaoBanner" href="https://open.kakao.com/o/phj7NbZi" target="_blank" rel="noopener noreferrer" aria-label="가성비 영양제 특가·정보 알림 카카오톡 오픈채팅방 입장하기">
+      <span class="kb-ico" aria-hidden="true">💬</span>
+      <span class="kb-text">
+        <span class="kb-title">가성비 영양제 특가·정보 알림 받고 싶다면?</span>
+        <span class="kb-sub">카톡 오픈채팅방에서 할인 소식과 영양제 정보를 받아보세요</span>
+      </span>
+      <span class="kb-go">오픈채팅방 입장하기 →</span>
+    </a>
 
     <section class="controls" aria-label="검색 및 카테고리 필터">
       <div class="search-box">
         <span class="search-ico" aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="제품명·브랜드·성분 검색 (예: 루테인, 밀크씨슬, 콜라겐)" autocomplete="off" aria-label="영양제 검색" />
+        <input id="searchInput" type="search" placeholder="제품명·브랜드·성분 검색 (예: 루테인, 오메가3, 유산균)" autocomplete="off" aria-label="영양제 검색" />
         <button type="button" id="searchClear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
       <div class="chips" id="categoryChips" role="group" aria-label="카테고리 필터"></div>
+      <p class="chips-hint" id="chipsHint">카테고리 칩은 좌우로 넘겨 볼 수 있어요</p>
     </section>
 
     <div class="result-bar">
@@ -822,6 +907,7 @@
     </section>
 
     <footer class="footer">
+      <p class="disclosure-line" id="disclosureFooter">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p>© 찰떡딜 (chaltteokdeal) · 건강은 천천히, 매일 조금씩 🍡</p>
       <p style="margin-top:4px;"><a href="https://chaltteokdeal.github.io/">찰떡딜 메인 홈으로 돌아가기</a></p>
     </footer>
@@ -878,7 +964,13 @@
         'skin':            { bg: '#ffe4ee', fg: '#b34577' },
         'vital':           { bg: '#fde9f7', fg: '#9c3d84' },
         'metabolism':      { bg: '#ffece2', fg: '#b3542a' },
-        'immunity':        { bg: '#e2f3f1', fg: '#1f7a72' }
+        'immunity':        { bg: '#e2f3f1', fg: '#1f7a72' },
+        'digestion':       { bg: '#f6e7c8', fg: '#7d5a10' },
+        'brain':           { bg: '#ded9ff', fg: '#4a35a3' },
+        'circulation':     { bg: '#ffdada', fg: '#b23636' },
+        'women':           { bg: '#ffdcec', fg: '#ab3a75' },
+        'diet':            { bg: '#d6f1df', fg: '#1f7a4d' },
+        'hair_antiox':     { bg: '#e8e2d6', fg: '#66553f' }
       };
 
       var state = {
@@ -894,6 +986,7 @@
       var grid = $('productGrid');
       var heroStats = $('heroStats');
       var chipsEl = $('categoryChips');
+      var chipsHint = $('chipsHint');
       var searchInput = $('searchInput');
       var searchClear = $('searchClear');
       var resultCount = $('resultCount');
@@ -970,6 +1063,7 @@
           html += chipHtml(c.id, c.emoji, c.chip, n);
         });
         chipsEl.innerHTML = html;
+        if (chipsHint) chipsHint.textContent = '카테고리 ' + state.categories.length + '개 · 칩을 좌우로 넘겨 보세요';
       }
       function chipHtml(id, emoji, label, count) {
         var pressed = state.activeCategory === id ? 'true' : 'false';
