@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fffaf3" />
+  <title>쿠파스 링크 도우미 (관리자) | 찰떡딜</title>
+  <!--
+    ┌─────────────────────────────────────────────────────────────┐
+    │ 쿠파스 링크 발급 도우미 (관리자 전용 · noindex)              │
+    │ - 데이터: 같은 폴더의 products.json (19개 카테고리·108종)     │
+    │ - 입력한 링크는 localStorage(k_supplements_coupas_links_v1)   │
+    │   에만 저장됩니다. products.json 자체는 건드리지 않아요.      │
+    └─────────────────────────────────────────────────────────────┘
+  -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --card: #ffffff;
+      --ink: #3b302b;
+      --muted: #8a7b72;
+      --pink: #e0678e;
+      --pink-deep: #c7507a;
+      --pink-soft: #ffeef4;
+      --pink-line: #f5c7d6;
+      --mint: #e3f5ee;
+      --mint-deep: #2f8f77;
+      --mint-line: #bfe3d6;
+      --cream: #fff4e2;
+      --cream-line: #f3ddc0;
+      --warn: #a9641f;
+      --warn-bg: #fff6e8;
+      --warn-line: #f1d4ad;
+      --border: #f0dcd4;
+      --shadow: #f3d8e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #fffaf3 0%, #f6fbf7 55%, #fff2f6 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 164px;
+    }
+
+    /* ── 상단 히어로 ─────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 20px 16px 16px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 var(--pink-soft);
+      margin-bottom: 12px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--mint-deep);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--mint-line);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero h1 .hl { color: var(--pink-deep); }
+    .hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .hero p b { color: var(--mint-deep); font-weight: 800; }
+    .hero-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+    .hero-steps span {
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-line);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    /* ── 진행률 + 검색 + 필터 패널 ───────────────── */
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 14px 8px;
+      box-shadow: 0 3px 0 var(--pink-soft);
+      margin-bottom: 6px;
+    }
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .progress-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .progress-count {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      white-space: nowrap;
+    }
+    .progress-count b {
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .progress-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--mint-line), var(--mint-deep));
+      transition: width 0.25s ease;
+    }
+    .progress-complete .progress-fill {
+      background: linear-gradient(90deg, #bfe3d6, var(--mint-deep));
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0 12px;
+      height: 46px;
+      margin-top: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box:focus-within {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-soft);
+    }
+    .search-ico { font-size: 16px; opacity: 0.75; }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      height: 100%;
+    }
+    .search-box input::placeholder { color: #b5a49a; font-size: 14.5px; }
+    .search-box input::-webkit-search-cancel-button { display: none; }
+    .search-clear {
+      border: none;
+      background: #efe3dc;
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      margin-top: 4px;
+      padding: 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--pink);
+      flex: none;
+      cursor: pointer;
+    }
+    .toggle-row .toggle-hint {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .save-note {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 4px 8px;
+      line-height: 1.45;
+    }
+
+    /* ── 섹션 헤더 ──────────────────────────────── */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 4px 10px;
+    }
+    .sec-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .sec-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── 버튼 ───────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 3px solid var(--pink-line); outline-offset: 2px; }
+    .btn-pink { background: var(--pink-soft); color: var(--pink-deep); border-color: var(--pink-line); }
+    .btn-mint { background: var(--mint); color: var(--mint-deep); border-color: var(--mint-line); }
+    .btn-cream { background: var(--cream); color: #8a5a1f; border-color: var(--cream-line); }
+    .btn-ghost { background: #fff; color: var(--muted); border-color: var(--border); }
+    .btn-sm { min-height: 44px; padding: 0 8px; font-size: 13.5px; border-radius: 13px; }
+
+    /* ── 제품 카드 ──────────────────────────────── */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pcard {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 3px 0 var(--pink-soft);
+    }
+    .pcard.is-ok {
+      border-color: var(--mint-line);
+      background: linear-gradient(180deg, #ffffff 0%, #f3fbf7 100%);
+      box-shadow: 0 3px 0 var(--mint);
+    }
+    .pcard.is-warn {
+      border-color: var(--warn-line);
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf2 100%);
+      box-shadow: 0 3px 0 #f7e3c8;
+    }
+    .pcard-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 7px;
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 9px;
+    }
+    .p-brand {
+      font-size: 13px;
+      font-weight: 800;
+      color: #7a531f;
+      background: var(--cream);
+      border: 1px solid var(--cream-line);
+      border-radius: 8px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+    .p-name { font-weight: 700; color: var(--ink); }
+    .p-cat {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f7f1ec;
+      border-radius: 999px;
+      padding: 1px 8px;
+      white-space: nowrap;
+    }
+    .pcard-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pcard-actions .btn { flex: 1; min-width: 0; }
+    .pcard-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .link-input {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      padding: 0 12px;
+      font: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .link-input::placeholder { color: #b5a49a; font-size: 13.5px; }
+    .link-input:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-soft);
+      background: #fff;
+    }
+    .pcard.is-ok .link-input { border-color: var(--mint-line); background: #fff; }
+    .pcard.is-ok .link-input:focus { border-color: var(--mint-deep); box-shadow: 0 0 0 3px var(--mint); }
+    .pcard.is-warn .link-input { border-color: var(--warn-line); background: #fff; }
+    .btn-clear {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      border-radius: 13px;
+      border: 1.5px solid var(--pink-line);
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-clear:active { transform: scale(0.96); }
+    .pcard-status {
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      min-height: 18px;
+    }
+    .st-empty { color: #b5a49a; font-weight: 600; }
+    .st-ok { color: var(--mint-deep); }
+    .st-warn { color: var(--warn); }
+
+    /* ── 카테고리 접기/펼치기 ───────────────────── */
+    details.cat {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 0 var(--pink-soft);
+      overflow: hidden;
+    }
+    details.cat > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 56px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14.5px;
+      user-select: none;
+    }
+    details.cat > summary::-webkit-details-marker { display: none; }
+    details.cat > summary:focus-visible { outline: 3px solid var(--pink-line); outline-offset: -3px; }
+    .cat-emoji { font-size: 19px; flex: none; }
+    .cat-label { min-width: 0; }
+    .cat-match {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .cat-badge {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f6ece6;
+      color: var(--muted);
+      white-space: nowrap;
+      flex: none;
+    }
+    .cat-badge.is-mid { background: var(--pink-soft); color: var(--pink-deep); }
+    .cat-badge.is-done { background: var(--mint); color: var(--mint-deep); }
+    .cat-arrow {
+      font-size: 12px;
+      color: var(--muted);
+      flex: none;
+      transition: transform 0.15s ease;
+    }
+    details.cat[open] .cat-arrow { transform: rotate(180deg); }
+    details.cat > .card-list {
+      padding: 2px 10px 12px;
+    }
+
+    .empty, .error-box {
+      background: var(--card);
+      border: 1.5px dashed var(--pink-line);
+      border-radius: 18px;
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .error-box .btn { margin-top: 12px; }
+
+    .foot-note {
+      text-align: center;
+      font-size: 12px;
+      color: #b5a49a;
+      margin-top: 22px;
+      line-height: 1.5;
+    }
+
+    /* ── 토스트 ─────────────────────────────────── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(128px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(6px);
+      z-index: 60;
+      max-width: min(92vw, 560px);
+      background: #3b302b;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(59, 48, 43, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.is-warn { background: var(--warn); }
+
+    /* ── 하단 고정 바 ───────────────────────────── */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 250, 243, 0.97);
+      border-top: 1.5px solid var(--border);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 16px rgba(243, 216, 224, 0.55);
+    }
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .bar-info {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .bar-info b { color: var(--pink-deep); font-size: 14px; }
+    .bar-btns { display: flex; gap: 8px; }
+    .bar-btns .btn { flex: 1; min-height: 48px; padding: 0 6px; font-size: 13.5px; }
+    .bar-btns .btn-reset { flex: 0.62; }
+
+    /* ── 수동 복사 모달 ─────────────────────────── */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(59, 48, 43, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 10px 30px rgba(59, 48, 43, 0.16);
+    }
+    .modal-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .modal-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+    .modal-box textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font: inherit;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .modal-box .btn { width: 100%; }
+
+    @media (min-width: 560px) {
+      .bar-btns .btn { flex: 0 1 auto; padding: 0 18px; }
+      .bar-btns { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="hero-badge">🔒 관리자 전용 · 검색 비노출</span>
+      <h1>쿠파스 <span class="hl">링크 도우미</span></h1>
+      <p>상품명을 복사해 쿠파스에서 검색한 뒤,<br />발급된 <b>link.coupang.com/a/...</b> 링크를 붙여넣어 주세요.</p>
+      <div class="hero-steps">
+        <span>1. 상품명 복사</span>
+        <span>2. 쿠파스 열기</span>
+        <span>3. 링크 붙여넣기</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="입력 현황과 필터">
+      <div class="progress-head">
+        <div class="progress-title">입력 현황</div>
+        <div class="progress-count"><b id="doneCount">0</b> / <span id="totalCount">–</span> 입력됨</div>
+      </div>
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-label="링크 입력 진행률" aria-valuemin="0" aria-valuemax="108" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" placeholder="브랜드·제품명·카테고리 검색" autocomplete="off" enterkeyhint="search" aria-label="상품 검색" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+
+      <label class="toggle-row" for="filterUnfilled">
+        <input type="checkbox" id="filterUnfilled" />
+        <span>⬜ 미입력만 보기</span>
+        <span class="toggle-hint" id="unfilledHint"></span>
+      </label>
+      <p class="save-note">💾 입력한 링크는 이 브라우저에만 저장돼요. 새로고침해도 유지됩니다.</p>
+    </section>
+
+    <section class="sec" id="repSection" aria-label="먼저 챙길 대표 제품">
+      <div class="sec-head">
+        <h2>⭐ 먼저 챙길 대표 제품</h2>
+        <span class="sec-sub" id="repSub">불러오는 중…</span>
+      </div>
+      <div id="repList" class="card-list"></div>
+    </section>
+
+    <section class="sec" id="allSection" aria-label="카테고리별 전체 상품">
+      <div class="sec-head">
+        <h2>📦 카테고리별 전체 상품</h2>
+        <span class="sec-sub" id="allSub">불러오는 중…</span>
+      </div>
+      <div id="catList"></div>
+      <div id="emptyResult" class="empty" hidden>🔍 조건에 맞는 상품이 없어요.<br />검색어나 필터를 바꿔 보세요.</div>
+    </section>
+
+    <p class="foot-note">🔒 이 페이지는 검색에 노출되지 않아요 · 찰떡딜 내부용</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="bottom-bar" id="bottomBar" role="region" aria-label="일괄 복사">
+    <div class="bottom-inner">
+      <div class="bar-info"><b id="barCount">0</b>개 링크 입력됨 · 입력된 항목만 복사돼요</div>
+      <div class="bar-btns">
+        <button type="button" class="btn btn-mint" id="btnCopyJson">📋 JSON 복사</button>
+        <button type="button" class="btn btn-pink" id="btnCopyText">📝 텍스트 복사</button>
+        <button type="button" class="btn btn-ghost btn-reset" id="btnReset">🧹 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="manualModal" hidden role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+    <div class="modal-box">
+      <h3 id="manualTitle">직접 복사해 주세요</h3>
+      <p>자동 복사가 안 될 때는 아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.</p>
+      <textarea id="manualText" readonly></textarea>
+      <button type="button" class="btn btn-pink" id="manualClose">닫기</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var LS_KEY = 'k_supplements_coupas_links_v1';
+    var COUPAS_URL = 'https://partners.coupang.com/';
+
+    // 주요 카테고리별 대표 인기 제품 1종씩 (products.json에 실제 존재하는 id만)
+    var REP_IDS = [
+      'mv-koreaeundan-allinone',              // 멀티비타민
+      'vc-koreaeundan-1000',                  // 비타민C
+      'vd-ckd-2000iu',                        // 비타민D
+      'om-ckd-promega-rtg-vitd',              // 오메가3
+      'eye-ahnkook-iwon-mini',                // 눈 건강
+      'mg-ckd-imvita-magnesium',              // 마그네슘
+      'pb-ckd-lactofit-gold',                 // 유산균
+      'joint-ckd-msm',                        // 관절·뼈
+      'liver-ckd-healthycan-royal',           // 간 건강
+      'skin-evercollagen-time-biotin',        // 피부·미용
+      'vital-jkj-everytime',                  // 활력 (홍삼)
+      'metab-ckd-banaba',                     // 혈당
+      'imm-ckd-zinc-plus',                    // 면역
+      'dig-ckd-kamut-ferment-enzyme',         // 소화·효소
+      'brain-gcwb-doenoeps-memoryup80',       // 두뇌
+      'circ-raydel-policosanol10',            // 혈행
+      'diet-pueung-diet',                     // 다이어트
+      'anti-daewoong-beeryeast-biotin'        // 모발·항산화
+    ];
+
+    var $ = function (sel, root) { return (root || document).querySelector(sel); };
+
+    var esc = function (s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    };
+
+    var norm = function (s) {
+      return String(s || '').toLowerCase().replace(/\s+/g, '');
+    };
+
+    var categories = [];
+    var products = [];
+    var ordered = [];
+    var catById = new Map();
+    var prodById = new Map();
+    var state = {};          // id -> url
+    var seeded = new Set();  // products.json buyUrl에서 가져온 id
+    var openCats = new Set();// 사용자가 펼쳐 둔 카테고리 (필터 없을 때)
+    var filter = { q: '', unfilled: false };
+    var toastTimer = null;
+
+    var els = {
+      doneCount: $('#doneCount'),
+      totalCount: $('#totalCount'),
+      progressTrack: $('#progressTrack'),
+      progressFill: $('#progressFill'),
+      searchInput: $('#searchInput'),
+      searchClear: $('#searchClear'),
+      filterUnfilled: $('#filterUnfilled'),
+      unfilledHint: $('#unfilledHint'),
+      repSection: $('#repSection'),
+      repSub: $('#repSub'),
+      repList: $('#repList'),
+      allSub: $('#allSub'),
+      catList: $('#catList'),
+      emptyResult: $('#emptyResult'),
+      barCount: $('#barCount'),
+      btnCopyJson: $('#btnCopyJson'),
+      btnCopyText: $('#btnCopyText'),
+      btnReset: $('#btnReset'),
+      toast: $('#toast'),
+      manualModal: $('#manualModal'),
+      manualText: $('#manualText'),
+      manualClose: $('#manualClose')
+    };
+
+    /* ── 저장소 ─────────────────────────────────── */
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          Object.keys(parsed).forEach(function (k) {
+            var v = parsed[k];
+            if (typeof v === 'string' && v.trim()) state[k] = v.trim();
+          });
+        }
+      } catch (e) {
+        console.warn('저장된 링크를 읽지 못했어요', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
+      } catch (e) {
+        toast('⚠️ 저장 공간을 쓸 수 없어요. 새로고침하면 입력이 사라질 수 있어요.', true);
+      }
+    }
+
+    function seedFromJson() {
+      products.forEach(function (p) {
+        if (p.buyUrl && String(p.buyUrl).trim() && !(p.id in state)) {
+          state[p.id] = String(p.buyUrl).trim();
+          seeded.add(p.id);
+        }
+      });
+    }
+
+    /* ── 링크 판별/정리 ─────────────────────────── */
+    function isCoupasLink(v) {
+      return /^(https?:\/\/)?link\.coupang\.com\//i.test(String(v || '').trim());
+    }
+
+    function normalizeUrl(v) {
+      var t = String(v || '').trim();
+      if (/^link\.coupang\.com\//i.test(t)) t = 'https://' + t;
+      return t;
+    }
+
+    function getLink(id) {
+      return (state[id] || '').trim();
+    }
+
+    /* ── 토스트/복사 ────────────────────────────── */
+    function toast(msg, isWarn) {
+      var t = els.toast;
+      t.textContent = msg;
+      t.classList.toggle('is-warn', !!isWarn);
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+    }
+
+    function copyText(text) {
+      // 1) 최신 Clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+          return copyFallback(text);
+        });
+      }
+      return Promise.resolve(copyFallback(text));
+    }
+
+    function copyFallback(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      ta.remove();
+      return ok;
+    }
+
+    function showManual(text) {
+      els.manualText.value = text;
+      els.manualModal.hidden = false;
+      setTimeout(function () {
+        try { els.manualText.focus(); els.manualText.select(); } catch (e) {}
+      }, 30);
+    }
+
+    /* ── 카드/목록 HTML ─────────────────────────── */
+    function statusHTML(id) {
+      var v = getLink(id);
+      if (!v) return '<span class="st st-empty">아직 입력 안 됨</span>';
+      var ok = isCoupasLink(v);
+      if (seeded.has(id)) {
+        return '<span class="st ' + (ok ? 'st-ok' : 'st-warn') + '">' +
+          (ok ? '✅' : '⚠️') + ' products.json에 이미 있던 링크예요 (저장하면 내 링크로 바뀜)</span>';
+      }
+      if (ok) return '<span class="st st-ok">✅ 저장됨 · link.coupang.com 링크</span>';
+      return '<span class="st st-warn">⚠️ 저장됨 · link.coupang.com 링크가 아닌 것 같아요</span>';
+    }
+
+    function cardHTML(p, opts) {
+      opts = opts || {};
+      var cat = catById.get(p.category);
+      var v = getLink(p.id);
+      var filled = !!v;
+      var ok = filled && isCoupasLink(v);
+      var cls = 'pcard' + (filled ? (ok ? ' is-ok' : ' is-warn') : '');
+      var fullName = (p.brand + ' ' + p.name).replace(/\s+/g, ' ').trim();
+      var catChip = '';
+      if (opts.showCat && cat) {
+        catChip = '<span class="p-cat">' + esc((cat.emoji || '') + ' ' + (cat.chip || cat.label)) + '</span>';
+      }
+      return '' +
+        '<article class="' + cls + '" data-id="' + esc(p.id) + '">' +
+          '<div class="pcard-title">' +
+            '<span class="p-brand">' + esc(p.brand) + '</span>' +
+            '<span class="p-name">' + esc(p.name) + '</span>' +
+            catChip +
+          '</div>' +
+          '<div class="pcard-actions">' +
+            '<button type="button" class="btn btn-pink btn-sm" data-act="copy-name" aria-label="' + esc(fullName) + ' 상품명 복사">📋 상품명 복사</button>' +
+            '<a class="btn btn-cream btn-sm" href="' + COUPAS_URL + '" target="_blank" rel="noopener noreferrer">🛒 쿠파스 열기</a>' +
+          '</div>' +
+          '<div class="pcard-input-row">' +
+            '<input class="link-input" type="url" inputmode="url" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+              'placeholder="link.coupang.com/a/... 붙여넣기" value="' + esc(v) + '" aria-label="' + esc(fullName) + ' 쿠파스 링크" />' +
+            '<button type="button" class="btn-clear" data-act="clear" aria-label="' + esc(fullName) + ' 링크 지우기"' + (filled ? '' : ' hidden') + '>×</button>' +
+          '</div>' +
+          '<div class="pcard-status">' + statusHTML(p.id) + '</div>' +
+        '</article>';
+    }
+
+    function catStats(catId) {
+      var all = products.filter(function (p) { return p.category === catId; });
+      var done = all.filter(function (p) { return !!getLink(p.id); }).length;
+      return { all: all, total: all.length, done: done };
+    }
+
+    function detailsHTML(cat, list, forceOpen, totalAll) {
+      var st = catStats(cat.id);
+      var badgeCls = st.done === 0 ? '' : (st.done === st.total ? 'is-done' : 'is-mid');
+      var matchInfo = (forceOpen && totalAll != null && list.length !== totalAll)
+        ? '<span class="cat-match">' + list.length + '개</span>' : '';
+      return '' +
+        '<details class="cat" data-cat="' + esc(cat.id) + '"' + (forceOpen ? ' open' : '') + '>' +
+          '<summary>' +
+            '<span class="cat-emoji" aria-hidden="true">' + esc(cat.emoji || '📦') + '</span>' +
+            '<span class="cat-label">' + esc(cat.label) + '</span>' +
+            matchInfo +
+            '<span class="cat-badge ' + badgeCls + '">' + st.done + ' / ' + st.total + '</span>' +
+            '<span class="cat-arrow" aria-hidden="true">▾</span>' +
+          '</summary>' +
+          '<div class="card-list">' + list.map(function (p) { return cardHTML(p); }).join('') + '</div>' +
+        '</details>';
+    }
+
+    /* ── 렌더링 ─────────────────────────────────── */
+    function isFiltering() {
+      return !!(norm(filter.q) || filter.unfilled);
+    }
+
+    function matches(p, q) {
+      if (!q) return true;
+      var cat = catById.get(p.category);
+      var hay = norm([p.brand, p.name, p.id, cat ? cat.label : '', cat ? (cat.chip || '') : ''].join(' '));
+      return hay.indexOf(q) !== -1;
+    }
+
+    function renderRep() {
+      var q = norm(filter.q);
+      var ids = REP_IDS.filter(function (id) { return prodById.has(id); });
+      if (q || filter.unfilled) {
+        ids = ids.filter(function (id) {
+          var p = prodById.get(id);
+          return matches(p, q) && (!filter.unfilled || !getLink(id));
+        });
+      }
+      els.repSection.hidden = ids.length === 0;
+      els.repList.innerHTML = ids.map(function (id) {
+        return cardHTML(prodById.get(id), { showCat: true });
+      }).join('');
+    }
+
+    function renderCategories() {
+      var q = norm(filter.q);
+      var filtering = isFiltering();
+      var html = '';
+      var any = false;
+      categories.forEach(function (cat) {
+        var all = products.filter(function (p) { return p.category === cat.id; });
+        if (!filtering) {
+          html += detailsHTML(cat, all, false);
+          any = true;
+          return;
+        }
+        var matched = all.filter(function (p) {
+          return matches(p, q) && (!filter.unfilled || !getLink(p.id));
+        });
+        if (!matched.length) return;
+        any = true;
+        html += detailsHTML(cat, matched, true, all.length);
+      });
+      els.catList.innerHTML = html;
+      els.emptyResult.hidden = any;
+
+      if (!filtering) {
+        // 사용자가 펼쳐 둔 상태 복원
+        var details = els.catList.querySelectorAll('details.cat');
+        Array.prototype.forEach.call(details, function (d) {
+          if (openCats.has(d.dataset.cat)) d.open = true;
+        });
+      }
+    }
+
+    function updateTotals() {
+      var total = products.length;
+      var done = ordered.filter(function (p) { return !!getLink(p.id); }).length;
+      var pct = total ? Math.round((done / total) * 100) : 0;
+
+      els.doneCount.textContent = String(done);
+      els.totalCount.textContent = String(total);
+      els.barCount.textContent = String(done);
+      els.progressFill.style.width = pct + '%';
+      els.progressTrack.setAttribute('aria-valuemax', String(total));
+      els.progressTrack.setAttribute('aria-valuenow', String(done));
+      els.progressTrack.parentNode.classList.toggle('progress-complete', total > 0 && done === total);
+
+      els.unfilledHint.textContent = '남은 ' + Math.max(0, total - done) + '종';
+      els.allSub.textContent = categories.length + '개 카테고리 · ' + total + '종';
+
+      // 카테고리 뱃지 갱신
+      var details = els.catList.querySelectorAll('details.cat');
+      Array.prototype.forEach.call(details, function (d) {
+        var st = catStats(d.dataset.cat);
+        var badge = d.querySelector('.cat-badge');
+        if (!badge) return;
+        badge.textContent = st.done + ' / ' + st.total;
+        badge.classList.toggle('is-done', st.total > 0 && st.done === st.total);
+        badge.classList.toggle('is-mid', st.done > 0 && st.done < st.total);
+      });
+
+      // 대표 제품 부분 합계
+      var repIds = REP_IDS.filter(function (id) { return prodById.has(id); });
+      var repDone = repIds.filter(function (id) { return !!getLink(id); }).length;
+      els.repSub.textContent = repDone + ' / ' + repIds.length + ' 입력됨';
+    }
+
+    function renderAll() {
+      renderRep();
+      renderCategories();
+      updateTotals();
+    }
+
+    // 같은 상품이 '대표 제품'과 '카테고리 목록'에 두 번 나오므로 둘을 동기화
+    function syncCard(id, sourceInput) {
+      var v = getLink(id);
+      var filled = !!v;
+      var ok = filled && isCoupasLink(v);
+      var cards = document.querySelectorAll('.pcard');
+      Array.prototype.forEach.call(cards, function (card) {
+        if (card.dataset.id !== id) return;
+        card.classList.toggle('is-ok', filled && ok);
+        card.classList.toggle('is-warn', filled && !ok);
+        var inp = card.querySelector('.link-input');
+        if (inp && inp !== sourceInput && inp.value !== v) inp.value = v;
+        var clr = card.querySelector('.btn-clear');
+        if (clr) clr.hidden = !filled;
+        var st = card.querySelector('.pcard-status');
+        if (st) st.innerHTML = statusHTML(id);
+      });
+    }
+
+    /* ── 일괄 복사용 텍스트 ─────────────────────── */
+    function buildJson() {
+      var o = {};
+      ordered.forEach(function (p) {
+        var v = getLink(p.id);
+        if (v) o[p.id] = v;
+      });
+      return JSON.stringify(o, null, 2);
+    }
+
+    function buildText() {
+      var blocks = [];
+      ordered.forEach(function (p) {
+        var v = getLink(p.id);
+        if (!v) return;
+        var cat = catById.get(p.category);
+        var catLabel = cat ? cat.label : p.category;
+        blocks.push('[' + catLabel + '] ' + p.brand + ' ' + p.name + ' (' + p.id + ')\n' + v);
+      });
+      return blocks.join('\n\n');
+    }
+
+    function countLinks() {
+      return ordered.filter(function (p) { return !!getLink(p.id); }).length;
+    }
+
+    /* ── 이벤트: 카드 클릭(복사/지우기) ─────────── */
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+
+      // 모달 닫기
+      if (target.closest('#manualClose') || target === els.manualModal) {
+        els.manualModal.hidden = true;
+        return;
+      }
+
+      // 다시 시도
+      var retry = target.closest('[data-retry]');
+      if (retry) { loadProducts(); return; }
+
+      var btn = target.closest('[data-act]');
+      if (!btn) return;
+      var card = btn.closest('.pcard');
+      if (!card) return;
+      var id = card.dataset.id;
+      var p = prodById.get(id);
+      if (!p) return;
+      var act = btn.dataset.act;
+
+      if (act === 'copy-name') {
+        var text = (p.brand + ' ' + p.name).replace(/\s+/g, ' ').trim();
+        copyText(text).then(function (ok) {
+          if (ok) {
+            toast('📋 복사 완료 · ' + text);
+          } else {
+            toast('복사가 안 됐어요. 직접 복사해 주세요.', true);
+            showManual(text);
+          }
+        });
+      } else if (act === 'clear') {
+        if (!getLink(id)) return;
+        delete state[id];
+        seeded.delete(id);
+        saveState();
+        syncCard(id, null);
+        updateTotals();
+        toast('링크를 지웠어요 · ' + p.brand + ' ' + p.name);
+      }
+    });
+
+    /* ── 이벤트: 링크 입력(자동 저장) ───────────── */
+    document.addEventListener('input', function (e) {
+      var inp = e.target;
+      if (!inp || !inp.classList || !inp.classList.contains('link-input')) return;
+      var card = inp.closest('.pcard');
+      if (!card) return;
+      var id = card.dataset.id;
+      var v = inp.value.trim();
+      if (v) {
+        state[id] = v;
+        seeded.delete(id);
+      } else {
+        delete state[id];
+        seeded.delete(id);
+      }
+      saveState();
+      syncCard(id, inp);
+      updateTotals();
+    });
+
+    // 입력 칸을 벗어날 때 주소 정리(https:// 자동 보완)
+    document.addEventListener('change', function (e) {
+      var inp = e.target;
+      if (!inp || !inp.classList || !inp.classList.contains('link-input')) return;
+      var card = inp.closest('.pcard');
+      if (!card) return;
+      var id = card.dataset.id;
+      var n = normalizeUrl(inp.value);
+      if (n) {
+        state[id] = n;
+        seeded.delete(id);
+      } else {
+        delete state[id];
+        seeded.delete(id);
+      }
+      saveState();
+      syncCard(id, null);
+      updateTotals();
+    });
+
+    /* ── 이벤트: 카테고리 펼침 상태 기억 ────────── */
+    els.catList.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d || !d.matches || !d.matches('details.cat')) return;
+      if (isFiltering()) return;
+      if (d.open) openCats.add(d.dataset.cat);
+      else openCats.delete(d.dataset.cat);
+    }, true);
+
+    /* ── 이벤트: 검색/필터 ──────────────────────── */
+    var searchTimer = null;
+    els.searchInput.addEventListener('input', function () {
+      els.searchClear.hidden = !els.searchInput.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        filter.q = els.searchInput.value;
+        renderRep();
+        renderCategories();
+        updateTotals();
+      }, 120);
+    });
+
+    els.searchClear.addEventListener('click', function () {
+      els.searchInput.value = '';
+      els.searchClear.hidden = true;
+      filter.q = '';
+      renderRep();
+      renderCategories();
+      updateTotals();
+      els.searchInput.focus();
+    });
+
+    els.filterUnfilled.addEventListener('change', function () {
+      filter.unfilled = !!els.filterUnfilled.checked;
+      renderRep();
+      renderCategories();
+      updateTotals();
+    });
+
+    /* ── 이벤트: 하단 일괄 복사 버튼 ────────────── */
+    els.btnCopyJson.addEventListener('click', function () {
+      if (countLinks() === 0) {
+        toast('입력된 링크가 아직 없어요.', true);
+        return;
+      }
+      var json = buildJson();
+      copyText(json).then(function (ok) {
+        if (ok) {
+          toast('📋 JSON 복사 완료 · ' + countLinks() + '개 링크');
+        } else {
+          toast('자동 복사가 안 됐어요. 아래에서 직접 복사해 주세요.', true);
+          showManual(json);
+        }
+      });
+    });
+
+    els.btnCopyText.addEventListener('click', function () {
+      if (countLinks() === 0) {
+        toast('입력된 링크가 아직 없어요.', true);
+        return;
+      }
+      var text = buildText();
+      copyText(text).then(function (ok) {
+        if (ok) {
+          toast('📝 텍스트 복사 완료 · ' + countLinks() + '개 링크');
+        } else {
+          toast('자동 복사가 안 됐어요. 아래에서 직접 복사해 주세요.', true);
+          showManual(text);
+        }
+      });
+    });
+
+    els.btnReset.addEventListener('click', function () {
+      if (!window.confirm('저장된 쿠파스 링크를 모두 지울까요?\n(이 기기에 저장된 내용이 삭제되고 되돌릴 수 없어요)')) return;
+      state = {};
+      seeded.clear();
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      renderRep();
+      renderCategories();
+      updateTotals();
+      toast('🧹 초기화 완료 · 0 / ' + products.length);
+    });
+
+    /* ── 데이터 로드 ────────────────────────────── */
+    function showError(err) {
+      var msg = 'products.json을 불러오지 못했어요.<br />잠시 후 다시 시도해 주세요.' +
+        (err ? '<br /><small style="font-weight:600">(' + esc(err.message || err) + ')</small>' : '');
+      var box = '<div class="error-box">' + msg +
+        '<br /><button type="button" class="btn btn-pink" data-retry="1">다시 시도</button></div>';
+      els.repSection.hidden = true;
+      els.catList.innerHTML = box;
+      els.emptyResult.hidden = true;
+      els.repSub.textContent = '불러오기 실패';
+      els.allSub.textContent = '불러오기 실패';
+    }
+
+    function loadProducts() {
+      els.catList.innerHTML = '<div class="empty">⏳ 상품 목록을 불러오는 중…</div>';
+      els.emptyResult.hidden = true;
+      fetch('./products.json', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          categories = Array.isArray(data.categories) ? data.categories : [];
+          products = Array.isArray(data.products) ? data.products : [];
+          catById = new Map();
+          catByIdSet(categories);
+          prodById = new Map();
+          products.forEach(function (p) { prodById.set(p.id, p); });
+
+          ordered = [];
+          var seen = new Set();
+          categories.forEach(function (c) {
+            products.forEach(function (p) {
+              if (p.category === c.id && !seen.has(p.id)) { ordered.push(p); seen.add(p.id); }
+            });
+          });
+          products.forEach(function (p) {
+            if (!seen.has(p.id)) { ordered.push(p); seen.add(p.id); }
+          });
+
+          seedFromJson();
+          renderAll();
+        })
+        .catch(function (err) {
+          console.error(err);
+          showError(err);
+        });
+    }
+
+    function catByIdSet(cats) {
+      cats.forEach(function (c) { catById.set(c.id, c); });
+    }
+
+    loadState();
+    loadProducts();
+  })();
+  </script>
+</body>
+</html>
