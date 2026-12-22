@@ -26,12 +26,21 @@
       --cream: #fff4e2;
       --border: #f0dcd4;
       --shadow: #f3d8e0;
+      --mint: #bfe8d4;
+      --mint-soft: #eef9f3;
+      --mint-line: #b9e2ce;
+      --mint-deep: #5fa88a;
+      --mint-ink: #2f7a60;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     html {
@@ -93,6 +102,156 @@
       font-size: 13.5px;
       color: var(--muted);
       word-break: keep-all;
+    }
+
+    /* 오늘의 복용 체크 (진행률) */
+    .tracker {
+      margin-top: 14px;
+      padding: 15px 16px 14px;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .tracker-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tracker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .tracker-date-line {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tracker-date {
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .tracker-reset {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      background: #ffffff;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 999px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tracker-reset:hover {
+      background: var(--pink-soft);
+    }
+
+    .tracker-reset:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 2px;
+    }
+
+    .tracker-progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin-top: 11px;
+    }
+
+    .tracker-count {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tracker-hint {
+      font-size: 11px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .tracker-bar {
+      height: 12px;
+      margin-top: 7px;
+      background: #fbe7ee;
+      border: 1.5px solid #f0c7d5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .tracker-fill {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f6a9c2 0%, #a8e2c8 100%);
+      transition: width 0.25s ease;
+    }
+
+    .tracker-done {
+      margin-top: 9px;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--mint-ink);
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-line);
+      border-radius: 12px;
+    }
+
+    /* 체크박스 (타임테이블·카드 공통) */
+    .supp-check {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      border: 1.5px solid #dcb9c5;
+      border-radius: 6px;
+      background-color: #ffffff;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .supp-check:checked {
+      background-color: var(--mint);
+      border-color: var(--mint-deep);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232f7a60' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .supp-check:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 2px;
     }
 
     /* 섹션 제목 */
@@ -227,22 +386,46 @@
 
     .slot-item {
       display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
       background: #ffffff;
       border: 1px solid var(--slot-pill-line);
       border-radius: 999px;
-      padding: 5px 10px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
       word-break: keep-all;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .slot-item-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .slot-item small {
       font-size: 10.5px;
       font-weight: 600;
       color: var(--muted);
+    }
+
+    .slot-item.is-done {
+      background: var(--mint-soft);
+      border-color: var(--mint-line);
+    }
+
+    .slot-item.is-done .slot-item-name {
+      color: #5b8d78;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(95, 168, 138, 0.55);
+    }
+
+    .slot-item.is-done small {
+      color: #8fae9f;
     }
 
     .slot-note {
@@ -301,13 +484,58 @@
       word-break: keep-all;
     }
 
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
     .card-name {
+      flex: 1;
       font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.35;
-      margin-bottom: 8px;
       word-break: keep-all;
+    }
+
+    .card-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+      padding: 4px 9px 4px 7px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .card.is-done {
+      background: linear-gradient(180deg, #ffffff 0%, #f5fbf8 100%);
+      box-shadow: 3px 3px 0 #c9e8da;
+    }
+
+    .card.is-done .card-check {
+      background: var(--mint-soft);
+      border-color: var(--mint-line);
+      color: var(--mint-ink);
+    }
+
+    .card.is-done .card-name {
+      color: #5b8d78;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(95, 168, 138, 0.5);
     }
 
     .badges {
@@ -489,7 +717,24 @@
 
       .slot-item {
         font-size: 12px;
-        padding: 4px 9px;
+      }
+
+      .slot-item-label {
+        padding: 4px 9px 4px 7px;
+      }
+
+      .tracker-top {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tracker-fill,
+      .supp-check,
+      .slot-item,
+      .card-check,
+      .tracker-reset {
+        transition: none;
       }
     }
   </style>
@@ -501,6 +746,25 @@
       <h1>영양제 8종<br /><span class="hl">하루 복용 타임테이블</span></h1>
       <p>언제 먹으면 좋을지 한눈에 보고,<br />순서대로 챙겨 먹어 봐요.</p>
     </header>
+
+    <!-- 0. 오늘의 복용 체크 -->
+    <section class="tracker" aria-labelledby="tracker-title">
+      <div class="tracker-top">
+        <div>
+          <span class="tracker-badge" id="tracker-title">🍡 오늘의 복용 체크</span>
+          <p class="tracker-date-line"><span class="tracker-date" id="tracker-date">----</span> <span>한국 시간 기준</span></p>
+        </div>
+        <button type="button" class="tracker-reset" id="tracker-reset">오늘 체크 초기화</button>
+      </div>
+      <div class="tracker-progress-head">
+        <strong class="tracker-count" id="tracker-count">0 / 8 완료</strong>
+        <span class="tracker-hint">타임테이블·카드 어디서든 체크하면 함께 저장돼요</span>
+      </div>
+      <div class="tracker-bar" id="tracker-bar" role="progressbar" aria-label="오늘 영양제 복용 진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+        <span class="tracker-fill" id="tracker-fill"></span>
+      </div>
+      <p class="tracker-done" id="tracker-done-msg" role="status" hidden>오늘 영양제 모두 챙기셨어요! 🍡</p>
+    </section>
 
     <!-- 1. 하루 복용 타임테이블 -->
     <section aria-labelledby="timetable-title">
@@ -518,10 +782,30 @@
             <span class="slot-count">4종</span>
           </div>
           <ul class="slot-items">
-            <li class="slot-item">코엔자임 Q10 <small>다이소 대웅제약</small></li>
-            <li class="slot-item">비타민 D <small>다이소 대웅제약</small></li>
-            <li class="slot-item">루테인지아잔틴 아스타잔틴 <small>광동제약</small></li>
-            <li class="slot-item">오메가3 <small>다이소 대웅제약</small></li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="q10" aria-label="코엔자임 Q10 오늘 복용 체크" />
+                <span class="slot-item-name">코엔자임 Q10</span> <small>다이소 대웅제약</small>
+              </label>
+            </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="vitd" aria-label="비타민 D 오늘 복용 체크" />
+                <span class="slot-item-name">비타민 D</span> <small>다이소 대웅제약</small>
+              </label>
+            </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="lutein" aria-label="루테인지아잔틴 아스타잔틴 오늘 복용 체크" />
+                <span class="slot-item-name">루테인지아잔틴 아스타잔틴</span> <small>광동제약</small>
+              </label>
+            </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="omega3" aria-label="오메가3 오늘 복용 체크" />
+                <span class="slot-item-name">오메가3</span> <small>다이소 대웅제약</small>
+              </label>
+            </li>
           </ul>
           <p class="slot-note">💡 지용성 4종은 아침·점심 식후 중 편한 쪽에 몰아서 챙기면 흡수에 좋아요.</p>
         </li>
@@ -533,7 +817,12 @@
             <span class="slot-count">1종</span>
           </div>
           <ul class="slot-items">
-            <li class="slot-item">비타민C 2000 <small>동국제약</small></li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="vitc" aria-label="비타민C 2000 오늘 복용 체크" />
+                <span class="slot-item-name">비타민C 2000</span> <small>동국제약</small>
+              </label>
+            </li>
           </ul>
           <p class="slot-note">💡 아침 식후와 바꿔도 좋아요. 위장이 부담되면 1,000mg씩 나눠서 챙겨요.</p>
         </li>
@@ -545,7 +834,12 @@
             <span class="slot-count">1종</span>
           </div>
           <ul class="slot-items">
-            <li class="slot-item">맛있는 샐러드 미니볼 비타 <small>동국제약</small></li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="salad" aria-label="맛있는 샐러드 미니볼 비타 오늘 복용 체크" />
+                <span class="slot-item-name">맛있는 샐러드 미니볼 비타</span> <small>동국제약</small>
+              </label>
+            </li>
           </ul>
           <p class="slot-note">💡 점심 식사 후나 간식, 샐러드 토핑으로 편하게 드셔요.</p>
         </li>
@@ -557,7 +851,12 @@
             <span class="slot-count">1종</span>
           </div>
           <ul class="slot-items">
-            <li class="slot-item">마그네슘 <small>디바인 바이오</small></li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="magnesium" aria-label="마그네슘 오늘 복용 체크" />
+                <span class="slot-item-name">마그네슘</span> <small>디바인 바이오</small>
+              </label>
+            </li>
           </ul>
           <p class="slot-note">💡 근육 이완·신경 안정에 도움이 되어 저녁 시간대를 많이 권장해요.</p>
         </li>
@@ -569,7 +868,12 @@
             <span class="slot-count">1종</span>
           </div>
           <ul class="slot-items">
-            <li class="slot-item">어썸리셋 식물성 멜라토닌 &amp; 이노시톨</li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="melatonin" aria-label="어썸리셋 식물성 멜라토닌 &amp; 이노시톨 오늘 복용 체크" />
+                <span class="slot-item-name">어썸리셋 식물성 멜라토닌 &amp; 이노시톨</span>
+              </label>
+            </li>
           </ul>
           <p class="slot-note">💡 1일 1정을 물과 함께, 취침 30분~1시간 전에 챙겨요.</p>
         </li>
@@ -591,7 +895,13 @@
             <span class="card-num">01</span>
             <span class="card-brand">다이소 대웅제약</span>
           </div>
-          <h3 class="card-name">코엔자임 Q10</h3>
+          <div class="card-head">
+            <h3 class="card-name">코엔자임 Q10</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="q10" aria-label="코엔자임 Q10 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--morning">☀️ 아침 식후</span>
             <span class="badge badge--type">지용성</span>
@@ -615,7 +925,13 @@
             <span class="card-num">02</span>
             <span class="card-brand">다이소 대웅제약</span>
           </div>
-          <h3 class="card-name">오메가3</h3>
+          <div class="card-head">
+            <h3 class="card-name">오메가3</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="omega3" aria-label="오메가3 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--morning">☀️ 아침 또는 점심 식후</span>
             <span class="badge badge--type">지용성</span>
@@ -639,7 +955,13 @@
             <span class="card-num">03</span>
             <span class="card-brand">다이소 대웅제약</span>
           </div>
-          <h3 class="card-name">비타민 D</h3>
+          <div class="card-head">
+            <h3 class="card-name">비타민 D</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="vitd" aria-label="비타민 D 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--morning">☀️ 아침 또는 점심 식후</span>
             <span class="badge badge--type">지용성</span>
@@ -663,7 +985,13 @@
             <span class="card-num">04</span>
             <span class="card-brand">광동제약</span>
           </div>
-          <h3 class="card-name">루테인지아잔틴 아스타잔틴</h3>
+          <div class="card-head">
+            <h3 class="card-name">루테인지아잔틴 아스타잔틴</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="lutein" aria-label="루테인지아잔틴 아스타잔틴 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--morning">☀️ 아침 또는 점심 식후</span>
             <span class="badge badge--type">지용성</span>
@@ -687,7 +1015,13 @@
             <span class="card-num">05</span>
             <span class="card-brand">동국제약</span>
           </div>
-          <h3 class="card-name">비타민C 2000</h3>
+          <div class="card-head">
+            <h3 class="card-name">비타민C 2000</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="vitc" aria-label="비타민C 2000 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--lunch">🍱 아침 또는 점심 식후</span>
             <span class="badge badge--type">고함량</span>
@@ -711,7 +1045,13 @@
             <span class="card-num">06</span>
             <span class="card-brand">디바인 바이오</span>
           </div>
-          <h3 class="card-name">마그네슘</h3>
+          <div class="card-head">
+            <h3 class="card-name">마그네슘</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="magnesium" aria-label="마그네슘 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--dinner">🌇 저녁 식후</span>
             <span class="badge badge--type">식후 권장</span>
@@ -735,7 +1075,13 @@
             <span class="card-num">07</span>
             <span class="card-brand">어썸리셋</span>
           </div>
-          <h3 class="card-name">식물성 멜라토닌 &amp; 이노시톨</h3>
+          <div class="card-head">
+            <h3 class="card-name">식물성 멜라토닌 &amp; 이노시톨</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="melatonin" aria-label="어썸리셋 식물성 멜라토닌 &amp; 이노시톨 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--bed">🌙 취침 30분~1시간 전</span>
             <span class="badge badge--type">1일 1정</span>
@@ -759,7 +1105,13 @@
             <span class="card-num">08</span>
             <span class="card-brand">동국제약</span>
           </div>
-          <h3 class="card-name">맛있는 샐러드 미니볼 비타</h3>
+          <div class="card-head">
+            <h3 class="card-name">맛있는 샐러드 미니볼 비타</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="salad" aria-label="맛있는 샐러드 미니볼 비타 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
           <div class="badges">
             <span class="badge badge--snack">🍓 간식·점심</span>
             <span class="badge badge--type">일반식품</span>
@@ -792,5 +1144,137 @@
       <p>© 찰떡딜 (chaltteokdeal) · 건강은 천천히, 매일 조금씩 🍡</p>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SUPP_IDS = ['q10', 'omega3', 'vitd', 'lutein', 'vitc', 'magnesium', 'melatonin', 'salad'];
+      var TOTAL = SUPP_IDS.length;
+      var KEY_PREFIX = 'supplements_check_';
+      var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+      var checks = Array.prototype.slice.call(document.querySelectorAll('input.supp-check[data-supp-id]'));
+      var dateEl = document.getElementById('tracker-date');
+      var countEl = document.getElementById('tracker-count');
+      var fillEl = document.getElementById('tracker-fill');
+      var barEl = document.getElementById('tracker-bar');
+      var resetBtn = document.getElementById('tracker-reset');
+      var doneMsg = document.getElementById('tracker-done-msg');
+
+      // 한국 시간(Asia/Seoul) 기준 YYYY-MM-DD
+      function kstDateKey() {
+        var kst = new Date(Date.now() + KST_OFFSET_MS);
+        var y = kst.getUTCFullYear();
+        var m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+        var d = String(kst.getUTCDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function storageKey(date) {
+        return KEY_PREFIX + date;
+      }
+
+      function loadChecked(date) {
+        var set = new Set();
+        try {
+          var raw = window.localStorage.getItem(storageKey(date));
+          if (!raw) return set;
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            arr.forEach(function (id) {
+              if (SUPP_IDS.indexOf(id) !== -1) set.add(id);
+            });
+          }
+        } catch (e) {
+          // 저장소를 읽을 수 없으면 빈 상태로 시작
+        }
+        return set;
+      }
+
+      function saveChecked(date, set) {
+        try {
+          window.localStorage.setItem(storageKey(date), JSON.stringify(Array.from(set)));
+        } catch (e) {
+          // 저장소를 쓸 수 없어도 화면 체크는 계속 동작
+        }
+      }
+
+      var currentDate = kstDateKey();
+      var checked = loadChecked(currentDate);
+
+      function render() {
+        dateEl.textContent = currentDate;
+
+        checks.forEach(function (input) {
+          var id = input.getAttribute('data-supp-id');
+          var on = checked.has(id);
+          input.checked = on;
+          var slotItem = input.closest('.slot-item');
+          if (slotItem) slotItem.classList.toggle('is-done', on);
+          var card = input.closest('.card');
+          if (card) card.classList.toggle('is-done', on);
+        });
+
+        var count = checked.size;
+        countEl.textContent = count + ' / ' + TOTAL + ' 완료';
+        fillEl.style.width = (count / TOTAL * 100) + '%';
+        barEl.setAttribute('aria-valuenow', String(count));
+        barEl.setAttribute('aria-valuemax', String(TOTAL));
+        if (doneMsg) doneMsg.hidden = count !== TOTAL;
+      }
+
+      // 자정이 지나 날짜가 바뀌면 새 날짜의 체크 상태(0 / 8)로 전환
+      function ensureToday() {
+        var today = kstDateKey();
+        if (today !== currentDate) {
+          currentDate = today;
+          checked = loadChecked(currentDate);
+          render();
+        }
+        return today;
+      }
+
+      checks.forEach(function (input) {
+        input.addEventListener('change', function () {
+          ensureToday();
+          var id = input.getAttribute('data-supp-id');
+          if (input.checked) checked.add(id);
+          else checked.delete(id);
+          saveChecked(currentDate, checked);
+          render();
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        ensureToday();
+        try {
+          window.localStorage.removeItem(storageKey(currentDate));
+        } catch (e) {
+          // 무시
+        }
+        checked = new Set();
+        render();
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) ensureToday();
+      });
+      window.addEventListener('focus', function () {
+        ensureToday();
+      });
+      setInterval(ensureToday, 30000);
+
+      // 다른 탭에서 같은 날짜 체크가 바뀐 경우 동기화
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === storageKey(currentDate)) {
+          checked = loadChecked(currentDate);
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
