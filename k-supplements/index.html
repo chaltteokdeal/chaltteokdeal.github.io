@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fffaf3" />
+  <title>찰떡딜 | 국내 영양제 종류별 비교 가이드</title>
+  <meta name="description" content="멀티비타민·비타민C·비타민D·오메가3·눈 건강·마그네슘·수면·유산균까지, 국내 제조·국내 브랜드 영양제를 한곳에서 비교해 보세요." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!--
+    ┌─────────────────────────────────────────────────────────────┐
+    │ 국내 영양제 비교 사이트 (k-supplements)                      │
+    │ - 데이터: 같은 폴더의 products.json (카테고리·제품 추가 쉬움) │
+    │ - 구매 링크: 각 제품의 buyUrl 에 URL을 넣으면 카드와 비교표의 │
+    │   "구매 링크 준비 중" 버튼이 "쿠팡에서 보기" 링크로 바뀝니다. │
+    └─────────────────────────────────────────────────────────────┘
+  -->
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --card: #ffffff;
+      --ink: #3b302b;
+      --muted: #8a7b72;
+      --pink: #e0678e;
+      --pink-deep: #c7507a;
+      --pink-soft: #ffeef4;
+      --pink-line: #f5c7d6;
+      --mint: #e3f5ee;
+      --mint-deep: #2f8f77;
+      --mint-line: #bfe3d6;
+      --cream: #fff4e2;
+      --border: #f0dcd4;
+      --shadow: #f3d8e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, #fffaf3 0%, #f6fbf7 55%, #fff2f6 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* ── 상단 히어로 ─────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 22px 18px 18px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 var(--pink-soft), 0 1px 0 rgba(59, 48, 43, 0.04);
+      margin-bottom: 14px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--mint-deep);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--mint-line);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero h1 .hl { color: var(--pink-deep); }
+    .hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .hero-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+    .hero-stats span {
+      background: var(--pink-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    /* ── 검색 + 카테고리 칩 ─────────────────────── */
+    .controls {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 12px 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 0 var(--pink-soft);
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0 12px;
+      height: 46px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box:focus-within {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-soft);
+    }
+    .search-ico { font-size: 16px; opacity: 0.75; }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      height: 100%;
+    }
+    .search-box input::placeholder { color: #b5a49a; }
+    .search-box input::-webkit-search-cancel-button { display: none; }
+    .search-clear {
+      border: none;
+      background: #efe3dc;
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: none;
+    }
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 2px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #6b5a51;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .chip .cnt {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.65;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+
+    /* ── 결과 수 ─────────────────────────────────── */
+    .result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px 10px;
+    }
+    .result-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .compare-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    /* ── 제품 카드 ───────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 620px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 3px 0 var(--pink-soft);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card.selected {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-soft), 0 3px 0 var(--pink-line);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px solid var(--pink-line);
+      background: #fff;
+      color: var(--pink-deep);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .pick-btn[aria-pressed="true"] {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+    .card-brand {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      letter-spacing: 0.01em;
+    }
+    .card-name {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-top: 1px;
+    }
+    .card-maker {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .facts {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .fact-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--mint-deep);
+      margin-bottom: 5px;
+    }
+    .ing-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ing-list li {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4c4039;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 7px;
+      line-height: 1.5;
+    }
+    .mini-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mini-facts > div {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .mini-facts dt {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .mini-facts dd {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+    .note {
+      font-size: 12.5px;
+      color: #6d5d54;
+      line-height: 1.55;
+    }
+    .buy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 42px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1.5px solid var(--mint-deep);
+      background: var(--mint-deep);
+      color: #fff;
+      margin-top: auto;
+      cursor: pointer;
+    }
+    .buy-btn.is-disabled {
+      background: #f7f1ea;
+      border: 1.5px dashed #dccabf;
+      color: #a59184;
+      font-weight: 700;
+      cursor: default;
+    }
+    .buy-btn.sm {
+      min-height: 34px;
+      font-size: 12.5px;
+      padding: 0 10px;
+      border-radius: 10px;
+    }
+    .src {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── 빈 상태 · 로딩 ──────────────────────────── */
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--card);
+      border: 1.5px dashed var(--pink-line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .empty strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+    .empty button {
+      margin-top: 12px;
+      border: 1.5px solid var(--pink);
+      background: var(--pink);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .loading {
+      text-align: center;
+      padding: 36px 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* ── 하단 안내 ───────────────────────────────── */
+    .notice {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .notice p {
+      font-size: 12px;
+      color: #6d5d54;
+      line-height: 1.6;
+    }
+    .notice p:first-child { font-weight: 700; color: var(--ink); }
+    .partners-slot {
+      margin-top: 10px;
+      background: var(--mint);
+      border: 1.5px dashed var(--mint-line);
+      border-radius: 16px;
+      padding: 12px 15px;
+      font-size: 12px;
+      color: #2c6f5e;
+      line-height: 1.6;
+    }
+    .partners-slot strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-bottom: 8px;
+    }
+    .footer a { color: var(--pink-deep); font-weight: 700; text-decoration: none; }
+
+    /* ── 하단 고정 비교 바 ───────────────────────── */
+    .compare-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 250, 243, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--pink-line);
+      box-shadow: 0 -6px 20px rgba(224, 103, 142, 0.14);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .compare-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .picked-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .picked-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      background: #fff;
+      border: 1.5px solid var(--pink-line);
+      border-radius: 999px;
+      padding: 3px 4px 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .picked-chip .pc-text {
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .picked-chip .pc-cat { font-size: 11px; }
+    .picked-chip button {
+      border: none;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: none;
+      line-height: 1;
+    }
+    .compare-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+    .compare-clear {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+    .compare-go {
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 var(--pink-deep);
+    }
+    .compare-go:disabled {
+      background: #eadfd7;
+      color: #a59184;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .compare-go:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--pink-deep); }
+
+    /* ── 비교 모달 ───────────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(59, 48, 43, 0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal {
+      width: 100%;
+      max-width: 940px;
+      max-height: 90vh;
+      background: var(--card);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 30px rgba(59, 48, 43, 0.22);
+    }
+    @media (min-width: 640px) {
+      .modal { border-radius: 22px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px 12px;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+    .modal-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--mint-deep);
+      background: var(--mint);
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin-bottom: 4px;
+    }
+    .modal-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .modal-close {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: none;
+    }
+    .modal-body {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 0 4px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .compare-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .compare-table th,
+    .compare-table td {
+      vertical-align: top;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table thead th {
+      background: var(--bg);
+      border-bottom: 1.5px solid var(--pink-line);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .compare-table .row-label {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 74px;
+      min-width: 74px;
+      max-width: 74px;
+      background: #fffaf3;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      border-right: 1.5px solid var(--border);
+    }
+    .compare-table thead .row-label { z-index: 3; }
+    .compare-table .cell {
+      min-width: 150px;
+      max-width: 200px;
+    }
+    .compare-table .prod-head .ph-brand {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 2px;
+    }
+    .compare-table .prod-head .ph-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .compare-table .prod-head .ph-cat {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cell-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cell-list li {
+      font-size: 12px;
+      padding-left: 9px;
+      position: relative;
+    }
+    .cell-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--mint-deep);
+    }
+    .cell-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .buy-mini {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #a59184;
+      background: #f7f1ea;
+      border: 1px dashed #dccabf;
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+    .modal-foot {
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    /* ── 토스트 ──────────────────────────────────── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 96px;
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="hero-badge">🌿 국내 제조·국내 브랜드 영양제</span>
+      <h1>영양제, 종류별로 <span class="hl">나란히 비교</span>해 보세요</h1>
+      <p>멀티비타민부터 유산균까지, 국내에서 만든 대표 영양제를 한곳에 모았어요. 최대 3개를 비교함에 담아 성분·제형·섭취량을 한눈에 비교해 보세요.</p>
+      <div class="hero-stats" id="heroStats" aria-live="polite">불러오는 중…</div>
+    </header>
+
+    <section class="controls" aria-label="검색 및 카테고리 필터">
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="제품명·브랜드·성분 검색 (예: 루테인, 마그네슘)" autocomplete="off" aria-label="영양제 검색" />
+        <button type="button" id="searchClear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="chips" id="categoryChips" role="group" aria-label="카테고리 필터"></div>
+    </section>
+
+    <div class="result-bar">
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+      <p class="compare-hint">비교함 <strong id="compareCountText">0</strong>/3</p>
+    </div>
+
+    <main id="productGrid" class="grid" aria-live="polite">
+      <p class="loading">제품 정보를 불러오는 중…</p>
+    </main>
+
+    <section id="emptyState" class="empty" hidden>
+      <strong>조건에 맞는 제품이 없어요 🥲</strong>
+      다른 검색어를 입력하거나 카테고리를 바꿔 보세요.
+      <br />
+      <button type="button" id="resetFilter">검색·필터 초기화</button>
+    </section>
+
+    <section class="notice" aria-label="안내 문구">
+      <p>본 사이트의 정보는 일반적인 공개 제품 정보 기준이며, 개인의 건강 상태·복용 약물에 따라 전문의·약사와 상의해 주세요.</p>
+      <p>제품의 섭취량·주의사항은 각 제품 라벨 안내를 우선으로 확인해 주세요. 함량·구성은 제품 리뉴얼에 따라 달라질 수 있어요.</p>
+      <p>정보 출처: 식품의약품안전처 건강기능식품 품목제조신고 및 각 브랜드·판매처 공개 상품 정보(2026년 12월 확인).</p>
+    </section>
+
+    <!--
+      [쿠팡 파트너스 안내 슬롯]
+      쿠파스 링크를 연동하면 이 영역의 문구를 아래처럼 바꾸면 돼요.
+      <strong>쿠팡 파트너스 안내</strong>
+      <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      제품별 구매 링크는 products.json 각 제품의 buyUrl 값에 URL을 넣으면
+      카드와 비교표의 "구매 링크 준비 중" 버튼이 "쿠팡에서 보기" 링크로 바로 바뀝니다.
+    -->
+    <section class="partners-slot" id="partnersSlot" data-partners-link-slot="k-supplements" aria-label="쿠팡 파트너스 안내 슬롯">
+      <strong>🛒 구매 링크 안내</strong>
+      각 제품의 구매 링크(쿠팡 파트너스)는 준비 중이에요. 링크가 연결되면 카드와 비교표에서 바로 이동할 수 있어요.
+    </section>
+
+    <footer class="footer">
+      <p>© 찰떡딜 (chaltteokdeal) · 건강은 천천히, 매일 조금씩 🍡</p>
+      <p style="margin-top:4px;"><a href="https://chaltteokdeal.github.io/">찰떡딜 메인 홈으로 돌아가기</a></p>
+    </footer>
+  </div>
+
+  <!-- 하단 고정 비교 바 -->
+  <div class="compare-bar" id="compareBar" role="region" aria-label="비교함" hidden>
+    <div class="compare-bar-inner">
+      <div class="picked-list" id="pickedList"></div>
+      <div class="compare-actions">
+        <button type="button" class="compare-clear" id="compareClear">비우기</button>
+        <button type="button" class="compare-go" id="compareGo" disabled>비교하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비교 모달 -->
+  <div class="modal-backdrop" id="compareModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">🆚 나란히 비교</span>
+          <h2 id="compareTitle">영양제 비교표</h2>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="비교표 닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-scroll">
+          <table class="compare-table" id="compareTable"></table>
+        </div>
+      </div>
+      <p class="modal-foot">표시된 함량은 각 제품의 1일 섭취량 기준 공개 정보예요. 제품 리뉴얼에 따라 달라질 수 있으니 구매 전 포장 표시를 확인해 주세요.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var MAX_COMPARE = 3;
+      var STORAGE_KEY = 'k-supplements-compare-v1';
+      var CAT_COLORS = {
+        'multivitamin':    { bg: '#fff1d9', fg: '#996212' },
+        'vitamin-c':       { bg: '#ffe7d6', fg: '#b05a14' },
+        'vitamin-d':       { bg: '#fff5c2', fg: '#836800' },
+        'omega-3':         { bg: '#e1efff', fg: '#2a67a5' },
+        'eye-health':      { bg: '#e9e6ff', fg: '#5648b0' },
+        'magnesium-sleep': { bg: '#f0e4ff', fg: '#6840aa' },
+        'probiotics':      { bg: '#e1f5ea', fg: '#1f7759' }
+      };
+
+      var state = {
+        categories: [],
+        products: [],
+        activeCategory: 'all',
+        query: '',
+        compareIds: [],
+        lastFocus: null
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var grid = $('productGrid');
+      var heroStats = $('heroStats');
+      var chipsEl = $('categoryChips');
+      var searchInput = $('searchInput');
+      var searchClear = $('searchClear');
+      var resultCount = $('resultCount');
+      var emptyState = $('emptyState');
+      var compareBar = $('compareBar');
+      var pickedList = $('pickedList');
+      var compareGo = $('compareGo');
+      var compareClear = $('compareClear');
+      var compareCountText = $('compareCountText');
+      var compareModal = $('compareModal');
+      var compareTable = $('compareTable');
+      var modalClose = $('modalClose');
+      var toastEl = $('toast');
+      var toastTimer = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+      function catById(id) {
+        for (var i = 0; i < state.categories.length; i++) {
+          if (state.categories[i].id === id) return state.categories[i];
+        }
+        return { id: id, label: id, chip: id, emoji: '💊' };
+      }
+      function productById(id) {
+        for (var i = 0; i < state.products.length; i++) {
+          if (state.products[i].id === id) return state.products[i];
+        }
+        return null;
+      }
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+      function loadCompareFromStorage() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) return [];
+          return arr.filter(function (id) { return !!productById(id); }).slice(0, MAX_COMPARE);
+        } catch (e) { return []; }
+      }
+      function saveCompareToStorage() {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.compareIds)); } catch (e) {}
+      }
+
+      /* ── 필터 ───────────────────────────── */
+      function filteredProducts() {
+        var q = state.query.toLowerCase();
+        return state.products.filter(function (p) {
+          if (state.activeCategory !== 'all' && p.category !== state.activeCategory) return false;
+          if (!q) return true;
+          var cat = catById(p.category);
+          var haystack = [
+            p.name, p.brand, p.manufacturer, cat.label, cat.chip,
+            (p.keyIngredients || []).join(' '), (p.highlights || []).join(' '), p.note || ''
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      /* ── 렌더 ───────────────────────────── */
+      function renderChips() {
+        var html = '';
+        var allCount = state.products.length;
+        html += chipHtml('all', '🧺', '전체', allCount);
+        state.categories.forEach(function (c) {
+          var n = state.products.filter(function (p) { return p.category === c.id; }).length;
+          html += chipHtml(c.id, c.emoji, c.chip, n);
+        });
+        chipsEl.innerHTML = html;
+      }
+      function chipHtml(id, emoji, label, count) {
+        var pressed = state.activeCategory === id ? 'true' : 'false';
+        return '<button type="button" class="chip" data-cat="' + esc(id) + '" aria-pressed="' + pressed + '">' +
+          '<span aria-hidden="true">' + esc(emoji) + '</span>' + esc(label) +
+          '<span class="cnt">' + count + '</span></button>';
+      }
+
+      function buyHtml(p, small) {
+        if (p.buyUrl) {
+          return '<a class="buy-btn' + (small ? ' sm' : '') + '" href="' + esc(p.buyUrl) +
+            '" target="_blank" rel="noopener noreferrer nofollow sponsored">🛒 쿠팡에서 보기</a>';
+        }
+        return '<span class="buy-btn is-disabled' + (small ? ' sm' : '') + '" aria-disabled="true">구매 링크 준비 중</span>';
+      }
+
+      function cardHtml(p) {
+        var cat = catById(p.category);
+        var c = CAT_COLORS[p.category] || { bg: '#f1f0ec', fg: '#5f5a55' };
+        var picked = state.compareIds.indexOf(p.id) !== -1;
+        var ings = (p.keyIngredients || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
+        var tags = (p.highlights || []).map(function (h) { return '<span class="tag">' + esc(h) + '</span>'; }).join('');
+        return '' +
+          '<article class="card' + (picked ? ' selected' : '') + '" data-id="' + esc(p.id) + '">' +
+            '<div class="card-top">' +
+              '<span class="cat-badge" style="background:' + c.bg + ';color:' + c.fg + '"><span aria-hidden="true">' + esc(cat.emoji) + '</span> ' + esc(cat.label) + '</span>' +
+              '<button type="button" class="pick-btn" data-pick="' + esc(p.id) + '" aria-pressed="' + (picked ? 'true' : 'false') + '">' + (picked ? '✓ 비교함에 담김' : '＋ 비교함에 담기') + '</button>' +
+            '</div>' +
+            '<div>' +
+              '<p class="card-brand">' + esc(p.brand) + '</p>' +
+              '<h2 class="card-name">' + esc(p.name) + '</h2>' +
+              '<p class="card-maker">제조·유통: ' + esc(p.manufacturer) + '</p>' +
+            '</div>' +
+            '<div class="facts">' +
+              '<p class="fact-label">🌿 핵심 성분·함량</p>' +
+              '<ul class="ing-list">' + ings + '</ul>' +
+            '</div>' +
+            '<dl class="mini-facts">' +
+              '<div><dt>제형</dt><dd>' + esc(p.form) + '</dd></div>' +
+              '<div><dt>1일 섭취량</dt><dd>' + esc(p.dailyDose) + '</dd></div>' +
+            '</dl>' +
+            '<div class="tags">' + tags + '</div>' +
+            '<p class="note">' + esc(p.note) + '</p>' +
+            buyHtml(p, false) +
+          '</article>';
+      }
+
+      function renderCards() {
+        if (!state.products.length) return;
+        var list = filteredProducts();
+        if (!list.length) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+          emptyState.hidden = false;
+        } else {
+          emptyState.hidden = true;
+          grid.hidden = false;
+          grid.innerHTML = list.map(cardHtml).join('');
+        }
+
+        var activeCat = state.activeCategory === 'all' ? null : catById(state.activeCategory);
+        if (state.query) {
+          resultCount.textContent = '‘' + state.query + '’ 검색 결과 ' + list.length + '종' +
+            (activeCat ? ' · ' + activeCat.label : '');
+        } else {
+          resultCount.textContent = (activeCat ? activeCat.label : '전체') + ' ' + list.length + '종 제품';
+        }
+      }
+
+      /* ── 비교함 ─────────────────────────── */
+      function updateCardStates() {
+        var cards = grid.querySelectorAll('.card');
+        for (var i = 0; i < cards.length; i++) {
+          var id = cards[i].getAttribute('data-id');
+          var picked = state.compareIds.indexOf(id) !== -1;
+          cards[i].classList.toggle('selected', picked);
+          var btn = cards[i].querySelector('.pick-btn');
+          if (btn) {
+            btn.setAttribute('aria-pressed', picked ? 'true' : 'false');
+            btn.textContent = picked ? '✓ 비교함에 담김' : '＋ 비교함에 담기';
+          }
+        }
+      }
+
+      function renderCompareBar() {
+        var n = state.compareIds.length;
+        compareCountText.textContent = String(n);
+        if (n === 0) {
+          compareBar.hidden = true;
+          return;
+        }
+        compareBar.hidden = false;
+        pickedList.innerHTML = state.compareIds.map(function (id) {
+          var p = productById(id);
+          if (!p) return '';
+          var cat = catById(p.category);
+          return '<span class="picked-chip">' +
+            '<span class="pc-cat" aria-hidden="true">' + esc(cat.emoji) + '</span>' +
+            '<span class="pc-text">' + esc(p.brand) + ' ' + esc(p.name) + '</span>' +
+            '<button type="button" data-remove="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 비교함에서 빼기">✕</button>' +
+            '</span>';
+        }).join('');
+        compareGo.disabled = n < 2;
+        compareGo.textContent = n < 2 ? '비교하기 (2개부터)' : '비교하기 (' + n + ')';
+      }
+
+      function addToCompare(id) {
+        if (state.compareIds.indexOf(id) !== -1) return;
+        if (state.compareIds.length >= MAX_COMPARE) {
+          toast('비교함은 최대 3개까지 담을 수 있어요 😊');
+          return;
+        }
+        state.compareIds.push(id);
+        saveCompareToStorage();
+        updateCardStates();
+        renderCompareBar();
+      }
+      function removeFromCompare(id) {
+        state.compareIds = state.compareIds.filter(function (x) { return x !== id; });
+        saveCompareToStorage();
+        updateCardStates();
+        renderCompareBar();
+      }
+
+      /* ── 비교 모달 ──────────────────────── */
+      function compareCell(value) {
+        if (value == null || value === '') return '<span class="src">-</span>';
+        return value;
+      }
+      function openCompare() {
+        if (state.compareIds.length < 2) {
+          toast('비교할 제품을 2개 이상 담아 주세요 🙂');
+          return;
+        }
+        var items = state.compareIds.map(productById).filter(Boolean);
+        var rows = [
+          { label: '제조·유통', get: function (p) { return esc(p.manufacturer); } },
+          { label: '핵심 성분·함량', get: function (p) {
+              return '<ul class="cell-list">' + (p.keyIngredients || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>';
+            } },
+          { label: '제형', get: function (p) { return esc(p.form); } },
+          { label: '1일 섭취량', get: function (p) { return esc(p.dailyDose); } },
+          { label: '특징', get: function (p) {
+              return '<div class="cell-tags">' + (p.highlights || []).map(function (h) { return '<span class="tag">' + esc(h) + '</span>'; }).join('') + '</div>';
+            } },
+          { label: '비교 포인트', get: function (p) { return esc(p.note); } },
+          { label: '구매 링크', get: function (p) {
+              if (p.buyUrl) {
+                return '<a class="buy-btn sm" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener noreferrer nofollow sponsored">🛒 쿠팡에서 보기</a>';
+              }
+              return '<span class="buy-mini">구매 링크 준비 중</span>';
+            } },
+          { label: '정보 출처', get: function (p) { return '<span class="src">' + esc(p.source || '공개 제품 정보') + '</span>'; } }
+        ];
+
+        var head = '<tr>' +
+          '<th class="row-label" scope="col">항목</th>' +
+          items.map(function (p) {
+            var cat = catById(p.category);
+            return '<th class="cell prod-head" scope="col">' +
+              '<span class="ph-brand">' + esc(p.brand) + '</span>' +
+              '<span class="ph-name">' + esc(p.name) + '</span>' +
+              '<span class="ph-cat">' + esc(cat.emoji) + ' ' + esc(cat.label) + '</span>' +
+              '</th>';
+          }).join('') +
+          '</tr>';
+
+        var body = rows.map(function (r) {
+          return '<tr>' +
+            '<th class="row-label" scope="row">' + esc(r.label) + '</th>' +
+            items.map(function (p) { return '<td class="cell">' + compareCell(r.get(p)) + '</td>'; }).join('') +
+            '</tr>';
+        }).join('');
+
+        compareTable.innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+        state.lastFocus = document.activeElement;
+        compareModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        modalClose.focus();
+      }
+      function closeCompare() {
+        compareModal.hidden = true;
+        document.body.style.overflow = '';
+        if (state.lastFocus && typeof state.lastFocus.focus === 'function') {
+          state.lastFocus.focus();
+        }
+      }
+
+      /* ── 이벤트 ─────────────────────────── */
+      chipsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        state.activeCategory = btn.getAttribute('data-cat');
+        renderChips();
+        renderCards();
+      });
+
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value.trim();
+        searchClear.hidden = state.query.length === 0;
+        renderCards();
+      });
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        state.query = '';
+        searchClear.hidden = true;
+        searchInput.focus();
+        renderCards();
+      });
+
+      grid.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pick-btn');
+        if (!btn) return;
+        var id = btn.getAttribute('data-pick');
+        if (state.compareIds.indexOf(id) !== -1) {
+          removeFromCompare(id);
+          toast('비교함에서 뺐어요');
+        } else {
+          addToCompare(id);
+        }
+      });
+
+      pickedList.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-remove]');
+        if (!btn) return;
+        removeFromCompare(btn.getAttribute('data-remove'));
+      });
+
+      compareClear.addEventListener('click', function () {
+        state.compareIds = [];
+        saveCompareToStorage();
+        updateCardStates();
+        renderCompareBar();
+        toast('비교함을 비웠어요');
+      });
+      compareGo.addEventListener('click', openCompare);
+
+      modalClose.addEventListener('click', closeCompare);
+      compareModal.addEventListener('click', function (e) {
+        if (e.target === compareModal) closeCompare();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !compareModal.hidden) closeCompare();
+      });
+
+      $('resetFilter').addEventListener('click', function () {
+        state.activeCategory = 'all';
+        state.query = '';
+        searchInput.value = '';
+        searchClear.hidden = true;
+        renderChips();
+        renderCards();
+      });
+
+      /* ── 초기 로드 ──────────────────────── */
+      function init(data) {
+        state.categories = Array.isArray(data.categories) ? data.categories : [];
+        state.products = Array.isArray(data.products) ? data.products : [];
+        state.compareIds = loadCompareFromStorage();
+
+        heroStats.innerHTML =
+          '<span>' + esc(state.categories.length) + '개 카테고리</span>' +
+          '<span>국내 제조·국내 브랜드 ' + esc(state.products.length) + '종</span>' +
+          '<span>최대 3개 비교</span>';
+
+        renderChips();
+        renderCards();
+        renderCompareBar();
+      }
+
+      function load() {
+        grid.hidden = false;
+        grid.innerHTML = '<p class="loading">제품 정보를 불러오는 중…</p>';
+        emptyState.hidden = true;
+        fetch('products.json', { cache: 'no-cache' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(init)
+          .catch(function () {
+            grid.innerHTML = '<div class="empty"><strong>제품 정보를 불러오지 못했어요 🥲</strong>' +
+              '잠시 후 다시 시도해 주세요.<br /><button type="button" id="retryLoad">다시 불러오기</button></div>';
+            var retry = document.getElementById('retryLoad');
+            if (retry) retry.addEventListener('click', load);
+          });
+      }
+
+      load();
+    })();
+  </script>
+</body>
+</html>
