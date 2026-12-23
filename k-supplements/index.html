@@ -839,6 +839,299 @@
       text-align: center;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ── Hero 안내 문구 ──────────────────────────── */
+    .hero .hero-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #9a8a80;
+      line-height: 1.5;
+    }
+
+    /* ── 권장 섭취 시간 배지 ─────────────────────── */
+    .time-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .time-badge.slot-morning_empty { background: #fff3c4; color: #8a6a00; }
+    .time-badge.slot-morning_after { background: #ffe7d2; color: #b25b12; }
+    .time-badge.slot-lunch_after   { background: #e3f2ff; color: #2a67a5; }
+    .time-badge.slot-dinner_after  { background: #efe6ff; color: #6840aa; }
+    .time-badge.slot-before_sleep  { background: #dde4ff; color: #3f4bb0; }
+    .time-badge.slot-anytime       { background: #e1f5ea; color: #1f7759; }
+    .time-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .time-tip {
+      font-size: 12px;
+      color: #6d5d54;
+      line-height: 1.5;
+    }
+    .time-tip b { color: var(--mint-deep); font-weight: 800; }
+
+    /* ── 내 타임테이블 담기 체크박스 ─────────────── */
+    .tt-add {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1.5px solid var(--mint-line);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--mint-deep);
+      transition: background 0.15s, border-color 0.15s;
+      user-select: none;
+    }
+    .tt-add input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--mint-deep);
+      cursor: pointer;
+      flex: none;
+      margin: 0;
+    }
+    .tt-add.is-on,
+    .tt-add:has(input:checked) {
+      background: var(--mint);
+      border-color: var(--mint-deep);
+    }
+
+    /* ── 내 타임테이블 상단 고정 바 ──────────────── */
+    .tt-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 8px 10px 8px 14px;
+      background: rgba(255, 250, 243, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--mint-line);
+      border-radius: 16px;
+      box-shadow: 0 3px 0 var(--mint);
+    }
+    .tt-bar-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5d7a70;
+      line-height: 1.4;
+      min-width: 0;
+    }
+    .tt-bar-text strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tt-open-btn {
+      border: none;
+      background: var(--mint-deep);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+      box-shadow: 0 3px 0 #226e5c;
+    }
+    .tt-open-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #226e5c; }
+    @media (max-width: 400px) {
+      .tt-bar-text { display: none; }
+      .tt-open-btn { flex: 1; }
+    }
+
+    /* ── 내 타임테이블 모달 ──────────────────────── */
+    .tt-modal { max-width: 620px; }
+    .tt-summary {
+      margin: 12px 14px 0;
+      padding: 12px 14px;
+      background: var(--mint);
+      border: 1.5px solid var(--mint-line);
+      border-radius: 14px;
+    }
+    .tt-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tt-date {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--mint-deep);
+    }
+    .tt-progress-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tt-progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--mint-line);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .tt-progress-fill {
+      height: 100%;
+      background: var(--mint-deep);
+      width: 0;
+      border-radius: 999px;
+      transition: width 0.2s;
+    }
+    .tt-done-msg {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint-deep);
+    }
+    .tt-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 14px 0;
+    }
+    .tt-act-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #6b5a51;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tt-act-btn.danger {
+      color: #b0483f;
+      border-color: #f0c7c2;
+      background: #fff7f6;
+    }
+    .tt-groups {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tt-group {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .tt-group-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .tt-group-head .time-badge { font-size: 12.5px; }
+    .tt-group-count {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .tt-items { list-style: none; }
+    .tt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tt-item:last-child { border-bottom: none; }
+    .tt-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--mint-deep);
+      cursor: pointer;
+      flex: none;
+    }
+    .tt-item-main { flex: 1; min-width: 0; }
+    .tt-item-brand {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-deep);
+    }
+    .tt-item-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .tt-item-tip {
+      font-size: 11.5px;
+      color: #7a6a61;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+    .tt-item.is-done .tt-item-main { opacity: 0.55; }
+    .tt-item.is-done .tt-item-name { text-decoration: line-through; color: var(--muted); }
+    .tt-remove {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: none;
+      line-height: 1;
+    }
+    .tt-remove:hover { color: var(--pink-deep); border-color: var(--pink-line); background: var(--pink-soft); }
+    .tt-empty {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .tt-empty strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+    .tt-empty b { color: var(--mint-deep); }
   </style>
 </head>
 <body>
@@ -848,6 +1141,7 @@
       <h1>영양제, 종류별로 <span class="hl">나란히 비교</span>해 보세요</h1>
       <p>멀티비타민·오메가3부터 관절·간 건강·피부·활력·면역, 소화효소·두뇌·혈행·여성 갱년기·다이어트·모발·항산화까지 국내에서 만든 대표 영양제를 한곳에 모았어요. 최대 3개를 비교함에 담아 성분·제형·섭취량을 한눈에 비교해 보세요.</p>
       <div class="hero-stats" id="heroStats" aria-live="polite">불러오는 중…</div>
+      <p class="hero-note">⏰ 권장 섭취 시간과 팁은 일반 영양학 기준이며, 제품 라벨의 섭취 방법과 전문가 안내를 우선해 주세요.</p>
     </header>
 
     <p class="disclosure" id="disclosureTop">이 페이지는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -860,6 +1154,12 @@
       </span>
       <span class="kb-go">오픈채팅방 입장하기 →</span>
     </a>
+
+    <!-- 내 타임테이블 상단 고정 바 -->
+    <div class="tt-bar" id="ttBar" role="region" aria-label="내 타임테이블">
+      <p class="tt-bar-text"><strong>🗓️ 내 타임테이블</strong>담은 영양제 <span id="ttBarCount">0</span>종 · 시간대별 자동 정리</p>
+      <button type="button" class="tt-open-btn" id="ttOpenBtn" aria-haspopup="dialog" aria-controls="ttModal">내 타임테이블 보기 (<span id="ttCount">0</span>)</button>
+    </div>
 
     <section class="controls" aria-label="검색 및 카테고리 필터">
       <div class="search-box">
@@ -888,6 +1188,7 @@
     </section>
 
     <section class="notice" aria-label="안내 문구">
+      <p>권장 섭취 시간·섭취 팁은 일반 영양학 기준이며, 제품 라벨의 섭취 방법과 전문가 안내를 우선해 주세요.</p>
       <p>본 사이트의 정보는 일반적인 공개 제품 정보 기준이며, 개인의 건강 상태·복용 약물에 따라 전문의·약사와 상의해 주세요.</p>
       <p>제품의 섭취량·주의사항은 각 제품 라벨 안내를 우선으로 확인해 주세요. 함량·구성은 제품 리뉴얼에 따라 달라질 수 있어요.</p>
       <p>정보 출처: 식품의약품안전처 건강기능식품 품목제조신고 및 각 브랜드·판매처 공개 상품 정보(2026년 12월 확인).</p>
@@ -939,7 +1240,22 @@
           <table class="compare-table" id="compareTable"></table>
         </div>
       </div>
-      <p class="modal-foot">표시된 함량은 각 제품의 1일 섭취량 기준 공개 정보예요. 제품 리뉴얼에 따라 달라질 수 있으니 구매 전 포장 표시를 확인해 주세요.</p>
+      <p class="modal-foot">표시된 함량은 각 제품의 1일 섭취량 기준 공개 정보예요. 제품 리뉴얼에 따라 달라질 수 있으니 구매 전 포장 표시를 확인해 주세요.<br />권장 섭취 시간·섭취 팁은 일반 영양학 기준이며, 제품 라벨의 섭취 방법과 전문가 안내를 우선해 주세요.</p>
+    </div>
+  </div>
+
+  <!-- 내 타임테이블 모달 -->
+  <div class="modal-backdrop" id="ttModal" hidden>
+    <div class="modal tt-modal" role="dialog" aria-modal="true" aria-labelledby="ttTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">🗓️ 내 타임테이블</span>
+          <h2 id="ttTitle">오늘의 영양제 타임테이블</h2>
+        </div>
+        <button type="button" class="modal-close" id="ttClose" aria-label="내 타임테이블 닫기">✕</button>
+      </div>
+      <div class="modal-body" id="ttBody"></div>
+      <p class="modal-foot">일반 영양학 기준이며, 제품 라벨의 섭취 방법과 전문가 안내를 우선해 주세요.</p>
     </div>
   </div>
 
@@ -951,6 +1267,18 @@
 
       var MAX_COMPARE = 3;
       var STORAGE_KEY = 'k-supplements-compare-v1';
+      var TT_IDS_KEY = 'k_supplements_my_timetable_ids_v1';
+      var TT_CHECKS_KEY = 'k_supplements_my_timetable_checks_v1';
+      var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+      var TT_SLOT_ORDER = ['morning_empty', 'morning_after', 'lunch_after', 'dinner_after', 'before_sleep', 'anytime'];
+      var TT_SLOTS = {
+        morning_empty: { label: '아침 공복', emoji: '🌅' },
+        morning_after: { label: '아침 식후', emoji: '🍳' },
+        lunch_after:   { label: '점심 식후', emoji: '🍱' },
+        dinner_after:  { label: '저녁 식후', emoji: '🍲' },
+        before_sleep:  { label: '취침 전',   emoji: '🌙' },
+        anytime:       { label: '언제든',     emoji: '🕐' }
+      };
       var CAT_COLORS = {
         'multivitamin':    { bg: '#fff1d9', fg: '#996212' },
         'vitamin-c':       { bg: '#ffe7d6', fg: '#b05a14' },
@@ -979,7 +1307,11 @@
         activeCategory: 'all',
         query: '',
         compareIds: [],
-        lastFocus: null
+        timetableIds: [],
+        ttChecked: [],
+        ttDate: '',
+        lastFocus: null,
+        lastFocusTt: null
       };
 
       var $ = function (id) { return document.getElementById(id); };
@@ -1001,6 +1333,12 @@
       var modalClose = $('modalClose');
       var toastEl = $('toast');
       var toastTimer = null;
+      var ttBarCount = $('ttBarCount');
+      var ttCount = $('ttCount');
+      var ttOpenBtn = $('ttOpenBtn');
+      var ttModal = $('ttModal');
+      var ttBody = $('ttBody');
+      var ttClose = $('ttClose');
 
       function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
@@ -1036,6 +1374,110 @@
       }
       function saveCompareToStorage() {
         try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.compareIds)); } catch (e) {}
+      }
+
+      /* ── 권장 섭취 시간 표기 ─────────────── */
+      function ttSlotInfo(slot) {
+        return TT_SLOTS[slot] || TT_SLOTS.anytime;
+      }
+      function timeBadgeHtml(p) {
+        var slot = (p && p.timeSlot && TT_SLOTS[p.timeSlot]) ? p.timeSlot : 'anytime';
+        var info = ttSlotInfo(slot);
+        return '<span class="time-badge slot-' + slot + '">' +
+          '<span aria-hidden="true">' + esc(info.emoji) + '</span> ' +
+          esc((p && p.recommendedTime) || info.label) + '</span>';
+      }
+
+      /* ── 내 타임테이블 저장소 (KST 날짜 기준) ── */
+      function kstDateKey() {
+        var kst = new Date(Date.now() + KST_OFFSET_MS);
+        var y = kst.getUTCFullYear();
+        var m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+        var d = String(kst.getUTCDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+      function loadTimetableIds() {
+        try {
+          var raw = localStorage.getItem(TT_IDS_KEY);
+          if (!raw) return [];
+          var arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) return [];
+          var seen = {};
+          return arr.filter(function (id) {
+            if (typeof id !== 'string' || seen[id] || !productById(id)) return false;
+            seen[id] = true;
+            return true;
+          });
+        } catch (e) { return []; }
+      }
+      function saveTimetableIds() {
+        try { localStorage.setItem(TT_IDS_KEY, JSON.stringify(state.timetableIds)); } catch (e) {}
+      }
+      function loadTtChecks(today) {
+        try {
+          var raw = localStorage.getItem(TT_CHECKS_KEY);
+          if (!raw) return [];
+          var obj = JSON.parse(raw);
+          if (!obj || obj.date !== today || !Array.isArray(obj.ids)) return [];
+          var seen = {};
+          return obj.ids.filter(function (id) {
+            if (seen[id] || state.timetableIds.indexOf(id) === -1) return false;
+            seen[id] = true;
+            return true;
+          });
+        } catch (e) { return []; }
+      }
+      function saveTtChecks() {
+        try {
+          localStorage.setItem(TT_CHECKS_KEY, JSON.stringify({ date: state.ttDate, ids: state.ttChecked }));
+        } catch (e) {}
+      }
+      // 자정(KST)이 지나 날짜가 바뀌면 오늘 체크를 자동 초기화
+      function ensureTtToday() {
+        var today = kstDateKey();
+        if (today !== state.ttDate) {
+          state.ttDate = today;
+          state.ttChecked = [];
+          saveTtChecks();
+          if (!ttModal.hidden) renderTimetableModal();
+          return true;
+        }
+        return false;
+      }
+
+      function renderTtBar() {
+        var n = state.timetableIds.length;
+        ttCount.textContent = String(n);
+        ttBarCount.textContent = String(n);
+      }
+      function updateTtCardStates() {
+        var boxes = grid.querySelectorAll('input[data-tt-add]');
+        for (var i = 0; i < boxes.length; i++) {
+          var id = boxes[i].getAttribute('data-tt-add');
+          var on = state.timetableIds.indexOf(id) !== -1;
+          boxes[i].checked = on;
+          var label = boxes[i].closest('.tt-add');
+          if (label) label.classList.toggle('is-on', on);
+        }
+      }
+      function addToTimetable(id) {
+        if (!productById(id) || state.timetableIds.indexOf(id) !== -1) return;
+        state.timetableIds.push(id);
+        saveTimetableIds();
+        updateTtCardStates();
+        renderTtBar();
+        if (!ttModal.hidden) renderTimetableModal();
+        toast('내 타임테이블에 담았어요 🗓️');
+      }
+      function removeFromTimetable(id) {
+        state.timetableIds = state.timetableIds.filter(function (x) { return x !== id; });
+        state.ttChecked = state.ttChecked.filter(function (x) { return x !== id; });
+        saveTimetableIds();
+        saveTtChecks();
+        updateTtCardStates();
+        renderTtBar();
+        if (!ttModal.hidden) renderTimetableModal();
+        toast('내 타임테이블에서 뺐어요');
       }
 
       /* ── 필터 ───────────────────────────── */
@@ -1084,6 +1526,7 @@
         var cat = catById(p.category);
         var c = CAT_COLORS[p.category] || { bg: '#f1f0ec', fg: '#5f5a55' };
         var picked = state.compareIds.indexOf(p.id) !== -1;
+        var inTt = state.timetableIds.indexOf(p.id) !== -1;
         var ings = (p.keyIngredients || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
         var tags = (p.highlights || []).map(function (h) { return '<span class="tag">' + esc(h) + '</span>'; }).join('');
         return '' +
@@ -1105,8 +1548,16 @@
               '<div><dt>제형</dt><dd>' + esc(p.form) + '</dd></div>' +
               '<div><dt>1일 섭취량</dt><dd>' + esc(p.dailyDose) + '</dd></div>' +
             '</dl>' +
+            '<div class="time-box">' +
+              '<div class="time-row">' + timeBadgeHtml(p) + '<span class="time-label">권장 섭취 시간</span></div>' +
+              (p.intakeTip ? '<p class="time-tip"><b>💡 섭취 팁</b> ' + esc(p.intakeTip) + '</p>' : '') +
+            '</div>' +
             '<div class="tags">' + tags + '</div>' +
             '<p class="note">' + esc(p.note) + '</p>' +
+            '<label class="tt-add' + (inTt ? ' is-on' : '') + '">' +
+              '<input type="checkbox" data-tt-add="' + esc(p.id) + '"' + (inTt ? ' checked' : '') + ' aria-label="' + esc(p.name) + ' 내 타임테이블에 담기" />' +
+              '<span>🗓️ 내 타임테이블에 담기</span>' +
+            '</label>' +
             buyHtml(p, false) +
           '</article>';
       }
@@ -1206,6 +1657,10 @@
             } },
           { label: '제형', get: function (p) { return esc(p.form); } },
           { label: '1일 섭취량', get: function (p) { return esc(p.dailyDose); } },
+          { label: '권장 시간', get: function (p) { return timeBadgeHtml(p); } },
+          { label: '섭취 팁', get: function (p) {
+              return p.intakeTip ? '<span class="time-tip">' + esc(p.intakeTip) + '</span>' : '<span class="src">-</span>';
+            } },
           { label: '특징', get: function (p) {
               return '<div class="cell-tags">' + (p.highlights || []).map(function (h) { return '<span class="tag">' + esc(h) + '</span>'; }).join('') + '</div>';
             } },
@@ -1252,6 +1707,106 @@
         }
       }
 
+      /* ── 내 타임테이블 모달 ─────────────── */
+      function renderTimetableModal() {
+        var ids = state.timetableIds;
+        var total = ids.length;
+        state.ttChecked = state.ttChecked.filter(function (id) { return ids.indexOf(id) !== -1; });
+        var done = state.ttChecked.length;
+
+        if (total === 0) {
+          ttBody.innerHTML = '<div class="tt-empty"><strong>아직 담긴 영양제가 없어요 🥲</strong>' +
+            '제품 카드의 <b>🗓️ 내 타임테이블에 담기</b> 체크박스를 눌러 보세요.<br />' +
+            '아침 공복 · 아침 식후 · 점심 식후 · 저녁 식후 · 취침 전 · 언제든 순서로 자동 정리해 드려요.</div>';
+          return;
+        }
+
+        var html = '';
+        html += '<div class="tt-summary">' +
+          '<div class="tt-summary-top">' +
+            '<span class="tt-date">📅 ' + esc(state.ttDate) + ' (KST) 기준</span>' +
+            '<span class="tt-progress-text" id="ttProgressText">' + done + ' / ' + total + ' 완료</span>' +
+          '</div>' +
+          '<div class="tt-progress-bar" role="progressbar" aria-label="오늘 복용 진행률" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '">' +
+            '<div class="tt-progress-fill" style="width:' + Math.round(done / total * 100) + '%"></div>' +
+          '</div>' +
+          '<p class="tt-done-msg"' + (done === total ? '' : ' hidden') + '>🎉 오늘 타임테이블 완료! 내일도 화이팅이에요.</p>' +
+        '</div>';
+        html += '<div class="tt-actions">' +
+          '<button type="button" class="tt-act-btn" id="ttResetToday">오늘 체크 초기화</button>' +
+          '<button type="button" class="tt-act-btn danger" id="ttResetAll">전체 담기 초기화</button>' +
+        '</div>';
+
+        html += '<div class="tt-groups">';
+        TT_SLOT_ORDER.forEach(function (slot) {
+          var items = ids.map(productById).filter(function (p) {
+            return p && ((p.timeSlot && TT_SLOTS[p.timeSlot]) ? p.timeSlot : 'anytime') === slot;
+          });
+          if (!items.length) return;
+          var info = ttSlotInfo(slot);
+          var groupDone = items.filter(function (p) { return state.ttChecked.indexOf(p.id) !== -1; }).length;
+          html += '<section class="tt-group" aria-label="' + esc(info.label) + ' 섭취 제품">' +
+            '<div class="tt-group-head">' +
+              '<span class="time-badge slot-' + slot + '"><span aria-hidden="true">' + esc(info.emoji) + '</span> ' + esc(info.label) + '</span>' +
+              '<span class="tt-group-count">' + groupDone + ' / ' + items.length + '</span>' +
+            '</div>' +
+            '<ul class="tt-items">' +
+            items.map(function (p) {
+              var on = state.ttChecked.indexOf(p.id) !== -1;
+              return '<li class="tt-item' + (on ? ' is-done' : '') + '" data-tt-id="' + esc(p.id) + '">' +
+                '<input type="checkbox" data-tt-check="' + esc(p.id) + '" id="ttc-' + esc(p.id) + '"' + (on ? ' checked' : '') + ' aria-label="' + esc(p.name) + ' 오늘 복용 체크" />' +
+                '<div class="tt-item-main">' +
+                  '<p class="tt-item-brand">' + esc(p.brand) + '</p>' +
+                  '<label class="tt-item-name" for="ttc-' + esc(p.id) + '">' + esc(p.name) + '</label>' +
+                  (p.intakeTip ? '<p class="tt-item-tip">💡 ' + esc(p.intakeTip) + '</p>' : '') +
+                '</div>' +
+                '<button type="button" class="tt-remove" data-tt-remove="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 타임테이블에서 빼기">✕</button>' +
+              '</li>';
+            }).join('') +
+            '</ul>' +
+          '</section>';
+        });
+        html += '</div>';
+        ttBody.innerHTML = html;
+      }
+
+      function refreshTtProgress() {
+        var total = state.timetableIds.length;
+        var done = state.ttChecked.length;
+        var pText = document.getElementById('ttProgressText');
+        if (pText) pText.textContent = done + ' / ' + total + ' 완료';
+        var bar = ttBody.querySelector('.tt-progress-bar');
+        if (bar) bar.setAttribute('aria-valuenow', String(done));
+        var fill = ttBody.querySelector('.tt-progress-fill');
+        if (fill) fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+        var msg = ttBody.querySelector('.tt-done-msg');
+        if (msg) msg.hidden = !(total > 0 && done === total);
+        var groups = ttBody.querySelectorAll('.tt-group');
+        for (var i = 0; i < groups.length; i++) {
+          var inputs = groups[i].querySelectorAll('input[data-tt-check]');
+          var c = 0, n = inputs.length;
+          for (var j = 0; j < n; j++) if (inputs[j].checked) c++;
+          var cnt = groups[i].querySelector('.tt-group-count');
+          if (cnt) cnt.textContent = c + ' / ' + n;
+        }
+      }
+
+      function openTimetable() {
+        ensureTtToday();
+        renderTimetableModal();
+        state.lastFocusTt = document.activeElement;
+        ttModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        ttClose.focus();
+      }
+      function closeTimetable() {
+        ttModal.hidden = true;
+        document.body.style.overflow = '';
+        if (state.lastFocusTt && typeof state.lastFocusTt.focus === 'function') {
+          state.lastFocusTt.focus();
+        }
+      }
+
       /* ── 이벤트 ─────────────────────────── */
       chipsEl.addEventListener('click', function (e) {
         var btn = e.target.closest('.chip');
@@ -1286,6 +1841,14 @@
         }
       });
 
+      grid.addEventListener('change', function (e) {
+        var input = e.target.closest('input[data-tt-add]');
+        if (!input) return;
+        var id = input.getAttribute('data-tt-add');
+        if (input.checked) addToTimetable(id);
+        else removeFromTimetable(id);
+      });
+
       pickedList.addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-remove]');
         if (!btn) return;
@@ -1306,7 +1869,77 @@
         if (e.target === compareModal) closeCompare();
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !compareModal.hidden) closeCompare();
+        if (e.key !== 'Escape') return;
+        if (!ttModal.hidden) closeTimetable();
+        else if (!compareModal.hidden) closeCompare();
+      });
+
+      /* ── 내 타임테이블 이벤트 ───────────── */
+      ttOpenBtn.addEventListener('click', openTimetable);
+      ttClose.addEventListener('click', closeTimetable);
+      ttModal.addEventListener('click', function (e) {
+        if (e.target === ttModal) closeTimetable();
+      });
+
+      ttBody.addEventListener('click', function (e) {
+        if (e.target.closest('#ttResetToday')) {
+          if (!window.confirm('오늘 복용 체크를 모두 초기화할까요?')) return;
+          if (ensureTtToday()) return;
+          state.ttChecked = [];
+          saveTtChecks();
+          renderTimetableModal();
+          toast('오늘 복용 체크를 초기화했어요');
+          return;
+        }
+        if (e.target.closest('#ttResetAll')) {
+          if (!window.confirm('내 타임테이블에 담은 영양제를 모두 뺄까요?')) return;
+          state.timetableIds = [];
+          state.ttChecked = [];
+          saveTimetableIds();
+          saveTtChecks();
+          updateTtCardStates();
+          renderTtBar();
+          renderTimetableModal();
+          toast('담은 영양제를 모두 비웠어요');
+          return;
+        }
+        var rm = e.target.closest('button[data-tt-remove]');
+        if (rm) removeFromTimetable(rm.getAttribute('data-tt-remove'));
+      });
+
+      ttBody.addEventListener('change', function (e) {
+        var cb = e.target.closest('input[data-tt-check]');
+        if (!cb) return;
+        if (ensureTtToday()) return;
+        var id = cb.getAttribute('data-tt-check');
+        if (cb.checked) {
+          if (state.ttChecked.indexOf(id) === -1) state.ttChecked.push(id);
+        } else {
+          state.ttChecked = state.ttChecked.filter(function (x) { return x !== id; });
+        }
+        saveTtChecks();
+        var li = cb.closest('.tt-item');
+        if (li) li.classList.toggle('is-done', cb.checked);
+        refreshTtProgress();
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) ensureTtToday();
+      });
+      window.addEventListener('focus', ensureTtToday);
+      setInterval(ensureTtToday, 30000);
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === TT_IDS_KEY) {
+          state.timetableIds = loadTimetableIds();
+          state.ttChecked = state.ttChecked.filter(function (id) { return state.timetableIds.indexOf(id) !== -1; });
+          updateTtCardStates();
+          renderTtBar();
+          if (!ttModal.hidden) renderTimetableModal();
+        } else if (ev.key === TT_CHECKS_KEY) {
+          state.ttDate = kstDateKey();
+          state.ttChecked = loadTtChecks(state.ttDate);
+          if (!ttModal.hidden) renderTimetableModal();
+        }
       });
 
       $('resetFilter').addEventListener('click', function () {
@@ -1323,6 +1956,9 @@
         state.categories = Array.isArray(data.categories) ? data.categories : [];
         state.products = Array.isArray(data.products) ? data.products : [];
         state.compareIds = loadCompareFromStorage();
+        state.timetableIds = loadTimetableIds();
+        state.ttDate = kstDateKey();
+        state.ttChecked = loadTtChecks(state.ttDate);
 
         heroStats.innerHTML =
           '<span>' + esc(state.categories.length) + '개 카테고리</span>' +
@@ -1332,6 +1968,7 @@
         renderChips();
         renderCards();
         renderCompareBar();
+        renderTtBar();
       }
 
       function load() {

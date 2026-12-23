@@ -138,6 +138,9 @@
       ],
       "form": "정제(제피정, 1,560mg)",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 비타민이 들어 있어 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "1일 1정 올인원",
         "23종 비타민·미네랄",
@@ -167,6 +170,9 @@
       ],
       "form": "정제(1,500mg)",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "비타민D·E 등 지용성 성분이 있어 식사 직후가 좋아요.",
       "highlights": [
         "비타민 13종+미네랄 10종",
         "1일 1정",
@@ -195,6 +201,9 @@
       ],
       "form": "정제",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "비타민D·엽산이 넉넉한 제품이라 아침 식후에 챙기기 좋아요.",
       "highlights": [
         "비타민D 20μg",
         "엽산 1,020μg DFE",
@@ -216,6 +225,9 @@
       ],
       "form": "정제(1,080mg)",
       "dailyDose": "1일 1회, 1정 (식사 후)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "공복엔 속쓰림이 있을 수 있어 식후에 물과 함께 드세요.",
       "highlights": [
         "비타민C 1,000mg",
         "1일 1정",
@@ -238,6 +250,9 @@
       ],
       "form": "미세과립 스틱(1포)",
       "dailyDose": "1일 1회, 1포 (입에서 녹여 섭취)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "비타민C 2,000mg 고함량이라 식후에 드시는 게 좋아요.",
       "highlights": [
         "고함량 2,000mg",
         "비타민D 400IU 배합",
@@ -261,6 +276,9 @@
       ],
       "form": "분말 스틱(2.5g/포)",
       "dailyDose": "1일 2회, 1회 1포씩 (하루 2포)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "하루 2포라면 아침·저녁 식후로 나눠 드셔도 좋아요.",
       "highlights": [
         "아연 8.5mg 배합",
         "레몬맛 분말",
@@ -283,6 +301,9 @@
       ],
       "form": "연질캡슐(500mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 비타민D라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "비타민D 2,000IU",
         "아연 10mg 동시 배합",
@@ -304,6 +325,9 @@
       ],
       "form": "츄어블정(1,000mg)",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 비타민D라 식사 직후에 드세요. 과량 섭취에 주의하세요.",
       "highlights": [
         "고함량 4,000IU",
         "씹어 먹는 츄어블",
@@ -325,6 +349,9 @@
       ],
       "form": "연질캡슐(300mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 비타민D라 식사 직후 물과 함께 드세요.",
       "highlights": [
         "비타민D 단독 2,000IU",
         "연질캡슐",
@@ -348,6 +375,9 @@
       ],
       "form": "장용성 연질캡슐(430mg)",
       "dailyDose": "1일 1회, 2캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "장용성 지용성 캡슐이라 식사 직후에 드시면 좋아요.",
       "highlights": [
         "rTG형",
         "EPA+DHA 1,000mg",
@@ -370,6 +400,9 @@
       ],
       "form": "식물성 연질캡슐(1,126mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식물성 지방산이라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "미세조류 식물성 오일",
         "rTG형",
@@ -393,6 +426,9 @@
       ],
       "form": "연질캡슐(1,025mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 오메가3라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "rTG형",
         "1일 1캡슐",
@@ -415,6 +451,9 @@
       ],
       "form": "미니 캡슐(151.41mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "루테인·지아잔틴은 지용성이라 식사 직후가 좋아요.",
       "highlights": [
         "개별인정형 루테인지아잔틴추출복합물",
         "미니 캡슐",
@@ -442,6 +481,9 @@
       ],
       "form": "연질캡슐(0.5g)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 루테인과 비타민이 들어 있어 식사 직후에 좋아요.",
       "highlights": [
         "루테인 18.2mg",
         "비타민·미네랄 7종 배합",
@@ -467,6 +509,9 @@
       ],
       "form": "연질캡슐(500mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 루테인이라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "루테인 16.7mg",
         "지아잔틴 3.3mg",
@@ -492,6 +537,9 @@
       ],
       "form": "정제(900mg)",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "위장 부담을 줄이려면 저녁 식후에 물과 함께 드세요.",
       "highlights": [
         "마그네슘 315mg",
         "비타민B군·D 배합",
@@ -516,6 +564,9 @@
       ],
       "form": "정제(1,000mg)",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "마그네슘은 저녁 식후에 챙기면 편안한 밤에 도움이 돼요.",
       "highlights": [
         "마그네슘 315mg",
         "비타민B군 3종",
@@ -539,6 +590,9 @@
       ],
       "form": "정제(600mg, 30정)",
       "dailyDose": "1일 1회, 1정 (취침 30분~1시간 전)",
+      "timeSlot": "before_sleep",
+      "recommendedTime": "취침 전",
+      "intakeTip": "제품 안내 기준 취침 30분~1시간 전에 1정을 드세요.",
       "highlights": [
         "식물성 멜라토닌",
         "이노시톨 배합",
@@ -560,6 +614,9 @@
       ],
       "form": "정제(30정)",
       "dailyDose": "1일 1회, 1정",
+      "timeSlot": "before_sleep",
+      "recommendedTime": "취침 전",
+      "intakeTip": "식물성 멜라토닌은 잠들기 30분~1시간 전에 드시면 좋아요.",
       "highlights": [
         "멜라토닌 2.1mg",
         "1일 1정",
@@ -583,6 +640,9 @@
       ],
       "form": "분말 스틱(2g/포)",
       "dailyDose": "1일 1회, 1포 (물 없이)",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "아침 공복에 물 없이 1포를 바로 드시면 좋아요.",
       "highlights": [
         "40억 CFU",
         "아연 배합",
@@ -605,6 +665,9 @@
       ],
       "form": "경질캡슐(500mg)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "아침 공복에 1캡슐을 물과 함께 드시면 좋아요.",
       "highlights": [
         "100억 CFU",
         "캡슐형",
@@ -627,6 +690,9 @@
       ],
       "form": "분말 스틱(2g/포)",
       "dailyDose": "1일 1회, 1포 (물 없이)",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "아침 공복에 1포를 바로 드시면 좋아요.",
       "highlights": [
         "10억 CFU",
         "스틱 포",
@@ -654,6 +720,9 @@
       ],
       "form": "연질캡슐(0.5g×30캡슐)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 루테인·아스타잔틴이라 식사 직후에 드세요.",
       "highlights": [
         "루테인지아잔틴+아스타잔틴",
         "눈 노화·눈 피로 이중 케어",
@@ -680,6 +749,9 @@
       ],
       "form": "연질캡슐(250mg×60캡슐, 2개월분)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 루테인·아스타잔틴이라 식사 직후가 흡수에 좋아요.",
       "highlights": [
         "아스타잔틴 8mg",
         "루테인 16mg·지아잔틴 4mg",
@@ -703,6 +775,9 @@
       ],
       "form": "정제(900mg×60정, 1개월분)",
       "dailyDose": "1일 2회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "1일 2회라면 아침·저녁 식후로 나눠 드세요. 속이 불편하면 식후에.",
       "highlights": [
         "MSM 1,500mg",
         "비타민D·아연 배합",
@@ -725,6 +800,9 @@
       ],
       "form": "정제(900mg×60정)",
       "dailyDose": "1일 1회, 1회 2정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "콘드로이친은 식사 직후에 드시면 속 부담이 덜해요.",
       "highlights": [
         "콘드로이친 1,200mg",
         "소 연골 유래",
@@ -748,6 +826,9 @@
       ],
       "form": "제피정(1,660mg×2정 1회분)",
       "dailyDose": "1일 1회, 1회 2정",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "칼슘·마그네슘은 저녁 식후에 챙기면 좋아요. 다른 마그네슘과 합산 확인.",
       "highlights": [
         "칼슘 700mg",
         "마그네슘 350mg",
@@ -772,6 +853,9 @@
       ],
       "form": "정제(1,000mg×30정)",
       "dailyDose": "1일 1회, 1회 1정 (포장 표시 1일 1~2회)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식사 직후에 드시면 속 부담이 덜해요.",
       "highlights": [
         "AKBA+KBA 100mg",
         "보스웰리아 추출분말",
@@ -798,6 +882,9 @@
       ],
       "form": "캡슐(800mg×30캡슐)",
       "dailyDose": "1일 1회, 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "비타민B군이 들어 있어 아침 식후에 드시면 좋아요.",
       "highlights": [
         "실리마린 130mg",
         "비타민B군 1,000%",
@@ -819,6 +906,9 @@
       ],
       "form": "정제(350mg)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식사 직후에 물과 함께 꾸준히 드시면 좋아요.",
       "highlights": [
         "실리마린 130mg",
         "1일 1정",
@@ -845,6 +935,9 @@
       ],
       "form": "정제(900mg×30정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "비타민B군이 들어 있어 아침 식후에 드시면 좋아요.",
       "highlights": [
         "실리마린 130mg",
         "비타민B군 5종 배합",
@@ -867,6 +960,9 @@
       ],
       "form": "정제(3,000mg×1포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "1포를 식후에 물과 함께 드시면 속 부담이 덜해요.",
       "highlights": [
         "헛개나무과병추출분말 2,460mg",
         "알콜성 손상으로부터 간 보호 기능성",
@@ -890,6 +986,9 @@
       ],
       "form": "분말 스틱(3,000mg×1포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "물 없이 먹는 스틱형이라 식사와 관계없이 언제든 좋아요.",
       "highlights": [
         "저분자콜라겐펩타이드",
         "비오틴 1,000μg",
@@ -913,6 +1012,9 @@
       ],
       "form": "분말 스틱(6.5g×15포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "식사와 관계없이 언제든 물과 함께 드시면 좋아요.",
       "highlights": [
         "저분자 콜라겐 5,000mg",
         "글루타치온·히알루론산 배합",
@@ -936,6 +1038,9 @@
       ],
       "form": "정제(600mg×30정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "비오틴·판토텐산은 식후에 꾸준히 드시면 좋아요.",
       "highlights": [
         "비오틴 5,000μg",
         "판토텐산 50mg",
@@ -961,6 +1066,9 @@
       ],
       "form": "연질캡슐(950mg×30캡슐)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "히알루론산과 지용성 비타민이 들어 있어 식사 직후에 드세요.",
       "highlights": [
         "히알루론산 120mg",
         "비타민A·C·D·E 배합",
@@ -983,6 +1091,9 @@
       ],
       "form": "분말 스틱(3g×1포)",
       "dailyDose": "1일 2회, 1회 1포 (또는 1일 1회 2포)",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "1일 2회라면 식간이나 식후에 나눠 드셔도 좋아요.",
       "highlights": [
         "피쉬콜라겐펩타이드 3,270mg",
         "비타민C 150mg",
@@ -1005,6 +1116,9 @@
       ],
       "form": "액상 스틱(10mL×30포)",
       "dailyDose": "1일 1회, 1회 1포 (식후 또는 식간)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "홍삼 스틱은 식후 또는 식간에 드시면 좋아요.",
       "highlights": [
         "6년근 홍삼농축액",
         "진세노사이드 11.6mg",
@@ -1030,6 +1144,9 @@
       ],
       "form": "정제(250mg×60정, 2개월분)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "엽산은 아침 식후에 꾸준히 드시면 좋아요.",
       "highlights": [
         "엽산 800μg",
         "비타민B군·아연 배합",
@@ -1055,6 +1172,9 @@
       ],
       "form": "분말 스틱(5g×30포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "이노시톨 스틱은 아침 식후에 드시면 좋아요.",
       "highlights": [
         "미오 이노시톨 4,000mg",
         "엽산·비타민B군 배합",
@@ -1077,6 +1197,9 @@
       ],
       "form": "연질캡슐(500mg×60캡슐, 1개월분)",
       "dailyDose": "1일 2회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "철분은 속이 불편하면 식후에 드세요. 커피·차와는 1시간 이상 간격을 두세요.",
       "highlights": [
         "철 5.22mg(1캡슐)",
         "엽산·비타민B군 배합",
@@ -1102,6 +1225,9 @@
       ],
       "form": "캡슐(500mg×90캡슐, 3개월분)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "쏘팔메토는 지용성이라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "쏘팔메토추출물 115mg",
         "로르산 90mg",
@@ -1126,6 +1252,9 @@
       ],
       "form": "젤리 스틱(25g×15포)",
       "dailyDose": "1일 1회, 1회 1포 (씹어서 섭취)",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "운동 전이나 아침 공복에 드시기 좋고, 속이 불편하면 식후에 드세요.",
       "highlights": [
         "L-아르지닌 6,200mg",
         "파인애플향 젤리",
@@ -1151,6 +1280,9 @@
       ],
       "form": "정제(500mg×90정, 3개월분)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식후 혈당 상승 억제를 위해 식사 직후에 드세요.",
       "highlights": [
         "코로솔산 1.3mg",
         "식후 혈당상승 억제",
@@ -1173,6 +1305,9 @@
       ],
       "form": "정제(900mg×112정)",
       "dailyDose": "1일 2회, 1회 1정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "1일 2회라면 식사 직후에 나눠 드세요.",
       "highlights": [
         "총(-)-HCA 760mg",
         "체지방 감소 기능성",
@@ -1195,6 +1330,9 @@
       ],
       "form": "환 스틱(5g×28포)",
       "dailyDose": "1일 2회, 1회 1포 (물 최소 550mL와 함께)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "물 최소 550mL와 함께 드세요. 물에 녹여 두지 말고 그대로 삼켜요.",
       "highlights": [
         "차전자피식이섬유 6,000mg",
         "배변활동·콜레스테롤 개선",
@@ -1217,6 +1355,9 @@
       ],
       "form": "캡슐(60캡슐, 2개월분)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "코엔자임Q10은 지용성이라 식후에 물과 함께 드시면 좋아요.",
       "highlights": [
         "코엔자임Q10 100mg",
         "항산화·에너지 생성",
@@ -1245,6 +1386,9 @@
       ],
       "form": "코팅정제(850mg×30정)",
       "dailyDose": "1일 1회, 1회 1정 (식후)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "공복에 먹으면 속이 불편할 수 있어 아침 식후에 드세요.",
       "highlights": [
         "비타민B군 8종",
         "고함량 메가도스B",
@@ -1267,6 +1411,9 @@
       ],
       "form": "정제(700mg×90정, 3개월분)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "아연은 공복에 메스꺼울 수 있어 식후에 드세요.",
       "highlights": [
         "아연 30mg",
         "구리 2mg 배합",
@@ -1292,6 +1439,9 @@
       ],
       "form": "캡슐(600mg×30캡슐)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식사 직후에 물과 함께 드시면 좋아요.",
       "highlights": [
         "플라보노이드 17mg",
         "5중 복합 기능성",
@@ -1313,6 +1463,9 @@
       ],
       "form": "정제(60정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식사 직후에 물과 함께 드세요.",
       "highlights": [
         "셀레늄 200μg",
         "항산화 기능성",
@@ -1340,6 +1493,9 @@
       ],
       "form": "분말(38g, 1회 3스푼 또는 스틱 2포)",
       "dailyDose": "1일 1회, 1회 38g (물 또는 우유 150~200mL)",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "운동 후나 식사 대용으로 언제든 물·우유와 함께 드세요.",
       "highlights": [
         "단백질 20g",
         "칼슘·마그네슘·비타민D",
@@ -1363,6 +1519,9 @@
       ],
       "form": "분말 스틱형(1박스 30포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식사 직후에 1포를 드시면 소화에 좋아요.",
       "highlights": [
         "건강기능식품 효소",
         "캐나다산 카무트®",
@@ -1385,6 +1544,9 @@
       ],
       "form": "분말(1포 4g)",
       "dailyDose": "1일 1회, 1포(4g)",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "아침 공복에 물과 함께 드시면 좋아요.",
       "highlights": [
         "건강기능식품",
         "프락토올리고당 3,000mg",
@@ -1408,6 +1570,9 @@
       ],
       "form": "분말 스틱(3g × 30포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식사 직후에 1포를 드시면 좋아요.",
       "highlights": [
         "효소식품",
         "브로멜라인 함유",
@@ -1430,6 +1595,9 @@
       ],
       "form": "환(1포 5.2g)",
       "dailyDose": "1일 2회, 1회 1포(5.2g)를 물과 함께",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "물과 함께 충분히 드세요. 1일 2회라면 식사 전후로 나눠 드셔도 좋아요.",
       "highlights": [
         "건강기능식품",
         "식이섬유 7.8g",
@@ -1452,6 +1620,9 @@
       ],
       "form": "분말 스틱(3g × 30포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식사 직후에 1포를 드시면 소화에 좋아요.",
       "highlights": [
         "식품유형 효소",
         "KAMUT® 호라산밀",
@@ -1473,6 +1644,9 @@
       ],
       "form": "분말 스틱(1포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "소화가 부담될 때 식후에 1포를 드세요.",
       "highlights": [
         "카무트 효소",
         "고소한 곡물 맛",
@@ -1496,6 +1670,9 @@
       ],
       "form": "분말 스틱(1포)",
       "dailyDose": "1일 1회, 1포 (잠들기 1시간 전)",
+      "timeSlot": "before_sleep",
+      "recommendedTime": "취침 전",
+      "intakeTip": "잠들기 1시간 전에 1포를 드세요.",
       "highlights": [
         "락티움 300mg",
         "L-테아닌 200mg",
@@ -1518,6 +1695,9 @@
       ],
       "form": "식물성 캡슐(60캡슐)",
       "dailyDose": "1일 1회, 2캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "포스파티딜세린은 지용성이라 식사 직후에 드시면 좋아요.",
       "highlights": [
         "포스파티딜세린 300mg",
         "식물성 캡슐",
@@ -1540,6 +1720,9 @@
       ],
       "form": "분말 스틱(2g × 15포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "포스파티딜세린 스틱은 아침 식후에 드시면 좋아요.",
       "highlights": [
         "포스파티딜세린 300mg",
         "분말 스틱",
@@ -1561,6 +1744,9 @@
       ],
       "form": "캡슐·정(구성별 상이)",
       "dailyDose": "1일 1회 1캡슐 또는 1일 2회 1캡슐 (구성별 상이, 공식 상세 참조)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "은행잎추출물은 식후에 드세요. 혈행 영향이 있어 복용 중인 약이 있으면 상담하세요.",
       "highlights": [
         "기억력 개선·혈행 개선",
         "건강기능식품",
@@ -1583,6 +1769,9 @@
       ],
       "form": "캡슐(0.5g)",
       "dailyDose": "1일 2회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "1일 2회라면 아침·점심 식후로 나눠 드리고 늦은 시간은 피하세요.",
       "highlights": [
         "홍경천(로사빈 4.8mg)",
         "밀크씨슬 130mg",
@@ -1605,6 +1794,9 @@
       ],
       "form": "분말 스틱(2g × 15포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "포스파티딜세린 스틱은 아침 식후에 드시면 좋아요.",
       "highlights": [
         "포스파티딜세린 300mg",
         "분말 스틱",
@@ -1626,6 +1818,9 @@
       ],
       "form": "정제(198mg × 30정)",
       "dailyDose": "1일 1정",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "폴리코사놀은 저녁 식후에 꾸준히 드시면 좋아요.",
       "highlights": [
         "쿠바산 사탕수수왁스",
         "폴리코사놀 10mg",
@@ -1649,6 +1844,9 @@
       ],
       "form": "정제(350mg × 30정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "공복에 드시면 좋지만 속이 불편하면 식후에 드세요.",
       "highlights": [
         "나토배양물",
         "혈행 개선",
@@ -1672,6 +1870,9 @@
       ],
       "form": "연질캡슐(1,400mg 복합)",
       "dailyDose": "1일 1회, 1회 2캡슐",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "감마리놀렌산은 지용성이라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "감마리놀렌산 240mg",
         "비타민E·A 배합",
@@ -1695,6 +1896,9 @@
       ],
       "form": "연질캡슐",
       "dailyDose": "1일 2회, 1회 2캡슐",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "1일 2회라면 아침·저녁 식후로 나눠 드세요. 지용성이라 식후가 좋아요.",
       "highlights": [
         "감마리놀렌산 300mg",
         "L-테아닌·비타민E 배합",
@@ -1717,6 +1921,9 @@
       ],
       "form": "연질캡슐",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "코엔자임Q10은 지용성이라 식후에 물과 함께 드세요.",
       "highlights": [
         "코엔자임Q10 100mg",
         "비타민E 배합",
@@ -1743,6 +1950,9 @@
       ],
       "form": "장용성 경질캡슐(450mg)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "장용성 유산균이라 식전 공복에 드시면 좋아요.",
       "highlights": [
         "갱년기 여성 건강",
         "유산균 YT1 1억 CFU",
@@ -1764,6 +1974,9 @@
       ],
       "form": "액상(80mL × 1포)",
       "dailyDose": "1일 1회, 1회 1포(80mL)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "석류 액상 1포를 식후에 드시면 좋아요.",
       "highlights": [
         "석류추출물 1.5g",
         "갱년기 여성 건강",
@@ -1786,6 +1999,9 @@
       ],
       "form": "액상(70mL × 30포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "홍삼 액상은 식후에 1포를 챙기면 좋아요.",
       "highlights": [
         "6년근 홍삼",
         "전통 원료 배합",
@@ -1811,6 +2027,9 @@
       ],
       "form": "액상(70mL × 30포)",
       "dailyDose": "1일 1회, 1포",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "홍삼 액상은 식후에 1포를 챙기면 좋아요.",
       "highlights": [
         "갱년기 여성 건강",
         "홍삼+사프란",
@@ -1834,6 +2053,9 @@
       ],
       "form": "캡슐(500mg × 60캡슐)",
       "dailyDose": "1일 1회, 1회 2캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식사 직후에 물을 충분히 마시며 드시면 좋아요.",
       "highlights": [
         "요로 건강",
         "파크랜 크랜베리",
@@ -1857,6 +2079,9 @@
       ],
       "form": "정제(800mg)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식사 직후에 물과 함께 드시면 좋아요.",
       "highlights": [
         "회화나무열매추출물",
         "대두이소플라본",
@@ -1880,6 +2105,9 @@
       ],
       "form": "정제(48g)",
       "dailyDose": "1일 1회 (공식 상세 참조)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "카페인이 있어 늦은 오후·저녁은 피하고 점심 식후에 드세요.",
       "highlights": [
         "녹차추출물 카테킨",
         "체지방 감소",
@@ -1903,6 +2131,9 @@
       ],
       "form": "정제(63g)",
       "dailyDose": "1일 1회 (공식 상세 참조)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "카페인이 들어 있어 점심 식후에 드시면 좋아요.",
       "highlights": [
         "카테킨 289mg",
         "체지방 감소",
@@ -1926,6 +2157,9 @@
       ],
       "form": "정제(850mg × 14정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "아침 공복에 물과 함께 드세요. 속이 불편하면 식후에.",
       "highlights": [
         "시서스추출물",
         "체지방 감소",
@@ -1949,6 +2183,9 @@
       ],
       "form": "분말 스틱(2g × 60포)",
       "dailyDose": "1일 2회, 1회 1포",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "식전·식후 어느 때나 물 없이 1포, 1일 2회 나눠 드세요.",
       "highlights": [
         "유산균+가르시니아",
         "HCA 900mg",
@@ -1971,6 +2208,9 @@
       ],
       "form": "분말 스틱(6g × 1포)",
       "dailyDose": "1일 2회, 1회 1포(물 200mL)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "물 200mL에 타서 식사 직후에 드세요. 1일 2회 나눠 드셔도 좋아요.",
       "highlights": [
         "HCA 1,500mg",
         "식이섬유 11g",
@@ -1992,6 +2232,9 @@
       ],
       "form": "정제(54g)",
       "dailyDose": "1일 1회 (공식 상세 참조)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "카페인이 있어 점심 식후에 드세요.",
       "highlights": [
         "녹차추출물 카테킨",
         "체지방 감소",
@@ -2014,6 +2257,9 @@
       ],
       "form": "정제(1,100mg × 30정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "물을 충분히 마시며 아침 식후에 드세요.",
       "highlights": [
         "맥주효모",
         "비오틴",
@@ -2040,6 +2286,9 @@
       ],
       "form": "정제(1,400mg × 60정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 비타민K2·D가 있어 식사 직후에 드세요.",
       "highlights": [
         "초임계 비타민K2",
         "칼슘·마그네슘·D",
@@ -2064,6 +2313,9 @@
       ],
       "form": "정제(1,000mg × 30정)",
       "dailyDose": "1일 1회, 1회 1~2정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "수용성 커큐민이라 식사 직후에 드시면 속 부담이 덜해요.",
       "highlights": [
         "수용성 커큐민",
         "브로멜라인·퀘르세틴",
@@ -2086,6 +2338,9 @@
       ],
       "form": "정제(200mg × 700정 × 2병)",
       "dailyDose": "1일 3회, 1회 5정(3g)",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "1일 3회, 식사 때마다 5정씩 나눠 드시면 좋아요.",
       "highlights": [
         "클로렐라",
         "총 엽록소 74.25mg",
@@ -2107,6 +2362,9 @@
       ],
       "form": "정제(360mg × 750정 × 2EA)",
       "dailyDose": "1일 3회, 1회 5정",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "1일 3회, 식사 때마다 5정씩 나눠 드시면 좋아요.",
       "highlights": [
         "클로렐라",
         "100일분 세트",
@@ -2130,6 +2388,9 @@
       ],
       "form": "구강용 필름(350mg × 30매)",
       "dailyDose": "1일 1회, 1회 1매(입안에서 녹여 섭취)",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "입안에서 녹이는 필름형이라 식사와 관계없이 언제든 좋아요.",
       "highlights": [
         "리포좀 글루타치온",
         "필름형",
@@ -2152,6 +2413,9 @@
       ],
       "form": "캡슐(400mg × 120캡슐)",
       "dailyDose": "1일 3회, 1회 1캡슐",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "1일 3회, 식사 때마다 1캡슐씩 나눠 드시면 좋아요.",
       "highlights": [
         "스피루리나 100%",
         "총 엽록소 12mg",
@@ -2176,6 +2440,9 @@
       ],
       "form": "필름코팅정",
       "dailyDose": "12세 이상 1일 1회, 1회 1~2정(식후)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식후에 드세요. 같은 성분의 영양제와 겹치지 않게 확인하세요.",
       "highlights": [
         "고함량 활성형 비타민B군",
         "일반의약품",
@@ -2200,6 +2467,9 @@
       ],
       "form": "필름코팅정(1,008mg)",
       "dailyDose": "만 8세 이상 1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "고함량 비타민B군 제제라 아침 식후에 드세요.",
       "highlights": [
         "고함량 활성형 비타민B",
         "비타민D 1,000IU",
@@ -2224,6 +2494,9 @@
       ],
       "form": "씹어 먹는 정제(1,200mg)",
       "dailyDose": "1일 1회, 1회 1정(씹어서 섭취)",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "씹어 먹는 정제라 아침 식후에 씹어서 드세요.",
       "highlights": [
         "여성용 멀티비타민",
         "씹어 먹는 정제",
@@ -2246,6 +2519,9 @@
       ],
       "form": "정제(2정 1,200mg)",
       "dailyDose": "1일 1회, 1회 2정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "비타민C와 지용성 비타민D가 함께라 식후에 드세요.",
       "highlights": [
         "비타민C 1,000mg",
         "비타민D 1,000IU",
@@ -2267,6 +2543,9 @@
       ],
       "form": "정제(1,300mg × 120정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "위가 편하도록 만든 제품이라 식후에 물과 함께 드세요.",
       "highlights": [
         "비타민C 1,000mg",
         "속편한 제형",
@@ -2290,6 +2569,9 @@
       ],
       "form": "분말 스틱(2g × 60포)",
       "dailyDose": "1일 1회, 1회 1포(2g)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "비타민C·D 분말 스틱이라 식후에 1포 드세요.",
       "highlights": [
         "비타민C 500mg",
         "비타민D·아연 배합",
@@ -2311,6 +2593,9 @@
       ],
       "form": "정제(90정)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 비타민D라 아침 식후에 드시면 흡수가 좋아요.",
       "highlights": [
         "비타민D 2,000IU",
         "90정 3개월분",
@@ -2333,6 +2618,9 @@
       ],
       "form": "연질캡슐(1,001mg)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 오메가3라 식사 직후에 드시면 흡수가 좋아요.",
       "highlights": [
         "EPA+DHA 600mg",
         "알티지(rTG)",
@@ -2355,6 +2643,9 @@
       ],
       "form": "연질캡슐(1,200mg × 30캡슐)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 오메가3라 아침 식후에 드시면 좋아요.",
       "highlights": [
         "EPA+DHA 700mg",
         "1캡슐 1일분",
@@ -2377,6 +2668,9 @@
       ],
       "form": "연질캡슐(60캡슐, PTP 개별포장)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 오메가3라 식사 직후에 드시면 좋아요.",
       "highlights": [
         "EPA+DHA 530mg",
         "rTG형",
@@ -2401,6 +2695,9 @@
       ],
       "form": "캡슐(500mg × 30캡슐)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "지용성 루테인지아잔틴이라 식사 직후에 드시면 좋아요.",
       "highlights": [
         "루테인 16mg",
         "지아잔틴 4mg",
@@ -2422,6 +2719,9 @@
       ],
       "form": "제피정제(980mg)",
       "dailyDose": "1일 1회, 1회 1정",
+      "timeSlot": "dinner_after",
+      "recommendedTime": "저녁 식후",
+      "intakeTip": "마그네슘은 저녁 식후에 드시면 좋아요. 다른 마그네슘과 합산 확인.",
       "highlights": [
         "마그네슘 315mg",
         "1일 1정",
@@ -2445,6 +2745,9 @@
       ],
       "form": "분말 스틱(4g × 30포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "morning_empty",
+      "recommendedTime": "아침 공복",
+      "intakeTip": "아침 공복에 물과 함께 1포를 드시면 좋아요.",
       "highlights": [
         "유산균 10억 CFU",
         "프락토올리고당",
@@ -2467,6 +2770,9 @@
       ],
       "form": "캡슐",
       "dailyDose": "1일 1회, 1회 2캡슐",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "식전·식후 관계없이 1일 2캡슐을 드시면 돼요.",
       "highlights": [
         "난각막가수분해물 NEM®",
         "관절·연골 건강",
@@ -2489,6 +2795,9 @@
       ],
       "form": "정제(60정 2개월분)",
       "dailyDose": "1일 1회, 1회 1정 (공식 상세 참조)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식사 직후에 물과 함께 드세요.",
       "highlights": [
         "밀크씨슬(실리마린)",
         "60정 2개월분",
@@ -2512,6 +2821,9 @@
       ],
       "form": "정제 600mg × 2정 + 액상 25g (1병 26.2g)",
       "dailyDose": "1일 1회, 1병",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "비타민B군이 들어 있어 아침 식후에 드시면 좋아요.",
       "highlights": [
         "밀크씨슬+홍경천",
         "하루 한 병",
@@ -2535,6 +2847,9 @@
       ],
       "form": "분말 스틱(2g × 30포)",
       "dailyDose": "1일 1회, 1회 1포",
+      "timeSlot": "anytime",
+      "recommendedTime": "언제든",
+      "intakeTip": "식사와 관계없이 언제든 물과 함께 드세요.",
       "highlights": [
         "저분자 피쉬콜라겐",
         "비오틴 함유",
@@ -2558,6 +2873,9 @@
       ],
       "form": "액상(100mL × 1병)",
       "dailyDose": "15세 이상 1일 1~2회, 1회 1병",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식후에 드세요. 카페인이 들어 있어 늦은 오후엔 피하세요.",
       "highlights": [
         "인삼·구기자+비타민B",
         "일반의약품",
@@ -2580,6 +2898,9 @@
       ],
       "form": "1개월분 구성",
       "dailyDose": "1일 1회 (공식 상세 참조)",
+      "timeSlot": "lunch_after",
+      "recommendedTime": "점심 식후",
+      "intakeTip": "식후 혈당·혈행 관리를 위해 식사 직후에 드세요.",
       "highlights": [
         "은행잎+미숙여주",
         "혈당·혈행",
@@ -2603,6 +2924,9 @@
       ],
       "form": "캡슐(500mg × 30캡슐)",
       "dailyDose": "1일 1회, 1회 1캡슐",
+      "timeSlot": "morning_after",
+      "recommendedTime": "아침 식후",
+      "intakeTip": "식사 직후에 물과 함께 드세요.",
       "highlights": [
         "호주산 프로폴리스",
         "아연 8.5mg",
