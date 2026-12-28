@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>찰떡딜 | 영양제 8종 하루 복용 타임테이블</title>
-  <meta name="description" content="찰떡딜이 정리한 영양제 8종의 하루 복용 타임테이블과 핵심 효능을 한눈에 확인해 보세요." />
+  <title>찰떡딜 | 영양제 12종 하루 복용 타임테이블</title>
+  <meta name="description" content="찰떡딜이 정리한 영양제 12종의 하루 복용 타임테이블과 핵심 효능을 한눈에 확인해 보세요." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <!--
@@ -337,6 +337,13 @@
       --slot-pill-line: #cbd5ef;
     }
 
+    .slot--empty {
+      --slot-bg: #eef9f3;
+      --slot-line: #b9e2ce;
+      --slot-ink: #2f7a60;
+      --slot-pill-line: #b9e2ce;
+    }
+
     .slot-head {
       display: flex;
       align-items: center;
@@ -435,7 +442,7 @@
       word-break: keep-all;
     }
 
-    /* 8종 카드 */
+    /* 12종 카드 */
     .cards {
       display: flex;
       flex-direction: column;
@@ -587,6 +594,18 @@
       color: #556aaf;
     }
 
+    .badge--empty {
+      background: #eef9f3;
+      border-color: #b9e2ce;
+      color: #2f7a60;
+    }
+
+    .badge--inositol {
+      background: #fff4e6;
+      border-color: #e9a94e;
+      color: #9a5a12;
+    }
+
     .badge--type {
       background: #faf5ef;
       border-color: #eadfd3;
@@ -625,6 +644,16 @@
       background: #fff4df;
     }
 
+    .fact.caution dt {
+      color: #b0473c;
+      background: #ffe9e5;
+    }
+
+    .fact.warn dt {
+      color: #9a5a12;
+      background: #ffe8cc;
+    }
+
     .fact dd {
       flex: 1;
       color: var(--ink);
@@ -649,6 +678,52 @@
       background: var(--pink);
       color: #ffffff;
       border: 2px solid var(--ink);
+    }
+
+    /* 이노시톨 중복 섭취 주의 */
+    .inositol-warn {
+      margin-top: 14px;
+      padding: 14px 15px 13px;
+      background: #fff4e6;
+      border: 2px solid #e9a94e;
+      border-radius: 18px;
+      box-shadow: 3px 3px 0 #f6dcb8;
+    }
+
+    .inositol-warn h2 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #9a5a12;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .inositol-warn p {
+      font-size: 12.5px;
+      color: #6d5233;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .inositol-warn ul {
+      margin: 6px 0 0 17px;
+      padding: 0;
+      font-size: 12.5px;
+      color: #6d5233;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .inositol-warn li + li {
+      margin-top: 4px;
+    }
+
+    .inositol-warn strong {
+      color: #9a5a12;
+      font-weight: 800;
     }
 
     /* 안내 및 홈 링크 */
@@ -743,7 +818,7 @@
   <main class="wrap">
     <header class="hero">
       <span class="hero-badge">🍡 찰떡딜 · 영양 루틴</span>
-      <h1>영양제 8종<br /><span class="hl">하루 복용 타임테이블</span></h1>
+      <h1>영양제 12종<br /><span class="hl">하루 복용 타임테이블</span></h1>
       <p>언제 먹으면 좋을지 한눈에 보고,<br />순서대로 챙겨 먹어 봐요.</p>
     </header>
 
@@ -757,13 +832,24 @@
         <button type="button" class="tracker-reset" id="tracker-reset">오늘 체크 초기화</button>
       </div>
       <div class="tracker-progress-head">
-        <strong class="tracker-count" id="tracker-count">0 / 8 완료</strong>
+        <strong class="tracker-count" id="tracker-count">0 / 12 완료</strong>
         <span class="tracker-hint">타임테이블·카드 어디서든 체크하면 함께 저장돼요</span>
       </div>
-      <div class="tracker-bar" id="tracker-bar" role="progressbar" aria-label="오늘 영양제 복용 진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+      <div class="tracker-bar" id="tracker-bar" role="progressbar" aria-label="오늘 영양제 복용 진행률" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
         <span class="tracker-fill" id="tracker-fill"></span>
       </div>
-      <p class="tracker-done" id="tracker-done-msg" role="status" hidden>오늘 영양제 모두 챙기셨어요! 🍡</p>
+      <p class="tracker-done" id="tracker-done-msg" role="status" hidden>오늘 영양제 12종 모두 챙기셨어요! 🍡</p>
+    </section>
+
+    <!-- 0-1. 이노시톨 중복 섭취 주의 -->
+    <section class="inositol-warn" aria-labelledby="inositol-warn-title">
+      <h2 id="inositol-warn-title">⚠️ 이노시톨 중복 섭취 주의</h2>
+      <p><strong>안국약품 콜린 미오이노시톨 4000</strong>(1포 = 이노시톨 4,000mg)과 <strong>어썸리셋 식물성 멜라토닌 &amp; 이노시톨</strong>은 둘 다 이노시톨이 들어 있어요. 함께 드시면 하루 이노시톨 총량이 4,000mg을 넘게 돼요(어썸리셋 1정의 이노시톨 함량은 제품 라벨 확인).</p>
+      <ul>
+        <li>아침 식후 <strong>콜린 미오이노시톨</strong> → 취침 전 <strong>어썸리셋</strong>으로 시간대를 나눠 드세요.</li>
+        <li>이노시톨은 일반 영양학에서 하루 2~4g 전후가 많이 쓰이고, 고용량에서는 복부 팽만·설사·메스꺼움 같은 위장 불편감이 생길 수 있어요.</li>
+        <li>두 제품을 합쳐 이노시톨 양이 많다고 느껴지면 한 제품을 줄여 보거나 약사·의사와 상담하고, 당뇨약을 복용 중이라면 꼭 상담하세요.</li>
+      </ul>
     </section>
 
     <!-- 1. 하루 복용 타임테이블 -->
@@ -771,15 +857,38 @@
       <div class="sec-head">
         <span class="sec-label">⏰ 한눈에 보기</span>
         <h2 id="timetable-title">하루 복용 타임테이블</h2>
-        <p>아침 식후부터 취침 전까지, 편한 시간대에 맞춰 정리했어요.</p>
+        <p>아침 공복부터 취침 전까지, 편한 시간대에 맞춰 정리했어요.</p>
       </div>
 
       <ol class="timetable">
+        <li class="slot slot--empty">
+          <div class="slot-head">
+            <span class="slot-icon" aria-hidden="true">🌅</span>
+            <h3 class="slot-time">아침 공복·식전</h3>
+            <span class="slot-count">2종</span>
+          </div>
+          <ul class="slot-items">
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="probiotics" aria-label="장건강 유한 생유산균 스틱 오늘 복용 체크" />
+                <span class="slot-item-name">장건강 유한 생유산균 스틱</span> <small>유한양행</small>
+              </label>
+            </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="kale" aria-label="하루한포 유기농 컬리케일 오늘 복용 체크" />
+                <span class="slot-item-name">하루한포 유기농 컬리케일</span> <small>휴룸</small>
+              </label>
+            </li>
+          </ul>
+          <p class="slot-note">💡 유산균은 뜨거운 물을 피하고 상온·미지근한 물과 함께 챙겨요. 컬리케일은 물 100~300ml에 타서 마셔요.</p>
+        </li>
+
         <li class="slot slot--morning">
           <div class="slot-head">
             <span class="slot-icon" aria-hidden="true">☀️</span>
             <h3 class="slot-time">아침 식후</h3>
-            <span class="slot-count">4종</span>
+            <span class="slot-count">5종</span>
           </div>
           <ul class="slot-items">
             <li class="slot-item">
@@ -806,15 +915,21 @@
                 <span class="slot-item-name">오메가3</span> <small>다이소 대웅제약</small>
               </label>
             </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="inositol" aria-label="콜린 미오이노시톨 4000 오늘 복용 체크" />
+                <span class="slot-item-name">콜린 미오이노시톨 4000</span> <small>안국약품</small>
+              </label>
+            </li>
           </ul>
-          <p class="slot-note">💡 지용성 4종은 아침·점심 식후 중 편한 쪽에 몰아서 챙기면 흡수에 좋아요.</p>
+          <p class="slot-note">💡 지용성 4종(Q10·비타민D·루테인·오메가3)은 식후에, 콜린 미오이노시톨 4000은 아침 식후 1포를 챙겨요.</p>
         </li>
 
         <li class="slot slot--lunch">
           <div class="slot-head">
             <span class="slot-icon" aria-hidden="true">🍱</span>
             <h3 class="slot-time">점심 식후</h3>
-            <span class="slot-count">1종</span>
+            <span class="slot-count">2종</span>
           </div>
           <ul class="slot-items">
             <li class="slot-item">
@@ -823,8 +938,14 @@
                 <span class="slot-item-name">비타민C 2000</span> <small>동국제약</small>
               </label>
             </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="bloodsugar" aria-label="다이어트앤 혈당컷 액티브 오늘 복용 체크" />
+                <span class="slot-item-name">다이어트앤 혈당컷 액티브</span> <small>종근당건강</small>
+              </label>
+            </li>
           </ul>
-          <p class="slot-note">💡 아침 식후와 바꿔도 좋아요. 위장이 부담되면 1,000mg씩 나눠서 챙겨요.</p>
+          <p class="slot-note">💡 비타민C 2000은 식후에, 혈당컷 액티브도 식후 1정 — 카페인이 있어 늦은 저녁은 피하고 탄수화물이 많은 식사 직후에 챙겨요.</p>
         </li>
 
         <li class="slot slot--snack">
@@ -875,16 +996,16 @@
               </label>
             </li>
           </ul>
-          <p class="slot-note">💡 1일 1정을 물과 함께, 취침 30분~1시간 전에 챙겨요.</p>
+          <p class="slot-note">💡 1일 1정을 물과 함께, 취침 30분~1시간 전에 챙겨요. 이노시톨이 들어 있어 아침 콜린 미오이노시톨과 시간대를 나눠요.</p>
         </li>
       </ol>
     </section>
 
-    <!-- 2. 8종별 상세 카드 -->
+    <!-- 2. 12종별 상세 카드 -->
     <section aria-labelledby="cards-title">
       <div class="sec-head">
         <span class="sec-label">💊 하나씩 자세히</span>
-        <h2 id="cards-title">8종 영양제 자세히 보기</h2>
+        <h2 id="cards-title">12종 영양제 자세히 보기</h2>
         <p>브랜드·제품명, 복용 타이밍, 핵심 효능과 간단한 팁을 담았어요.</p>
       </div>
 
@@ -1084,6 +1205,7 @@
           </div>
           <div class="badges">
             <span class="badge badge--bed">🌙 취침 30분~1시간 전</span>
+            <span class="badge badge--inositol">🧬 이노시톨 함유</span>
             <span class="badge badge--type">1일 1정</span>
           </div>
           <dl class="facts">
@@ -1094,6 +1216,10 @@
             <div class="fact tip">
               <dt>복용 팁</dt>
               <dd>제품 안내 기준 1일 1정을 물과 함께 취침 30분~1시간 전에 섭취해요.</dd>
+            </div>
+            <div class="fact warn">
+              <dt>중복 주의</dt>
+              <dd>이노시톨이 들어 있어요. 아침 식후에 먹는 콜린 미오이노시톨 4000과 겹치니 시간대를 나눠 드시고, 위장 불편감이 있으면 한 제품을 줄여 보세요.</dd>
             </div>
           </dl>
           <div class="card-link-slot" data-partners-link-slot="melatonin"></div>
@@ -1128,6 +1254,143 @@
           </dl>
           <div class="card-link-slot" data-partners-link-slot="salad"></div>
         </article>
+
+        <!-- 09 장건강 유한 생유산균 스틱 -->
+        <article class="card" id="supp-probiotics" data-supplement="probiotics">
+          <div class="card-top">
+            <span class="card-num">09</span>
+            <span class="card-brand">유한양행</span>
+          </div>
+          <div class="card-head">
+            <h3 class="card-name">장건강 유한 생유산균 스틱</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="probiotics" aria-label="장건강 유한 생유산균 스틱 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
+          <div class="badges">
+            <span class="badge badge--empty">🌅 아침 공복·식전</span>
+            <span class="badge badge--type">건강기능식품</span>
+          </div>
+          <dl class="facts">
+            <div class="fact">
+              <dt>핵심 효능</dt>
+              <dd>프로바이오틱스 20억 CFU 보장(400억 투입) — 유산균 증식·유해균 억제, 배변 활동 원활, 장 건강에 도움 (30포 30일분)</dd>
+            </div>
+            <div class="fact tip">
+              <dt>복용 팁</dt>
+              <dd>1일 1회 1포를 상온·미지근한 물과 함께 아침 공복에 챙겨요. 40℃ 이상 뜨거운 물이나 커피·주스는 피하고, 항생제 복용 시에는 2~3시간 간격을 둬요.</dd>
+            </div>
+            <div class="fact caution">
+              <dt>주의</dt>
+              <dd>질환이 있거나 의약품 복용 중이면 전문가와 상담하고, 알레르기 체질은 원료를 확인해요. 이상 사례가 있으면 섭취를 중단하세요.</dd>
+            </div>
+          </dl>
+          <div class="card-link-slot" data-partners-link-slot="probiotics"></div>
+        </article>
+
+        <!-- 10 하루한포 유기농 컬리케일 -->
+        <article class="card" id="supp-kale" data-supplement="kale">
+          <div class="card-top">
+            <span class="card-num">10</span>
+            <span class="card-brand">휴룸</span>
+          </div>
+          <div class="card-head">
+            <h3 class="card-name">하루한포 유기농 컬리케일</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="kale" aria-label="하루한포 유기농 컬리케일 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
+          <div class="badges">
+            <span class="badge badge--empty">🌅 아침 공복·식전</span>
+            <span class="badge badge--type">일반식품</span>
+          </div>
+          <dl class="facts">
+            <div class="fact">
+              <dt>핵심 효능</dt>
+              <dd>유기농 동결건조 컬리케일 분말 100% — 1포에 컬리케일 원물 약 2장(1,500% 농축), 채소 섭취 보충용 과·채가공품 (15포)</dd>
+            </div>
+            <div class="fact tip">
+              <dt>복용 팁</dt>
+              <dd>1일 1포를 물 100~300ml에 타서 아침 공복에 마셔요. 우유·두유·요거트·쉐이크에 타도 좋고, 감미료·보존료·향료 등 첨가물 없이 컬리케일만 담았어요.</dd>
+            </div>
+            <div class="fact caution">
+              <dt>주의</dt>
+              <dd>일반식품이라 질병 예방·치료 효과를 뜻하지 않아요. 쌉싸름한 채소 맛이 있어 위가 민감하면 식후에 타서 드시고, 제품 라벨의 섭취량을 확인하세요.</dd>
+            </div>
+          </dl>
+          <div class="card-link-slot" data-partners-link-slot="kale"></div>
+        </article>
+
+        <!-- 11 안국약품 콜린 미오이노시톨 4000 -->
+        <article class="card" id="supp-inositol" data-supplement="inositol">
+          <div class="card-top">
+            <span class="card-num">11</span>
+            <span class="card-brand">안국약품</span>
+          </div>
+          <div class="card-head">
+            <h3 class="card-name">콜린 미오이노시톨 4000</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="inositol" aria-label="콜린 미오이노시톨 4000 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
+          <div class="badges">
+            <span class="badge badge--morning">☀️ 아침 식후</span>
+            <span class="badge badge--inositol">🧬 이노시톨 4,000mg</span>
+            <span class="badge badge--type">일반식품</span>
+          </div>
+          <dl class="facts">
+            <div class="fact">
+              <dt>핵심 효능</dt>
+              <dd>1포(5g)에 미오-이노시톨 4,000mg, 주석산수소콜린 5mg, 엽산 400μg DFE, 비타민 B2·B6·B12·D와 질 유래 특허 유산균(L. plantarum LB931)을 담은 여성 건강용 일반식품(레몬맛 분말)</dd>
+            </div>
+            <div class="fact tip">
+              <dt>복용 팁</dt>
+              <dd>1일 1회 1포를 아침 식후에 그대로 또는 물과 함께 챙겨요. 취침 전 어썸리셋(이노시톨 함유)과 시간대를 나눠요.</dd>
+            </div>
+            <div class="fact caution">
+              <dt>주의</dt>
+              <dd>건강기능식품이 아닌 일반식품이에요. 당알코올이 들어 있어 과량 섭취 시 설사 등 위장 불편감이 생길 수 있고, 당뇨병이 있거나 우유·대두 알레르기가 있으면 원료를 확인하고 전문가와 상담하세요.</dd>
+            </div>
+          </dl>
+          <div class="card-link-slot" data-partners-link-slot="inositol"></div>
+        </article>
+
+        <!-- 12 종근당건강 다이어트앤 혈당컷 액티브 -->
+        <article class="card" id="supp-bloodsugar" data-supplement="bloodsugar">
+          <div class="card-top">
+            <span class="card-num">12</span>
+            <span class="card-brand">종근당건강</span>
+          </div>
+          <div class="card-head">
+            <h3 class="card-name">다이어트앤 혈당컷 액티브</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="bloodsugar" aria-label="다이어트앤 혈당컷 액티브 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
+          <div class="badges">
+            <span class="badge badge--lunch">🍱 점심 식후</span>
+            <span class="badge badge--type">건강기능식품</span>
+          </div>
+          <dl class="facts">
+            <div class="fact">
+              <dt>핵심 효능</dt>
+              <dd>녹차추출물(카테킨 450mg) — 항산화·체지방 감소·혈중 콜레스테롤 개선 / 바나바잎추출물(코로솔산 1.3mg) — 식후 혈당 상승 억제 / 옥타코사놀 20mg — 지구력 증진 / 비타민 B1·B2·나이아신 — 에너지 대사 (1일 1정, 30정)</dd>
+            </div>
+            <div class="fact tip">
+              <dt>복용 팁</dt>
+              <dd>1일 1회 1정을 충분한 물과 함께 식후에. 카페인이 들어 있어 초조감·불면이 생길 수 있으니 늦은 저녁은 피하고, 탄수화물이 많은 식사 직후에 챙겨요(아침·점심 식후 중 편한 쪽).</dd>
+            </div>
+            <div class="fact caution">
+              <dt>주의</dt>
+              <dd>어린이·임산부·수유부는 섭취하지 말고, 간질환이 있거나 의약품을 복용 중이면 전문가와 상담하세요. 카페인 함유 제품이에요.</dd>
+            </div>
+          </dl>
+          <div class="card-link-slot" data-partners-link-slot="bloodsugar"></div>
+        </article>
       </div>
     </section>
 
@@ -1149,7 +1412,7 @@
     (function () {
       'use strict';
 
-      var SUPP_IDS = ['q10', 'omega3', 'vitd', 'lutein', 'vitc', 'magnesium', 'melatonin', 'salad'];
+      var SUPP_IDS = ['q10', 'omega3', 'vitd', 'lutein', 'vitc', 'magnesium', 'melatonin', 'salad', 'probiotics', 'kale', 'inositol', 'bloodsugar'];
       var TOTAL = SUPP_IDS.length;
       var KEY_PREFIX = 'supplements_check_';
       var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -1224,7 +1487,7 @@
         if (doneMsg) doneMsg.hidden = count !== TOTAL;
       }
 
-      // 자정이 지나 날짜가 바뀌면 새 날짜의 체크 상태(0 / 8)로 전환
+      // 자정이 지나 날짜가 바뀌면 새 날짜의 체크 상태(0 / 12)로 전환
       function ensureToday() {
         var today = kstDateKey();
         if (today !== currentDate) {
