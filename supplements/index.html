@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>찰떡딜 | 영양제 12종 하루 복용 타임테이블</title>
-  <meta name="description" content="찰떡딜이 정리한 영양제 12종의 하루 복용 타임테이블과 핵심 효능을 한눈에 확인해 보세요." />
+  <title>찰떡딜 | 영양제 13종 하루 복용 타임테이블</title>
+  <meta name="description" content="찰떡딜이 정리한 영양제 13종의 하루 복용 타임테이블과 핵심 효능을 한눈에 확인해 보세요." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <!--
@@ -442,7 +442,7 @@
       word-break: keep-all;
     }
 
-    /* 12종 카드 */
+    /* 13종 카드 */
     .cards {
       display: flex;
       flex-direction: column;
@@ -818,7 +818,7 @@
   <main class="wrap">
     <header class="hero">
       <span class="hero-badge">🍡 찰떡딜 · 영양 루틴</span>
-      <h1>영양제 12종<br /><span class="hl">하루 복용 타임테이블</span></h1>
+      <h1>영양제 13종<br /><span class="hl">하루 복용 타임테이블</span></h1>
       <p>언제 먹으면 좋을지 한눈에 보고,<br />순서대로 챙겨 먹어 봐요.</p>
     </header>
 
@@ -832,13 +832,13 @@
         <button type="button" class="tracker-reset" id="tracker-reset">오늘 체크 초기화</button>
       </div>
       <div class="tracker-progress-head">
-        <strong class="tracker-count" id="tracker-count">0 / 12 완료</strong>
+        <strong class="tracker-count" id="tracker-count">0 / 13 완료</strong>
         <span class="tracker-hint">타임테이블·카드 어디서든 체크하면 함께 저장돼요</span>
       </div>
-      <div class="tracker-bar" id="tracker-bar" role="progressbar" aria-label="오늘 영양제 복용 진행률" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+      <div class="tracker-bar" id="tracker-bar" role="progressbar" aria-label="오늘 영양제 복용 진행률" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
         <span class="tracker-fill" id="tracker-fill"></span>
       </div>
-      <p class="tracker-done" id="tracker-done-msg" role="status" hidden>오늘 영양제 12종 모두 챙기셨어요! 🍡</p>
+      <p class="tracker-done" id="tracker-done-msg" role="status" hidden>오늘 영양제 13종 모두 챙기셨어요! 🍡</p>
     </section>
 
     <!-- 0-1. 이노시톨 중복 섭취 주의 -->
@@ -929,7 +929,7 @@
           <div class="slot-head">
             <span class="slot-icon" aria-hidden="true">🍱</span>
             <h3 class="slot-time">점심 식후</h3>
-            <span class="slot-count">2종</span>
+            <span class="slot-count">3종</span>
           </div>
           <ul class="slot-items">
             <li class="slot-item">
@@ -944,8 +944,14 @@
                 <span class="slot-item-name">다이어트앤 혈당컷 액티브</span> <small>종근당건강</small>
               </label>
             </li>
+            <li class="slot-item">
+              <label class="slot-item-label">
+                <input type="checkbox" class="supp-check" data-supp-id="rubytox" aria-label="루비톡 압축레드와인초 오늘 복용 체크" />
+                <span class="slot-item-name">루비톡 압축레드와인초</span> <small>루비톡</small>
+              </label>
+            </li>
           </ul>
-          <p class="slot-note">💡 비타민C 2000은 식후에, 혈당컷 액티브도 식후 1정 — 카페인이 있어 늦은 저녁은 피하고 탄수화물이 많은 식사 직후에 챙겨요.</p>
+          <p class="slot-note">💡 비타민C 2000은 식후에, 혈당컷 액티브도 식후 1정 — 카페인이 있어 늦은 저녁은 피하고 탄수화물이 많은 식사 직후에 챙겨요. 루비톡 압축레드와인초(레드와인비니거)는 1일 3정을 충분한 물과 함께, 속이 민감하면 식후에 챙겨요.</p>
         </li>
 
         <li class="slot slot--snack">
@@ -1001,11 +1007,11 @@
       </ol>
     </section>
 
-    <!-- 2. 12종별 상세 카드 -->
+    <!-- 2. 13종별 상세 카드 -->
     <section aria-labelledby="cards-title">
       <div class="sec-head">
         <span class="sec-label">💊 하나씩 자세히</span>
-        <h2 id="cards-title">12종 영양제 자세히 보기</h2>
+        <h2 id="cards-title">13종 영양제 자세히 보기</h2>
         <p>브랜드·제품명, 복용 타이밍, 핵심 효능과 간단한 팁을 담았어요.</p>
       </div>
 
@@ -1391,6 +1397,41 @@
           </dl>
           <div class="card-link-slot" data-partners-link-slot="bloodsugar"></div>
         </article>
+
+        <!-- 13 루비톡 압축레드와인초 (레드와인비니거) -->
+        <article class="card" id="supp-rubytox" data-supplement="rubytox">
+          <div class="card-top">
+            <span class="card-num">13</span>
+            <span class="card-brand">루비톡</span>
+          </div>
+          <div class="card-head">
+            <h3 class="card-name">압축레드와인초 (레드와인비니거)</h3>
+            <label class="card-check">
+              <input type="checkbox" class="supp-check" data-supp-id="rubytox" aria-label="루비톡 압축레드와인초 오늘 복용 체크" />
+              <span>먹었어요</span>
+            </label>
+          </div>
+          <div class="badges">
+            <span class="badge badge--lunch">🍱 점심 식후</span>
+            <span class="badge badge--type">일반식품</span>
+            <span class="badge badge--type">1일 3정</span>
+          </div>
+          <dl class="facts">
+            <div class="fact">
+              <dt>원료·함량</dt>
+              <dd>스페인산 레드와인비니거분말 90%(유기농 레드와인 99.995% 원료)에 히비스커스·석류·콩코드포도 농축분말, 초저분자 피쉬 콜라겐 펩타이드, 비타민C, 19종 혼합유산균 등을 블렌딩한 정제 — 600mg×60정(20일분), 1일 3정. 공식몰은 건강기능식품 효능 표시 없이 일반식품으로 안내해요.</dd>
+            </div>
+            <div class="fact tip">
+              <dt>복용 팁</dt>
+              <dd>1일 3정을 충분한 물과 함께 섭취해요(공식 안내). 공식 페이지는 식전·식후 가볍게 3알 챙기는 루틴을 안내해요. 산성 성분이 있어 속이 쓰리거나 위가 민감하면 식후에 챙기고 물을 넉넉히 마셔요.</dd>
+            </div>
+            <div class="fact caution">
+              <dt>주의</dt>
+              <dd>우유·대두·아황산류 함유 — 알레르기 체질은 원재료를 확인하세요(밀·땅콩·복숭아·토마토·호두 사용 제품과 같은 제조시설). 비타민C·콜라겐·19종 혼합유산균이 부원료로 들어 있어 점심 비타민C 2000·아침 유산균과 일부 겹치지만, 함량이 표시된 라벨을 확인해 주세요.</dd>
+            </div>
+          </dl>
+          <div class="card-link-slot" data-partners-link-slot="rubytox"></div>
+        </article>
       </div>
     </section>
 
@@ -1412,7 +1453,7 @@
     (function () {
       'use strict';
 
-      var SUPP_IDS = ['q10', 'omega3', 'vitd', 'lutein', 'vitc', 'magnesium', 'melatonin', 'salad', 'probiotics', 'kale', 'inositol', 'bloodsugar'];
+      var SUPP_IDS = ['q10', 'omega3', 'vitd', 'lutein', 'vitc', 'magnesium', 'melatonin', 'salad', 'probiotics', 'kale', 'inositol', 'bloodsugar', 'rubytox'];
       var TOTAL = SUPP_IDS.length;
       var KEY_PREFIX = 'supplements_check_';
       var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -1487,7 +1528,7 @@
         if (doneMsg) doneMsg.hidden = count !== TOTAL;
       }
 
-      // 자정이 지나 날짜가 바뀌면 새 날짜의 체크 상태(0 / 12)로 전환
+      // 자정이 지나 날짜가 바뀌면 새 날짜의 체크 상태(0 / 13)로 전환
       function ensureToday() {
         var today = kstDateKey();
         if (today !== currentDate) {
